@@ -1635,10 +1635,18 @@ $(document).ready(function () {
     // arms the quiz target instead of highlighting (prompt, no paint).
     // Stored-highlight replay ($(box).trigger, untrusted) never quiz-arms;
     // overview row .click() is genuine user intent and behaves like a box.
+    // v59.37: the name-box click creates the target, so it runs with the arm
+    // lift — Present only enables picking once a target exists.
     try {
       if (typeof window !== "undefined" && !window.__mulerQuizReplayBypass &&
           typeof fMulerSelectActive === "function" && fMulerSelectActive() && !window.MulerDraft &&
-          typeof fMulerQuizArmForBox === "function" && fMulerQuizArmForBox($(this).attr("id"), $(this))) return;
+          typeof fMulerQuizArmForBox === "function") {
+        var _armOn = false;
+        try { if (typeof window !== "undefined") window.__mulerStudentArming = true; } catch (eArm0) {}
+        try { _armOn = !!fMulerQuizArmForBox($(this).attr("id"), $(this)); }
+        finally { try { if (typeof window !== "undefined") window.__mulerStudentArming = false; } catch (eArm1) {} }
+        if (_armOn) return;
+      }
       // v58: classic viewing never kills an in-progress quiz — viewing a
       // solved comp mid-task must leave the task target intact (re-arming a
       // Blocked task box afterwards would otherwise deadlock).

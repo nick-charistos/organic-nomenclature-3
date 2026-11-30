@@ -2890,10 +2890,8 @@ function fScenarioApplyQuiz(step) {
       return;
     }
     try { if (typeof window !== "undefined" && window.MulerUserSelection) window.MulerUserSelection.active = true; } catch (eA2) {}
-    try {
-      var host = (typeof document !== "undefined") ? document.getElementById("jsmeNomeclatureSVG") : null;
-      if (host && host.classList) host.classList.add("selecting");
-    } catch (eSV) {}
+    // v59.37: no unconditional crosshair — the pick affordance follows a live
+    // quiz target (fMulerPresentSyncPickChrome, synced by disarm/arm/repaint).
     try { if (typeof fMulerQuizDisarm === "function") fMulerQuizDisarm(); } catch (eD2) {}
     try {
       var s2 = (typeof fMulerSelectState === "function") ? fMulerSelectState() : null;

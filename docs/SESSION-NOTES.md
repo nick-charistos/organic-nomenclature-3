@@ -1,10 +1,11 @@
-# Session notes — 2026-11-28 (resume point for next session, other machine)
+# Session notes — 2026-11-30 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-11-28 — **v59.36 committed**
-> (`?v=59.36`; tree clean). New: the scenario
-> default is now `scenarios/Το_όνομα_της_κύριας_ανθρακικής_αλυσίδας.scenario.json`
-> (9 steps), the old `Αλκάνια-Αιθάνιο-τεστ` is deleted, and the docs no longer
-> list the long-gone alkene scenarios. Earlier this session:
+> **Resume pointer (cross-machine):** 2026-11-30 — **v59.37 committed**
+> (`?v=59.37`; tree clean). New: in presentation quiz
+> mode the selection feature (crosshair, hover, 2D/3D picks) is enabled **only
+> while a live quiz target exists**; clicking a solved component shows the
+> classic highlight with no select mode. Committed earlier this session:
+> **v59.36** (new default scenario + old stored scenarios removed). Earlier:
 > **v59.33** aligns the drawer's main-chain and locant quiz tags into one
 > chain-driven block (`fScenarioQuizAlignChainLocants`) — the chain tag requires
 > every capable locant, deselecting it frees them all, and locant tags are
@@ -1165,3 +1166,9 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Change: `MuLERMoCScenario.defaultScenarioUrl` now points at the new file; the boot comment is updated. The preload path is unchanged (S1 = the file, S2 remains the empty card, `?scenario=` deep links skip it). `git rm scenarios/Αλκάνια-Αιθάνιο-τεστ.scenario.json`; no code or probe referenced the old file.
 * Docs: README (default preload, stored-scenarios table/bullet, LEARN row, baseline), PROJECT-PLAN/-GR (default scenario + preload path), LAYERS-PLAN (baseline + active list), didactic plan (default preload paragraph), CHANGELOG v59.36 bullet; the stale alkene-scenario listings are corrected to the single stored scenario.
 * Verified on the served page: S1 title “Το όνομα της κύριας ανθρακικής αλυσίδας”, author Α.Θ., 9 steps, S2 empty, `fScenarioValidate` warnings `[]`; `?present=1` enters step 1 and `fScenarioPresentBegin(s1, 2)` shows “2ο Συνθετικό” on butane. `node --check` all `js/*-59.js`, `git diff --check`. `?v=59.36`. Committed in v59.36.
+
+## 2026-11-28 - Present pick mode only with a live quiz target (?v=59.37, owner request)
+* Owner rule: in presentation quiz mode the selection feature must be active only when a quizTodo component is selected; selecting a solved component must not enable select mode.
+* Cause: a Present quiz step set `MulerUserSelection.active = true` and `.selecting` for the whole step, and `fMulerSelectPresentBlocked()` unblocked whenever the step still had todos — so a solved-component classic view left the canvas pickable (crosshair, hover ring, 2D/3D picks).
+* Change: `fMulerSelectPresentBlocked()` now blocks in Present unless a live `MulerQuizTarget` exists (or `__mulerStudentArming` lifts the gate for an arm sequence). The name-box click that creates a target runs with the arm lift (manual arms now use the same `__mulerStudentArming` mechanism as the `startMode` auto-arm), so todos still arm; practice targets still pick. New `fMulerPresentSyncPickChrome()` syncs the `.selecting` crosshair to the gate from the selection repaint, `fMulerQuizDisarm` and the quiz apply (the unconditional `.selecting` add at apply is gone). Idle prompt, solved views and target-less states are non-pickable; the 3D picking script goes to `set picking OFF`.
+* Verified headlessly on a built gated step (pentanone_2): idle → blocked true / `.selecting` false / script OFF; todo arm → target set, `.selecting` true, script `picking atom`; solve → blocked true, `.selecting` false, script OFF; solved component click → `.selected` classic view with blocked true / no crosshair; legacy all-capable step practice arm (compSuffix) → target set + picks on; after Present exit authoring is unblocked. `node --check` all touched scripts, `git diff --check`. `?v=59.37`. Committed in v59.37.

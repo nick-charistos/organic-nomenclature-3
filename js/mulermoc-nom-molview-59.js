@@ -1620,43 +1620,21 @@ function fMulerSelectPresenting() {
 }
 
 // Student mode (v58 scenario quizzes): Present blocks picking everywhere
-// EXCEPT while the current step owns a live quiz task. Single chokepoint
-// for every pick/arm/paint/hover/Esc guard below — chrome/panel code keeps
-// the raw fMulerSelectPresenting() check.
+// EXCEPT while a live quiz target exists (or an arm sequence is running).
+// Single chokepoint for every pick/arm/paint/hover/Esc guard below —
+// chrome/panel code keeps the raw fMulerSelectPresenting() check.
+// v59.37: a *solved* component selection no longer enables select mode —
+// viewing it is a classic highlight with no crosshair, hover ring or picks.
+// The step's todo set no longer unblocks on its own; the next quiz component
+// arms through a name-box click (lifted via __mulerStudentArming).
 function fMulerSelectPresentBlocked() {
   try {
     // Student-mode arming lifts the block for its own call chain.
     try { if (typeof window !== "undefined" && window.__mulerStudentArming) return false; } catch (eA) {}
     if (!(typeof fMulerSelectPresenting === "function" && fMulerSelectPresenting())) return false;
-    try { if (typeof fScenarioStudentTask === "function" && fScenarioStudentTask()) return false; } catch (eS) {}
-    // Any live quiz target (task or ungraded practice) unblocks picks —
-    // practice in progress must stay playable. Target-less steps stay
-    // locked (fail-closed); the gate owns advancement.
+    // A live target (required todo or ungraded practice) is the only state
+    // that enables picking: no target = no select mode (fail-closed).
     try { if (typeof window !== "undefined" && window.MulerQuizTarget) return false; } catch (eLT) {}
-    // Multi-comp: one todo set decides both "work remains" (unblock so the
-    // next .quizTodo can arm) and "step completed" (free exploration).
-    // v58.11: the set is the step's stored quiz.modes, so a component that
-    // is merely capable (not authored into the step) never changes this.
-    // Mismatched molecules stay blocked (fail-closed); menu quizzes (empty
-    // quiz.mol) unlock for whatever is loaded. A null set means the naming
-    // panel is not built yet: stay locked (documented fail-closed posture).
-    try {
-      if (typeof fScenarioPresent === "function") {
-        var _psB = fScenarioPresent();
-        var _stB = _psB && _psB.steps ? _psB.steps[_psB.index] : null;
-        if (_stB && _stB.quiz && _stB.quiz.mode && _stB.quiz.mode !== "none") {
-          var _mkB = (typeof selectedMol !== "undefined" && selectedMol) ? String(selectedMol) : "";
-          if (!(_stB.quiz.mol && _mkB && _stB.quiz.mol !== _mkB)) {
-            var _todoB = null;
-            try {
-              _todoB = (typeof fScenarioQuizTodo === "function") ? fScenarioQuizTodo(_stB) : null;
-              if (_todoB === null && typeof fMulerQuizTodoModes === "function") _todoB = fMulerQuizTodoModes();
-            } catch (eTB) { _todoB = null; }
-            if (_mkB && _todoB !== null) return false;
-          }
-        }
-      }
-    } catch (eSTB) {}
     return true;
   } catch (e) { return true; }
 }
@@ -5040,6 +5018,9 @@ function fMulerQuizDisarm() {
   // v58.12: the target is gone, so the applet's picking mode must follow even
   // when the caller does not repaint afterwards (idempotent sync).
   try { if (typeof fMulerSelectSync3DPicking === "function") fMulerSelectSync3DPicking(); } catch (eSP) {}
+  // v59.37: drop the Present crosshair with the target (no select mode while
+  // viewing solved components or the idle prompt).
+  try { if (typeof fMulerPresentSyncPickChrome === "function") fMulerPresentSyncPickChrome(); } catch (ePC) {}
   // v58.44: no auto-arm — a manual disarm inside a Present quiz step returns
   // to the idle start prompt. The scenario wrapper ignores authoring,
   // classic steps, deferred-no-molecule and fully solved states.
@@ -6423,6 +6404,21 @@ function fMulerSelectCompactPaintPass() {
 // classic box clicks via the fUpdateSVG tail, exact via caller tails, toggle,
 // re-arm) and directly from the teaching-layer classic select, which paints
 // without a repaint.
+// v59.37: the Present crosshair/pick affordance follows the pick gate. Only a
+// live quiz target keeps select mode visually on; a solved-component classic
+// view (or the idle start prompt) shows the default cursor. Idempotent — called
+// from the selection repaint tail, disarm, and the quiz apply path.
+function fMulerPresentSyncPickChrome() {
+  try {
+    if (!(typeof fMulerSelectPresenting === "function" && fMulerSelectPresenting())) return;
+    var host = document.getElementById("jsmeNomeclatureSVG");
+    if (!host || !host.classList) return;
+    var on = (typeof fMulerSelectActive === "function" && fMulerSelectActive()) &&
+      !(typeof fMulerSelectPresentBlocked === "function" && fMulerSelectPresentBlocked());
+    if (on) host.classList.add("selecting"); else host.classList.remove("selecting");
+  } catch (e) {}
+}
+
 function fMulerSelectSyncRepsLock() {
   try {
     var locked = (typeof fMulerSelectRepsLocked === "function") ? !!fMulerSelectRepsLocked() : false;
@@ -6464,6 +6460,8 @@ function fMulerSelectRepaint() {
     // v57 3D pick-sequence numbers (orchid), mirroring the 2D mulerSelNum badges.
     try { if (typeof fMulerSelectSeq3D === "function") fMulerSelectSeq3D(); } catch (eS3) {}
     try { fMulerSelectCompactPaintPass(); } catch (eCP) {}
+    // v59.37: crosshair/pick affordance only while a live quiz target exists.
+    try { if (typeof fMulerPresentSyncPickChrome === "function") fMulerPresentSyncPickChrome(); } catch (ePC) {}
   } catch (e) {}
 }
 

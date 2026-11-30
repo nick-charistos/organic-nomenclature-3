@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.36** (2026-11-28).
+`mulermoc-nom-59.html`. Current live version: **v59.37** (2026-11-28).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -257,6 +257,19 @@ Update docs in the same commit as the change:
   if nothing was armed. Capture never sets `startMode`, select mode alone never
   creates a quiz, and legacy steps have no start. Keep the start in sync when
   tags change (removing it clears it).
+- Present pick mode (v59.37): a quiz step keeps the selection tool active for
+  name-box interaction, but **picking is enabled only while a live quiz target
+  exists**. `fMulerSelectPresentBlocked()` blocks in Present unless
+  `MulerQuizTarget` is set or `__mulerStudentArming` lifts the gate for an arm
+  sequence; it is the chokepoint for 2D/3D picks, hover, Esc, the JSME/JSmol
+  picking script and the selection paint pushes. Selecting a **solved**
+  component shows the classic highlight with no crosshair/hover/picks; the idle
+  start prompt and solved states are non-pickable. The name-box click that
+  creates a target runs with the arm lift (manual arms use the same flag as the
+  `startMode` auto-arm), so todos still arm; practice targets (live, unsolved,
+  capable) still pick. `fMulerPresentSyncPickChrome()` keeps `.selecting` in
+  step with the gate (selection repaint, disarm, quiz apply) — do not re-add an
+  unconditional `.selecting` on Present apply.
 - Deferred quiz markers (v58.44): `quiz.mol:""` is valid only on a
   menu-carrying step. `fScenarioQuizPinMolecule()` pins it to `selectedMol`,
   drops the menu-only `types`, and materializes capable `modes` when the step

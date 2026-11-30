@@ -8,9 +8,9 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.36`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.37`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.36 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.37 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
 
@@ -93,7 +93,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.36`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.37`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`
@@ -607,6 +607,24 @@ eyeballs #139/#140/#154.
   file, `fScenarioValidate` returns no warnings, S2 empty; `?present=1` enters
   step 1 and `fScenarioPresentBegin(s1, 2)` shows “2ο Συνθετικό” on butane;
   `node --check`, `git diff --check`. `?v=59.36`.
+- **Present pick mode only with a live quiz target (v59.37, owner request).**
+  A presentation quiz step used to keep the selection tool (crosshair, hover
+  ring, atom/bond picks) on for the whole step, so clicking a **solved**
+  component left the canvas pickable while the step still had todos.
+  `fMulerSelectPresentBlocked()` now blocks unless a live `MulerQuizTarget`
+  exists (or `__mulerStudentArming` is lifting the gate for an arm sequence):
+  the solved-component classic view, the idle start prompt and the
+  target-less states are non-pickable. The name-box click that creates a
+  target runs with the arm lift (manual arms use the same mechanism as the
+  `startMode` auto-arm), so todos still arm. `fMulerPresentSyncPickChrome()`
+  keeps the `.selecting` crosshair in step with the gate (called from the
+  selection repaint, disarm and quiz apply), and the Present apply no longer
+  adds `.selecting` unconditionally. Practice targets still pick (they are live
+  targets). Verified headlessly: idle → blocked/`.selecting` off; todo arm →
+  target + crosshair + picking script on; solve → blocked, script OFF; solved
+  component click → classic highlight with no crosshair/picks; legacy
+  all-capable step practice arm → picks on; authoring unaffected.
+  `node --check`, `git diff --check`. `?v=59.37`.
 - **Docs resync (2026-11-23, docs-only).** Current-tree references were synced
   to v59.10 across `README`, `AGENTS`, `PROJECT-PLAN`/`PROJECT-PLAN-GR`,
   `LAYERS-PLAN`, `didactic-scenario-plan` and the harness README; the EN

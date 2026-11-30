@@ -716,10 +716,18 @@ const clickBtn = async (p, id) => {
   st = await state(p);
   check(st.todo && st.todo.length === 1 && st.todo[0] === "compBondType",
     "after the chain only the bond-type comp should remain, got " + JSON.stringify(st.todo));
-  // post-solve freedom: reps pickable while required comps remain
+  // v59.37: no live target → no select mode. A solved display stays classic;
+  // picks are ignored until the next required comp is armed.
   check(await clickAtom(p, 1), "post-solve pick should land");
   st = await state(p);
-  check(st.sel.length === 1, "reps should be pickable while required comps remain, got " + JSON.stringify(st.sel));
+  check(st.sel.length === 0, "target-less solved display must not take picks, got " + JSON.stringify(st.sel));
+  const postPickMode = await p.evaluate(() => {
+    try {
+      return { blocked: !!fMulerSelectPresentBlocked(), selecting: document.getElementById("jsmeNomeclatureSVG").classList.contains("selecting") };
+    } catch (e) { return "err"; }
+  });
+  check(postPickMode && postPickMode.blocked === true && postPickMode.selecting === false,
+    "solved target-less display must keep select mode off, got " + JSON.stringify(postPickMode));
   // v58.13: clearing picks must not erase the solved green in 3D (the cyan
   // selection and the classic green share the atom-color channel; the
   // empty-canvas clear used to wipe both while 2D kept its component channel).
@@ -745,14 +753,15 @@ const clickBtn = async (p, id) => {
     check(!clearLog2.some((s) => _wipeRe.test(s)),
       "empty-canvas clear with no picks must not wipe the 3D paint, got " + JSON.stringify(clearLog2.slice(0, 2)));
   }
-  // Same contract for toggle-to-empty (free practice pick, clicked off).
-  await p.evaluate(() => { window.__muler3DLog = []; });
-  await clickAtom(p, 1);
-  await clickAtom(p, 1);
-  await p.waitForTimeout(600);
-  const toggleLog = await p.evaluate(() => window.__muler3DLog);
-  check(toggleLog.some((s) => /X79dc6d/.test(s)),
-    "toggle-to-empty on a solved display should restore the 3D green, got " + JSON.stringify(toggleLog.slice(-2)));
+  // v59.37: target-less display — the gate stays closed and a canvas click
+  // cannot start a free pick (the earlier empty-click checks cover the paint).
+  const idleMode = await p.evaluate(() => {
+    try {
+      return { blocked: !!fMulerSelectPresentBlocked(), selecting: document.getElementById("jsmeNomeclatureSVG").classList.contains("selecting") };
+    } catch (e) { return "err"; }
+  });
+  check(idleMode && idleMode.blocked === true && idleMode.selecting === false,
+    "target-less display should keep select mode off, got " + JSON.stringify(idleMode));
   await clickBtn(p, "scNext");
   st = await state(p);
   check(st.step === 1, "gate must hold while a required comp remains, got index " + st.step);
@@ -777,9 +786,16 @@ const clickBtn = async (p, id) => {
     try { return !!document.querySelector("#nameAnalysis .nameCompBox.selected"); } catch (e) { return "err"; }
   });
   check(selBox === true, "revisit should select the solved component box, got " + JSON.stringify(selBox));
-  check(await clickAtom(p, 1), "free-bounds pick should land");
+  check(await clickAtom(p, 1), "solved-display click should be handled");
   st = await state(p);
-  check(st.sel.length === 1, "solved step should allow free exploration, got " + JSON.stringify(st.sel));
+  check(st.sel.length === 0, "solved step must not take free picks, got " + JSON.stringify(st.sel));
+  const solvedPickMode = await p.evaluate(() => {
+    try {
+      return { blocked: !!fMulerSelectPresentBlocked(), selecting: document.getElementById("jsmeNomeclatureSVG").classList.contains("selecting") };
+    } catch (e) { return "err"; }
+  });
+  check(solvedPickMode && solvedPickMode.blocked === true && solvedPickMode.selecting === false,
+    "solved step must keep select mode off, got " + JSON.stringify(solvedPickMode));
   await clickBtn(p, "scNext");
   st = await state(p);
   check(st.step === 2, "solved step should advance freely, got index " + st.step);
