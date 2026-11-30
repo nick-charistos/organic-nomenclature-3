@@ -1,11 +1,14 @@
 # Session notes — 2026-11-30 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-11-30 — **v59.37 committed**
-> (`?v=59.37`; tree clean). New: in presentation quiz
-> mode the selection feature (crosshair, hover, 2D/3D picks) is enabled **only
-> while a live quiz target exists**; clicking a solved component shows the
-> classic highlight with no select mode. Committed earlier this session:
-> **v59.36** (new default scenario + old stored scenarios removed). Earlier:
+> **Resume pointer (cross-machine):** 2026-11-30 — **v59.38 committed**
+> (`?v=59.38`; tree clean). New: condensed /
+> condensed-zigzag CHn labels on vertical bonds keep their C on the bond axis
+> (the group no longer centres on the atom; the backplate follows the label),
+> while horizontal/diagonal labels stay centred. Committed earlier:
+> **v59.37** present pick mode only with a live quiz target (no crosshair/picks
+> on solved views); **v59.36** new default scenario (old stored scenarios
+> removed); **v59.33–35** quiz tag alignment + locant companions.
+> Earlier:
 > **v59.33** aligns the drawer's main-chain and locant quiz tags into one
 > chain-driven block (`fScenarioQuizAlignChainLocants`) — the chain tag requires
 > every capable locant, deselecting it frees them all, and locant tags are
@@ -166,8 +169,10 @@
 > No code change (v59.11 bumps the asset refs).
 > Docs: current index `docs/README.md`; historical material in `docs/archive/`
 > (pre-v54 notes split to `docs/archive/SESSION-NOTES-pre-v54.md`).
-> Committed: v59.01 (ff2058c) + v59.02 (7e18c65) + v59.03 + v59.04 + v59.05 + v59.06 + v59.07 + v59.08 + v59.09 + v59.10 + v59.11 + v59.12 + v59.13 + v59.14 + v59.15 + v59.16 + v59.17 + v59.18 + v59.19 + v59.20 + v59.21 + v59.22 (9ecd22c) + v59.23 (460a5a2) + v59.24 (4443e2f) + v59.25 (013726c) + v59.29 (de11ad4; includes v59.26–29) + docs handoff (e2f4777) + v59.30–32 (36c4b42) + v59.33–35 (f5b301b) + credits (3822036) + v59.36.
-> **Committed in v59.36:** the default scenario is
+> Committed: v59.01 (ff2058c) + v59.02 (7e18c65) + v59.03 + v59.04 + v59.05 + v59.06 + v59.07 + v59.08 + v59.09 + v59.10 + v59.11 + v59.12 + v59.13 + v59.14 + v59.15 + v59.16 + v59.17 + v59.18 + v59.19 + v59.20 + v59.21 + v59.22 (9ecd22c) + v59.23 (460a5a2) + v59.24 (4443e2f) + v59.25 (013726c) + v59.29 (de11ad4; includes v59.26–29) + docs handoff (e2f4777) + v59.30–32 (36c4b42) + v59.33–35 (f5b301b) + credits (3822036) + v59.36 (41eb0bf) + v59.37 (d9b6861) + v59.38.
+> **Committed in v59.38:** condensed / condensed-zigzag CHn labels on
+> vertical bonds keep the C on the bond axis (unshifted JSME x; backplate +40),
+> horizontal/diagonal labels stay group-centred. **Committed in v59.36:** the default scenario is
 > `scenarios/Το_όνομα_της_κύριας_ανθρακικής_αλυσίδας.scenario.json` (9 steps) and
 > the old `Αλκάνια-Αιθάνιο-τεστ` is deleted; docs no longer list the removed
 > alkene scenarios. **Committed in v59.35:** the drawer’s chain and locant
@@ -1172,3 +1177,9 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Cause: a Present quiz step set `MulerUserSelection.active = true` and `.selecting` for the whole step, and `fMulerSelectPresentBlocked()` unblocked whenever the step still had todos — so a solved-component classic view left the canvas pickable (crosshair, hover ring, 2D/3D picks).
 * Change: `fMulerSelectPresentBlocked()` now blocks in Present unless a live `MulerQuizTarget` exists (or `__mulerStudentArming` lifts the gate for an arm sequence). The name-box click that creates a target runs with the arm lift (manual arms now use the same `__mulerStudentArming` mechanism as the `startMode` auto-arm), so todos still arm; practice targets still pick. New `fMulerPresentSyncPickChrome()` syncs the `.selecting` crosshair to the gate from the selection repaint, `fMulerQuizDisarm` and the quiz apply (the unconditional `.selecting` add at apply is gone). Idle prompt, solved views and target-less states are non-pickable; the 3D picking script goes to `set picking OFF`.
 * Verified headlessly on a built gated step (pentanone_2): idle → blocked true / `.selecting` false / script OFF; todo arm → target set, `.selecting` true, script `picking atom`; solve → blocked true, `.selecting` false, script OFF; solved component click → `.selected` classic view with blocked true / no crosshair; legacy all-capable step practice arm (compSuffix) → target set + picks on; after Present exit authoring is unblocked. `node --check` all touched scripts, `git diff --check`. `?v=59.37`. Committed in v59.37.
+
+## 2026-11-30 - condensed CHn labels on vertical bonds (?v=59.38, owner report)
+* Owner rule: in the condensed / condensed-zigzag 2D reps, a CHn group on a vertical bond must have the carbon atom (its centre) on the bond axis at the bond edge — not the centre of the whole group.
+* Cause: `fAddHydrogens2SVG()` grew each JSME `C` label into `CHn` and shifted the text 160 units left (backplate 120) to keep the whole group centred on the atom; a vertical bond therefore pointed between the C and its H.
+* Fix: the function now collects the SVG bond lines and, for a CH₂/CH₃ label whose touching bonds are **all vertical** (`|x1−x2| < 1`), keeps the unshifted JSME text x (C glyph on the bond axis) and moves the backplate with it (`+40`, width 600). Horizontal/diagonal labels keep the centred look; mixed-bond branch CH atoms stay centred; heteroatom labels are JSME-native and untouched.
+* Verified headlessly: 2,2-dimethylpropane / 2-methylpropane vertical CH₃ text x = atom − 90 (axis through C, backplate +40), horizontal CH₃ unchanged; propane fully unchanged; corpus sweep in condensed over all 154 molecules (150 vertical CHn labels) → 0 text overlaps, 0 foreign bond crossings through the moved backplates; condensed-zigzag spot checks align the same way. `probe-final`, `probe-compact-main`, `probe-coverage56` green, `node --check`, `git diff --check`. `?v=59.38`. Committed in v59.38.

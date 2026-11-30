@@ -11044,7 +11044,44 @@ function fAddHydrogens2SVG() {
   tmpTexts = molSvg.selectAll("text");
   tmpRects = molSvg.selectAll("rect");
   tmpBonds = molSvg.selectAll("line");
-  for (let i = 0; i < tmpBonds.length; i++) {}
+
+  // v59.38: CHn labels on a vertical bond keep their C on the bond axis (the
+  // unshifted JSME position) instead of centring the whole group; the white
+  // backplate follows the label. Only all-vertical bonds qualify, so a branch
+  // CH with horizontal bonds keeps the group-centred look.
+  const bondLines = [];
+  for (let bi = 0; bi < tmpBonds.length; bi++) {
+    try {
+      bondLines.push({
+        x1: parseFloat(tmpBonds[bi].attr("x1")),
+        y1: parseFloat(tmpBonds[bi].attr("y1")),
+        x2: parseFloat(tmpBonds[bi].attr("x2")),
+        y2: parseFloat(tmpBonds[bi].attr("y2")),
+      });
+    } catch (eBond) { /* line without numeric coords */ }
+  }
+  const fVerticalBondLabel = function (textWrap) {
+    try {
+      const node = textWrap && textWrap.node;
+      if (!node || typeof node.getBBox !== "function") return false;
+      const bb = node.getBBox();
+      if (!bb || !(bb.width > 0) || !(bb.height > 0)) return false;
+      const pad = 2;
+      const inside = function (px, py) {
+        return px >= bb.x - pad && px <= bb.x + bb.width + pad &&
+          py >= bb.y - pad && py <= bb.y + bb.height + pad;
+      };
+      let touching = 0, vertical = 0;
+      for (let bl = 0; bl < bondLines.length; bl++) {
+        const L = bondLines[bl];
+        if (!isFinite(L.x1) || !isFinite(L.y1) || !isFinite(L.x2) || !isFinite(L.y2)) continue;
+        if (!inside(L.x1, L.y1) && !inside(L.x2, L.y2)) continue;
+        touching++;
+        if (Math.abs(L.x1 - L.x2) < 1) vertical++;
+      }
+      return touching > 0 && vertical === touching;
+    } catch (eBox) { return false; }
+  };
 
   for (let i = 0; i < tmpTexts.length; i++) {
     currText = tmpTexts[i].attr("text");
@@ -11054,6 +11091,9 @@ function fAddHydrogens2SVG() {
       currID = currText + (i + 1);
 
       currHydrogensCount = carbonHydrogens[i];
+      const verticalLabel = (currHydrogensCount >= 2 && currHydrogensCount <= 3)
+        ? fVerticalBondLabel(tmpTexts[i])
+        : false;
       switch (currHydrogensCount) {
         case 0:
           myLabel = "C";
@@ -11074,10 +11114,16 @@ function fAddHydrogens2SVG() {
           myLabel = "CH";
           myNo = currHydrogensCount;
           tmpRects[i + 1].attr({ width: 600 });
-          rectX = parseInt(tmpRects[i + 1].attr("x")) - 120;
-          tmpRects[i + 1].attr({ x: rectX });
-          textX = parseInt(tmpTexts[i].attr("x")) - 160;
-          tmpTexts[i].attr({ x: textX });
+          rectX = parseInt(tmpRects[i + 1].attr("x"));
+          if (verticalLabel) {
+            // Keep the C glyph at the atom (bond axis); the Hn hangs to the
+            // right of the vertical bond. Backplate shifts with the label.
+            tmpRects[i + 1].attr({ x: rectX + 40 });
+          } else {
+            tmpRects[i + 1].attr({ x: rectX - 120 });
+            textX = parseInt(tmpTexts[i].attr("x")) - 160;
+            tmpTexts[i].attr({ x: textX });
+          }
       }
 
       currString = tmpTexts[i].toString();

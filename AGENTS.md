@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.37** (2026-11-28).
+`mulermoc-nom-59.html`. Current live version: **v59.38** (2026-11-30).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -308,7 +308,10 @@ Update docs in the same commit as the change:
   branches zigzag (v59.18, `fZigzagMol` ±60° continuation): every branch
   carbon is a visible kink — straight multi-bond runs are unreadable with
   implicit carbons. Atom order is preserved, so `mainChain_Skeletal` stays
-  valid. Regenerate
+  valid. Condensed CHn labels on a **vertical bond** keep the C glyph on the
+  bond axis (v59.38, `fAddHydrogens2SVG`): the unshifted JSME text x, with the
+  white backplate moved with the label; horizontal/diagonal labels keep the
+  group-centred look, and mixed-bond branch CH atoms stay centred. Regenerate
   with `tools/muler-harness/normalize-2d.js` and re-run its audit.
 - Quiz progress is step-scoped (v58.39): `scenario:<id>#<step>|molecule`.
   A comp solved/freed in one step must never satisfy another step; revisiting
