@@ -11060,11 +11060,13 @@ function fAddHydrogens2SVG() {
       });
     } catch (eBond) { /* line without numeric coords */ }
   }
-  const fVerticalBondLabel = function (textWrap) {
+  const fVerticalBondLabel = function (textWrap, bb) {
     try {
       const node = textWrap && textWrap.node;
-      if (!node || typeof node.getBBox !== "function") return false;
-      const bb = node.getBBox();
+      if (!bb) {
+        if (!node || typeof node.getBBox !== "function") return false;
+        bb = node.getBBox();
+      }
       if (!bb || !(bb.width > 0) || !(bb.height > 0)) return false;
       const pad = 2;
       const inside = function (px, py) {
@@ -11083,6 +11085,50 @@ function fAddHydrogens2SVG() {
     } catch (eBox) { return false; }
   };
 
+  // v59.39: terminal-carbon direction. A terminal carbon has exactly one heavy
+  // neighbour (chain end, branch tip, terminal =CH2/≡CH); double/triple bond
+  // lines are merged into one neighbour by clustering their far endpoints.
+  // `dx > 0` means the neighbour is to the right, so the Hn must render left
+  // (H3C) to keep the C on the atom without covering the bond.
+  const fTerminalLabelInfo = function (bb) {
+    try {
+      if (!bb || !(bb.width > 0)) return { terminal: false, dx: 0 };
+      // pad 30: a double/triple bond draws parallel lines whose near endpoints
+      // sit off the glyph box; 4 would miss them and misread the end as
+      // non-terminal.
+      const pad = 30;
+      const inside = function (px, py) {
+        return px >= bb.x - pad && px <= bb.x + bb.width + pad &&
+          py >= bb.y - pad && py <= bb.y + bb.height + pad;
+      };
+      const far = [];
+      for (let bl = 0; bl < bondLines.length; bl++) {
+        const L = bondLines[bl];
+        if (!isFinite(L.x1) || !isFinite(L.y1) || !isFinite(L.x2) || !isFinite(L.y2)) continue;
+        const aIn = inside(L.x1, L.y1), bIn = inside(L.x2, L.y2);
+        if (aIn === bIn) continue;
+        far.push(aIn ? { x: L.x2, y: L.y2 } : { x: L.x1, y: L.y1 });
+      }
+      if (!far.length) return { terminal: false, dx: 0 };
+      const clusters = [];
+      for (let f = 0; f < far.length; f++) {
+        const p = far[f];
+        let hit = null;
+        for (let c = 0; c < clusters.length; c++) {
+          // A double/triple bond draws parallel lines whose far endpoints are
+          // offset by the bond separation (~120 units); two distinct neighbours
+          // of a branching atom are a full bond length apart (~650). 160 merges
+          // the former without ever merging the latter.
+          if (Math.hypot(clusters[c].x - p.x, clusters[c].y - p.y) <= 160) { hit = clusters[c]; break; }
+        }
+        if (!hit) clusters.push(p);
+      }
+      if (clusters.length !== 1) return { terminal: false, dx: 0 };
+      const atomX = bb.x + bb.width / 2;
+      return { terminal: true, dx: clusters[0].x - atomX };
+    } catch (eTerm) { return { terminal: false, dx: 0 }; }
+  };
+
   for (let i = 0; i < tmpTexts.length; i++) {
     currText = tmpTexts[i].attr("text");
     currElement = molSvg.select("text:nth-of-type(" + (i + 1) + ")");
@@ -11091,9 +11137,22 @@ function fAddHydrogens2SVG() {
       currID = currText + (i + 1);
 
       currHydrogensCount = carbonHydrogens[i];
-      const verticalLabel = (currHydrogensCount >= 2 && currHydrogensCount <= 3)
-        ? fVerticalBondLabel(tmpTexts[i])
+      // v59.39: skeletal-with-CHn (condensedZigZag) always keeps the C glyph on
+      // the atom; a terminal carbon does so in every 2D rep so the bond touches
+      // its C, with the Hn on the free side (H3C when the neighbour is right).
+      const _zigzagCHn = (typeof mode2D !== "undefined" && mode2D === "condensedZigZag");
+      let _origBox = null;
+      try {
+        _origBox = (tmpTexts[i].node && typeof tmpTexts[i].node.getBBox === "function")
+          ? tmpTexts[i].node.getBBox() : null;
+      } catch (eB0) { _origBox = null; }
+      const _termInfo = fTerminalLabelInfo(_origBox);
+      const _flip = _termInfo.terminal && _termInfo.dx > 10;
+      const _atomX = _origBox ? (_origBox.x + _origBox.width / 2) : 0;
+      const verticalLabel = (!_zigzagCHn && currHydrogensCount >= 2 && currHydrogensCount <= 3)
+        ? fVerticalBondLabel(tmpTexts[i], _origBox)
         : false;
+      const keepC = _zigzagCHn || _termInfo.terminal || verticalLabel;
       switch (currHydrogensCount) {
         case 0:
           myLabel = "C";
@@ -11115,9 +11174,12 @@ function fAddHydrogens2SVG() {
           myNo = currHydrogensCount;
           tmpRects[i + 1].attr({ width: 600 });
           rectX = parseInt(tmpRects[i + 1].attr("x"));
-          if (verticalLabel) {
-            // Keep the C glyph at the atom (bond axis); the Hn hangs to the
-            // right of the vertical bond. Backplate shifts with the label.
+          if (keepC) {
+            // Keep the C glyph at the atom; the Hn hangs right unless a
+            // terminal carbon's neighbour is to the right (H3C, handled after
+            // insertion). Vertical condensed (v59.38), terminal (v59.39) and
+            // condensed-zigzag (v59.39) labels take this path; the fitted plate
+            // below replaces this provisional one.
             tmpRects[i + 1].attr({ x: rectX + 40 });
           } else {
             tmpRects[i + 1].attr({ x: rectX - 120 });
@@ -11131,14 +11193,48 @@ function fAddHydrogens2SVG() {
         myLabel === "CH"
           ? `<tspan class="svgHydrogenPart">H${myNo !== "" ? `<tspan dy="70" font-size=".8em">${myNo}</tspan>` : ""}</tspan>`
           : "";
+      // Terminal carbon whose neighbour is to the right: H-first (H3C) so the
+      // C stays on the atom and the Hn does not cover the bond. The numbered H
+      // uses a nested dy=70 subscript, which shifts the baseline for whatever
+      // follows; the C tspan resets it so the glyph sits on the atom.
+      const _cTspan = (_flip && myNo !== "") ? '<tspan dy="-70">C</tspan>' : "<tspan>C</tspan>";
+      const _inner = _flip
+        ? hydrogenTspan + _cTspan
+        : _cTspan + hydrogenTspan;
       newString = currString.replace(
         [">C</text>"],
-        `class="svgAtomLabel" id="${currID}"><tspan>C</tspan>${hydrogenTspan}</text>`,
+        `class="svgAtomLabel" id="${currID}">${_inner}</text>`,
       );
       newStringElement = MuSVG.parse(newString);
       if (!newStringElement) continue;
       tmpTexts[i].remove();
       molSvg.select("g").append(newStringElement);
+      // v59.39: after the rewrite, recentre a flipped label's C on the atom
+      // and fit the white backplate to the text (10-unit margin). A fitted
+      // plate leaves the terminal bond visible up to the C instead of dying
+      // behind the old 50/40-unit margins.
+      if (keepC) {
+        try {
+          const _host = document.getElementById("jsmeNomeclatureSVG");
+          const _txt = _host ? _host.querySelector('text[id="' + currID + '"]') : null;
+          if (_txt && _flip) {
+            const _spans = _txt.querySelectorAll ? _txt.querySelectorAll("tspan") : [];
+            const _cT = _spans.length ? _spans[_spans.length - 1] : null;
+            if (_cT && typeof _cT.getBBox === "function") {
+              const _cb = _cT.getBBox();
+              if (_cb && _cb.width > 0) {
+                const _delta = _atomX - (_cb.x + _cb.width / 2);
+                const _cx = parseFloat(_txt.getAttribute("x")) || 0;
+                _txt.setAttribute("x", _cx + _delta);
+              }
+            }
+          }
+          const _tb = (_txt && typeof _txt.getBBox === "function") ? _txt.getBBox() : null;
+          if (_tb && _tb.width > 0) {
+            tmpRects[i + 1].attr({ x: _tb.x - 10, width: _tb.width + 20 });
+          }
+        } catch (eTight) {}
+      }
     } else {
       currString = tmpTexts[i].toString();
       newStringElement = MuSVG.parse(currString);

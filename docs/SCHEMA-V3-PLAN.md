@@ -1,7 +1,7 @@
-# Schema v3 freeze — implementation plan (v59.38)
+# Schema v3 freeze — implementation plan (v59.39)
 
 Status: **decisions locked; audit semantics fixed** (2026-11-26). Current tree:
-v59.38 (`?v=59.38`, committed 2026-11-30). Scope: the
+v59.39 (`?v=59.39`, working tree 2026-12-01). Scope: the
 molecule record shape, the v3 JSON
 export, the v2 → v3 normalizer and the validator skeleton. Runtime naming does
 not change in this batch. **Next session starts at §5 M1** (`molecules/schema.json`

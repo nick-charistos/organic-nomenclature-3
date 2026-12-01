@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.38** (2026-11-30).
+`mulermoc-nom-59.html`. Current live version: **v59.39** (2026-12-01).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -308,10 +308,15 @@ Update docs in the same commit as the change:
   branches zigzag (v59.18, `fZigzagMol` ±60° continuation): every branch
   carbon is a visible kink — straight multi-bond runs are unreadable with
   implicit carbons. Atom order is preserved, so `mainChain_Skeletal` stays
-  valid. Condensed CHn labels on a **vertical bond** keep the C glyph on the
-  bond axis (v59.38, `fAddHydrogens2SVG`): the unshifted JSME text x, with the
-  white backplate moved with the label; horizontal/diagonal labels keep the
-  group-centred look, and mixed-bond branch CH atoms stay centred. Regenerate
+  valid. CHn labels keep the C glyph on the atom (v59.38/v59.39,
+  `fAddHydrogens2SVG`) in every **condensed-zigzag** label (skeletal with the CHn
+  toggle on), on every **terminal** carbon in any 2D rep, and on a condensed
+  label whose touching bonds are all vertical. A terminal carbon (one heavy
+  neighbour, `fTerminalLabelInfo`) whose neighbour is to the **right** renders
+  **HₙC**, so the Hₙ stays off the bond (`H₃C–CH₃`); other terminal labels keep
+  `CHₙ`. The white backplate is fitted to the text (10-unit margin);
+  non-terminal condensed horizontal/diagonal labels keep the group-centred look.
+  Regenerate
   with `tools/muler-harness/normalize-2d.js` and re-run its audit.
 - Quiz progress is step-scoped (v58.39): `scenario:<id>#<step>|molecule`.
   A comp solved/freed in one step must never satisfy another step; revisiting

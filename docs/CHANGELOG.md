@@ -8,9 +8,9 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.38`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.39`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.38 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.39 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
 
@@ -93,7 +93,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.38`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.39`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`
@@ -643,6 +643,29 @@ eyeballs #139/#140/#154.
   crossings through the moved backplates; condensed-zigzag spot checks align
   the same way. `probe-final`, `probe-compact-main`, `probe-coverage56` green,
   `node --check`, `git diff --check`. `?v=59.38`.
+- **Skeletal CHn labels keep the C on the atom + terminal Hn flip (v59.39,
+  owner request).** The CHn toggle on a skeletal molecule switches to
+  `condensedZigZag`, whose bonds are diagonal, so the v59.38 all-vertical test
+  never fired and the label stayed group-centred (text x − 160): the C glyph sat
+  a third of a bond left of the atom. `fAddHydrogens2SVG()` now takes a `keepC`
+  path whenever `mode2D === "condensedZigZag"`, a label is on a **terminal
+  carbon**, or a condensed label has all-vertical bonds; it keeps the unshifted
+  JSME text x, so the C sits on the atom. A terminal carbon (exactly one heavy
+  neighbour; double/triple bond lines merged by far-endpoint clustering) whose
+  neighbour is to the **right** renders **HₙC** — H first, C on the atom, Hₙ
+  away from the bond — in both `condensed` and `condensedZigZag`; other terminal
+  labels keep `CHₙ`, and non-terminal condensed labels keep the v59.38
+  group-centred look (non-terminal zigzag keeps the C on the atom). The C tspan
+  carries `dy="-70"` in the flipped form to cancel the numbered-H subscript
+  baseline, and the white backplate is fitted to the text (10-unit margin)
+  instead of the old 600-wide plate, so a terminal bond reaches the C. This
+  gives the textbook `H₃C–CH₃` condensed form. CH/CH₄ and heteroatoms are
+  untouched. Verified headlessly: flipped and non-flipped C centres all 16.8
+  units from the atom (the double-bond case straddles the atom at 45.6), plain
+  condensed keeps non-terminal horizontal labels at 153.2, and a 14-molecule ×
+  2-mode sweep found 0 foreign bond crossings through the fitted backplates.
+  `probe-final`, `probe-compact-main`, `probe-coverage56` green, `node --check`,
+  `git diff --check`; `?v=59.39`.
 - **Docs resync (2026-11-23, docs-only).** Current-tree references were synced
   to v59.10 across `README`, `AGENTS`, `PROJECT-PLAN`/`PROJECT-PLAN-GR`,
   `LAYERS-PLAN`, `didactic-scenario-plan` and the harness README; the EN

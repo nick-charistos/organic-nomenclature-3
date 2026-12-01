@@ -95,7 +95,7 @@ let molTaxonomy = ""
 // Engine version stamp (v59.38). Written into decline diagnostics and the v3
 // record's `derived`/`naming` stamps so an audit knows which naming rules
 // produced the data. Keep in sync with the `?v=` refs in mulermoc-nom-59.html.
-var MULER_CORE_VERSION = "v59.38"
+var MULER_CORE_VERSION = "v59.39"
 function fMulerCoreVersion() { return MULER_CORE_VERSION }
 
 function fGetMoleculeClassification() {

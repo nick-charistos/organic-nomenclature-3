@@ -1,13 +1,15 @@
 # Session notes — 2026-11-30 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-11-30 — **v59.38 committed**
-> (`?v=59.38`; tree clean). New: condensed /
-> condensed-zigzag CHn labels on vertical bonds keep their C on the bond axis
-> (the group no longer centres on the atom; the backplate follows the label),
-> while horizontal/diagonal labels stay centred. Committed earlier:
-> **v59.37** present pick mode only with a live quiz target (no crosshair/picks
-> on solved views); **v59.36** new default scenario (old stored scenarios
-> removed); **v59.33–35** quiz tag alignment + locant companions.
+> **Resume pointer (cross-machine):** 2026-12-01 — **v59.39 working tree**
+> (`?v=59.39`; uncommitted). New: skeletal-with-CHn labels
+> (`condensedZigZag`) keep the C glyph on the atom, and terminal carbons in both
+> `condensed` and `condensedZigZag` render **H₃C** when their neighbour is to the
+> right (C on the atom, Hₙ off the bond; `H₃C–CH₃`). Non-terminal condensed
+> labels keep the v59.38 group-centred look. **v59.38 committed** condensed
+> vertical CHn alignment; **v59.37** present pick
+> mode only with a live quiz target (no crosshair/picks on solved views);
+> **v59.36** new default scenario (old stored scenarios removed);
+> **v59.33–35** quiz tag alignment + locant companions.
 > Earlier:
 > **v59.33** aligns the drawer's main-chain and locant quiz tags into one
 > chain-driven block (`fScenarioQuizAlignChainLocants`) — the chain tag requires
@@ -169,7 +171,10 @@
 > No code change (v59.11 bumps the asset refs).
 > Docs: current index `docs/README.md`; historical material in `docs/archive/`
 > (pre-v54 notes split to `docs/archive/SESSION-NOTES-pre-v54.md`).
-> Committed: v59.01 (ff2058c) + v59.02 (7e18c65) + v59.03 + v59.04 + v59.05 + v59.06 + v59.07 + v59.08 + v59.09 + v59.10 + v59.11 + v59.12 + v59.13 + v59.14 + v59.15 + v59.16 + v59.17 + v59.18 + v59.19 + v59.20 + v59.21 + v59.22 (9ecd22c) + v59.23 (460a5a2) + v59.24 (4443e2f) + v59.25 (013726c) + v59.29 (de11ad4; includes v59.26–29) + docs handoff (e2f4777) + v59.30–32 (36c4b42) + v59.33–35 (f5b301b) + credits (3822036) + v59.36 (41eb0bf) + v59.37 (d9b6861) + v59.38.
+> Committed: v59.01 (ff2058c) + v59.02 (7e18c65) + v59.03 + v59.04 + v59.05 + v59.06 + v59.07 + v59.08 + v59.09 + v59.10 + v59.11 + v59.12 + v59.13 + v59.14 + v59.15 + v59.16 + v59.17 + v59.18 + v59.19 + v59.20 + v59.21 + v59.22 (9ecd22c) + v59.23 (460a5a2) + v59.24 (4443e2f) + v59.25 (013726c) + v59.29 (de11ad4; includes v59.26–29) + docs handoff (e2f4777) + v59.30–32 (36c4b42) + v59.33–35 (f5b301b) + credits (3822036) + v59.36 (41eb0bf) + v59.37 (d9b6861) + v59.38 (4afb271).
+> **Working tree (uncommitted, 2026-12-01):** v59.39 (skeletal-with-CHn labels
+> keep the C on the atom; plain condensed unchanged). Asset refs are
+> `?v=59.39`. Owner verifies; commit pending.
 > **Committed in v59.38:** condensed / condensed-zigzag CHn labels on
 > vertical bonds keep the C on the bond axis (unshifted JSME x; backplate +40),
 > horizontal/diagonal labels stay group-centred. **Committed in v59.36:** the default scenario is
@@ -1183,3 +1188,9 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Cause: `fAddHydrogens2SVG()` grew each JSME `C` label into `CHn` and shifted the text 160 units left (backplate 120) to keep the whole group centred on the atom; a vertical bond therefore pointed between the C and its H.
 * Fix: the function now collects the SVG bond lines and, for a CH₂/CH₃ label whose touching bonds are **all vertical** (`|x1−x2| < 1`), keeps the unshifted JSME text x (C glyph on the bond axis) and moves the backplate with it (`+40`, width 600). Horizontal/diagonal labels keep the centred look; mixed-bond branch CH atoms stay centred; heteroatom labels are JSME-native and untouched.
 * Verified headlessly: 2,2-dimethylpropane / 2-methylpropane vertical CH₃ text x = atom − 90 (axis through C, backplate +40), horizontal CH₃ unchanged; propane fully unchanged; corpus sweep in condensed over all 154 molecules (150 vertical CHn labels) → 0 text overlaps, 0 foreign bond crossings through the moved backplates; condensed-zigzag spot checks align the same way. `probe-final`, `probe-compact-main`, `probe-coverage56` green, `node --check`, `git diff --check`. `?v=59.38`. Committed in v59.38.
+
+## 2026-12-01 - skeletal-with-CHn labels keep the C on the atom (?v=59.39, owner request)
+* Owner: "in skeletal with CHn the C should be centered on bond endpoint." The CHn toggle on a skeletal molecule switches `mode2D` to `condensedZigZag`; its bonds are diagonal, so the v59.38 all-vertical test never fired and every label kept the group-centred shift (`text x − 160`), leaving the C about a third of a bond left of the atom.
+* Fix in `fAddHydrogens2SVG()`: new `keepC = (mode2D === "condensedZigZag") || terminal || verticalLabel`. In zigzag every CH₂/CH₃ label keeps the unshifted JSME text x; a **terminal carbon** does so in every 2D rep.
+* Follow-up (same batch, owner): terminal carbons whose single neighbour is to the **right** now render **HₙC** (H first, C on the atom, Hₙ away from the bond) in both `condensed` and `condensedZigZag`, giving the textbook `H₃C–CH₃`. `fTerminalLabelInfo()` reads the original C box + bond lines, merges double/triple lines by far-endpoint clustering (160-unit tolerance) and returns `{terminal, dx}`. The flipped C tspan carries `dy="-70"` to cancel the numbered-H subscript baseline, and the backplate is fitted to the text (10-unit margin) instead of the old 600-wide plate, so the terminal bond reaches the C. Non-terminal condensed labels keep the group-centred look.
+* Verified headlessly: flipped and non-flipped C centres 16.8 units from the atom (the terminal double bond of propene straddles the atom at 45.6), plain condensed non-terminal horizontal labels remain 153.2; propene H₃C–CH=CH₂, propyne H₃C–C≡CH, ethyl_4_heptane chain ends; a 14-molecule × 2-mode sweep found 0 foreign bond crossings through the fitted backplates. `probe-final`, `probe-compact-main`, `probe-coverage56` green, `node --check`, `git diff --check`. `?v=59.39`. Owner verifies the live look.

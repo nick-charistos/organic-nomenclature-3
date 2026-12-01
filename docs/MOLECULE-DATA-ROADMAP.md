@@ -1,6 +1,6 @@
 # MolWave molecule-data roadmap
 
-Status: planning — development mode is v59.38 (`?v=59.38`; committed 2026-11-30)
+Status: planning — development mode is v59.39 (`?v=59.39`; working tree 2026-12-01)
 
 Progress: v59.23 exports engine-test molecules as JSON (`schemaVersion: 2`,
 flat legacy record + stamp — a **stopgap**) and stores the `unsupported` naming
