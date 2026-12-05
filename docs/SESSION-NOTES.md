@@ -1,12 +1,14 @@
-# Session notes — 2026-11-30 (resume point for next session, other machine)
+# Session notes — 2026-12-05 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-01 — **v59.39 working tree**
-> (`?v=59.39`; uncommitted). New: skeletal-with-CHn labels
-> (`condensedZigZag`) keep the C glyph on the atom, and terminal carbons in both
-> `condensed` and `condensedZigZag` render **H₃C** when their neighbour is to the
-> right (C on the atom, Hₙ off the bond; `H₃C–CH₃`). Non-terminal condensed
-> labels keep the v59.38 group-centred look. **v59.38 committed** condensed
-> vertical CHn alignment; **v59.37** present pick
+> **Resume pointer (cross-machine):** 2026-12-05 — **v59.40 committed**
+> (`?v=59.40`; tree clean). New: a solved
+> substituent keeps its 3D green in presentation quiz mode —
+> `fMulerSelectPushState` no longer erases the 3D paint on a target-less
+> classic/solved display, and `fMulerPresentSolved3DFlush` (called from the new
+> `javascript "fMulerAfter3DLoad()"` tail of the load script) re-asserts the
+> component after the SDF load clears. **v59.39 committed** skeletal-with-CHn
+> labels keep the C glyph on the atom, terminal `H₃C` flip; **v59.38**
+> condensed vertical CHn alignment; **v59.37** present pick
 > mode only with a live quiz target (no crosshair/picks on solved views);
 > **v59.36** new default scenario (old stored scenarios removed);
 > **v59.33–35** quiz tag alignment + locant companions.
@@ -171,7 +173,7 @@
 > No code change (v59.11 bumps the asset refs).
 > Docs: current index `docs/README.md`; historical material in `docs/archive/`
 > (pre-v54 notes split to `docs/archive/SESSION-NOTES-pre-v54.md`).
-> Committed: v59.01 (ff2058c) + v59.02 (7e18c65) + v59.03 + v59.04 + v59.05 + v59.06 + v59.07 + v59.08 + v59.09 + v59.10 + v59.11 + v59.12 + v59.13 + v59.14 + v59.15 + v59.16 + v59.17 + v59.18 + v59.19 + v59.20 + v59.21 + v59.22 (9ecd22c) + v59.23 (460a5a2) + v59.24 (4443e2f) + v59.25 (013726c) + v59.29 (de11ad4; includes v59.26–29) + docs handoff (e2f4777) + v59.30–32 (36c4b42) + v59.33–35 (f5b301b) + credits (3822036) + v59.36 (41eb0bf) + v59.37 (d9b6861) + v59.38 (4afb271).
+> Committed: v59.01 (ff2058c) + v59.02 (7e18c65) + v59.03 + v59.04 + v59.05 + v59.06 + v59.07 + v59.08 + v59.09 + v59.10 + v59.11 + v59.12 + v59.13 + v59.14 + v59.15 + v59.16 + v59.17 + v59.18 + v59.19 + v59.20 + v59.21 + v59.22 (9ecd22c) + v59.23 (460a5a2) + v59.24 (4443e2f) + v59.25 (013726c) + v59.29 (de11ad4; includes v59.26–29) + docs handoff (e2f4777) + v59.30–32 (36c4b42) + v59.33–35 (f5b301b) + credits (3822036) + v59.36 (41eb0bf) + v59.37 (d9b6861) + v59.38 (4afb271) + v59.39 (161da15) + v59.40.
 > **Working tree (uncommitted, 2026-12-01):** v59.39 (skeletal-with-CHn labels
 > keep the C on the atom; plain condensed unchanged). Asset refs are
 > `?v=59.39`. Owner verifies; commit pending.
@@ -1194,3 +1196,9 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Fix in `fAddHydrogens2SVG()`: new `keepC = (mode2D === "condensedZigZag") || terminal || verticalLabel`. In zigzag every CH₂/CH₃ label keeps the unshifted JSME text x; a **terminal carbon** does so in every 2D rep.
 * Follow-up (same batch, owner): terminal carbons whose single neighbour is to the **right** now render **HₙC** (H first, C on the atom, Hₙ away from the bond) in both `condensed` and `condensedZigZag`, giving the textbook `H₃C–CH₃`. `fTerminalLabelInfo()` reads the original C box + bond lines, merges double/triple lines by far-endpoint clustering (160-unit tolerance) and returns `{terminal, dx}`. The flipped C tspan carries `dy="-70"` to cancel the numbered-H subscript baseline, and the backplate is fitted to the text (10-unit margin) instead of the old 600-wide plate, so the terminal bond reaches the C. Non-terminal condensed labels keep the group-centred look.
 * Verified headlessly: flipped and non-flipped C centres 16.8 units from the atom (the terminal double bond of propene straddles the atom at 45.6), plain condensed non-terminal horizontal labels remain 153.2; propene H₃C–CH=CH₂, propyne H₃C–C≡CH, ethyl_4_heptane chain ends; a 14-molecule × 2-mode sweep found 0 foreign bond crossings through the fitted backplates. `probe-final`, `probe-compact-main`, `probe-coverage56` green, `node --check`, `git diff --check`. `?v=59.39`. Owner verifies the live look.
+
+## 2026-12-05 - Present solved-component 3D green (?v=59.40, owner report)
+* Owner report: in presentation mode/quiz the 3D substitute is not highlighted green when solved (2D is).
+* Cause 1 (regression from v59.37): `fMulerSelectPushState()` treats `fMulerSelectPresentBlocked()` as “Present hides the selection” and erased the 3D atom colours on every repaint. After v59.37 the block is true whenever no live quiz target exists, i.e. on every solved/classic display, so the shared atom-colour channel lost the component green. It now erases only when there is actual 3D pick paint (`sel.atoms3D`/`bonds3D`) and no classic `.selected` display.
+* Cause 2: the SDF load tail (`select all; color atoms none` + init-3 style) clears any paint issued before the model finishes loading (pre-solved step entry / revisit). New `fMulerPresentSolved3DFlush()` repaints the selected solved/classic component once the 3D analysis is fresh (no target, no arming; `__mulerQuizReward` lets `fExplainNameComp` through its selection guard), and the load script now ends with `javascript "fMulerAfter3DLoad()"` — a page callback that runs after the queued load+init clears and calls the Present flush, the authoring sticky flush and the scenario pending-highlight hook.
+* Verified headlessly with a temporary Playwright probe (deleted): dimethyl-2,4-pentanone-3, `compSecondSub1` quiz step; solved display after a forced late `fLoadMol3D()` → last 3D colour script is the green `X79dc6d` set (`atomno=6,7`), and a classic solved-box click after the load is green again. `probe-scenario-quiz`, `probe-final`, `probe-compact-main` green, `node --check`, `git diff --check`. `?v=59.40`. Committed in v59.40.

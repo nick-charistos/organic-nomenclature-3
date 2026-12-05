@@ -3757,6 +3757,33 @@ function fMulerSticky3DFlush() {
   } catch (e) {}
 }
 
+// v59.39: Present solved-display 3D flush. A quiz step loads its SDF after the
+// solved display may already have painted; the load tail's
+// "select all; color atoms none" then wipes the green. Repaint the selected
+// solved/classic component once the 3D analysis is fresh — no arming, no
+// picking, no target (a live task owns its own paint). The reward flag lets
+// fExplainNameComp through its selection-mode guard for this one call.
+function fMulerPresentSolved3DFlush() {
+  try {
+    if (typeof window === "undefined") return false;
+    if (typeof fMulerSelectPresenting !== "function" || !fMulerSelectPresenting()) return false;
+    if (window.MulerDraft) return false;
+    if (window.MulerQuizTarget) return false;
+    var mode = "none";
+    try { mode = (typeof nameAnalysisMode !== "undefined") ? String(nameAnalysisMode || "none") : "none"; } catch (eM) { mode = "none"; }
+    if (!mode || mode === "none") return false;
+    var box = null;
+    try { box = document.querySelector("#nameAnalysis .nameCompBox.selected"); } catch (eB) { box = null; }
+    if (!box) return false;
+    if (typeof fMuler3DAnalysisFresh === "function" && !fMuler3DAnalysisFresh()) return false;
+    var prev = (typeof window.__mulerQuizReward !== "undefined") ? window.__mulerQuizReward === true : false;
+    try { window.__mulerQuizReward = true; } catch (eR) {}
+    try { if (typeof fExplainNameComp === "function") fExplainNameComp(); } catch (eE) {}
+    finally { try { window.__mulerQuizReward = prev; } catch (eR2) {} }
+    return true;
+  } catch (e) { return false; }
+}
+
 // Toggle-to-empty 3D erase. Push3D no-ops on empty state (reward-green
 // protection), so a toggle that empties the pick must erase explicitly.
 // Called before quiz refresh (the green is painted after, so always safe).
@@ -6240,10 +6267,19 @@ function fMulerSelectPushState() {
     try { presenting = (typeof fMulerSelectPresentBlocked === "function") ? !!fMulerSelectPresentBlocked() : !!fMulerSelectPresenting(); } catch (ePr) { presenting = false; }
     if (presenting) {
       // Hidden in Present: merge() already degrades to component-only when
-      // presenting, so a plain push hides the selection (state kept). 3D selection paint
-      // is erased outright (repaint restores it on exit); Esc stays guarded
-      // out in Present (see the document keydown handler).
-      try { if (typeof fMulerSelectClear3DPaint === "function") fMulerSelectClear3DPaint(); } catch (ePC) {}
+      // presenting, so a plain push hides the selection (state kept). 3D
+      // selection paint is erased only when there is actual pick paint to
+      // hide — erasing on a solved/classic display would wipe the component
+      // green (one shared atom-color channel, v59.40). Esc stays guarded out
+      // in Present (see the document keydown handler).
+      var _eraseSel3D = false;
+      try {
+        var _classicSel = !!document.querySelector("#nameAnalysis .nameCompBox.selected");
+        var _hasSel3D = !!(sel && ((Array.isArray(sel.atoms3D) && sel.atoms3D.length) ||
+          (Array.isArray(sel.bonds3D) && sel.bonds3D.length)));
+        _eraseSel3D = _hasSel3D && !_classicSel;
+      } catch (eEr) { _eraseSel3D = false; }
+      try { if (_eraseSel3D && typeof fMulerSelectClear3DPaint === "function") fMulerSelectClear3DPaint(); } catch (ePC) {}
       try { if (typeof fMulerSelectPush === "function") fMulerSelectPush(); } catch (ePP) {}
       return;
     }
@@ -13512,7 +13548,8 @@ function fLoadMol3D() {
         try { _pickTail = (typeof fMulerSelectPickingScript === "function") ? fMulerSelectPickingScript() : ""; } catch (ePT) { _pickTail = ""; }
         var _inlineOk = fJSmolLoadInlineSDF(jmolAppletNomeclature, selectedExample.sdf3D,
           "script spt/init-3-59.spt;" + zoomInline + movetoInline + _pickTail +
-          (typeof fMolVis3DScript === "function" ? " " + fMolVis3DScript() + ";" : ""));
+          (typeof fMolVis3DScript === "function" ? " " + fMolVis3DScript() + ";" : "") +
+          ' javascript "fMulerAfter3DLoad()";');
         // v58.12: the applet now sits on this tail — record it so the picking
         // sync does not skip a needed update (and does not resend it).
         try { if (typeof window !== "undefined") window.__mulerPickScriptSync = _inlineOk ? _pickTail : null; } catch (ePMI) {}
@@ -13554,6 +13591,9 @@ function fLoadMol3D() {
     var _visTail = fMolVis3DScript();
     if (_visTail) _loadCmd += " " + _visTail + ";";
   } catch (eVS) { /* style tail best-effort */ }
+  // v59.40: page callback at the end of the queued load — repaints a solved /
+  // classic component display that the load tail's color clears would wipe.
+  _loadCmd += ' javascript "fMulerAfter3DLoad()";';
   var _loadRes = fJSmolScript(jmolAppletNomeclature, _loadCmd);
   // v58.12: the queued script ends on this tail — record it so the picking
   // sync knows the applet's state (null when the applet refused the load).
@@ -13568,6 +13608,22 @@ function fLoadMol3D() {
 }
 
 // ── fFetchAndParse3D ──────────────────────────────────────────────────────
+
+// v59.40: page callback appended to the JSmol load queue (javascript
+// "fMulerAfter3DLoad()"). Runs after the load + init-3 style clears, so a
+// solved/classic component display can be re-asserted in 3D. Idempotent and
+// guarded by the live molecule / fresh analysis checks in the callees.
+function fMulerAfter3DLoad() {
+  try {
+    if (typeof window === "undefined") return;
+    if (typeof selectedMol === "undefined" || !selectedMol) return;
+    try { if (typeof fMulerSticky3DFlush === "function") fMulerSticky3DFlush(); } catch (eS) {}
+    try { if (typeof fMulerPresentSolved3DFlush === "function") fMulerPresentSolved3DFlush(); } catch (eP) {}
+    try {
+      if (typeof window.fScenarioOn3DParsed === "function") window.fScenarioOn3DParsed(selectedMol);
+    } catch (eC) {}
+  } catch (e) {}
+}
 
 function fFetchAndParse3D() {
   if (!selectedMol || !nameExamples[selectedMol]) {
@@ -13590,6 +13646,9 @@ function fFetchAndParse3D() {
     } catch (e) {
       /* scenario absent */
     }
+    // v59.39: restore a Present solved/classic component display that the 3D
+    // load tail cleared (inline SDF path).
+    try { if (typeof fMulerPresentSolved3DFlush === "function") fMulerPresentSolved3DFlush(); } catch (eSF0) {}
     return;
   }
   fetch(url)
@@ -13616,6 +13675,9 @@ function fFetchAndParse3D() {
       } catch (e) {
         /* scenario absent */
       }
+      // v59.39: the JSmol load tail clears atom colors after a solved display
+      // may have painted — re-assert the Present solved/classic component.
+      try { if (typeof fMulerPresentSolved3DFlush === "function") fMulerPresentSolved3DFlush(); } catch (eSF) {}
     })
     .catch(function (e) {
       // console.warn("[3D parse failed]", url, e);

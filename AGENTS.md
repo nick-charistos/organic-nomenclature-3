@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.39** (2026-12-01).
+`mulermoc-nom-59.html`. Current live version: **v59.40** (2026-12-05).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -270,6 +270,15 @@ Update docs in the same commit as the change:
   capable) still pick. `fMulerPresentSyncPickChrome()` keeps `.selecting` in
   step with the gate (selection repaint, disarm, quiz apply) — do not re-add an
   unconditional `.selecting` on Present apply.
+- Present solved 3D green (v59.40): a solved/classic component display must stay
+  green in 3D. `fMulerSelectPushState()` may erase the 3D selection paint in
+  Present **only** when real pick paint exists (`sel.atoms3D`/`bonds3D`) and no
+  classic `.selected` display is up — erasing on a target-less display wipes the
+  component green (shared atom-colour channel). The SDF load script ends with
+  `javascript "fMulerAfter3DLoad()"`; that page callback (plus
+  `fMulerPresentSolved3DFlush()` on the analysis fetch completion) re-asserts
+  the component after the load tail's colour clears. Keep the load tail's
+  `javascript` command and the flush order (load clears → flush) intact.
 - Deferred quiz markers (v58.44): `quiz.mol:""` is valid only on a
   menu-carrying step. `fScenarioQuizPinMolecule()` pins it to `selectedMol`,
   drops the menu-only `types`, and materializes capable `modes` when the step

@@ -8,9 +8,9 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.39`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.40`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.39 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.40 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
 
@@ -93,7 +93,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.39`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.40`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`
@@ -666,6 +666,23 @@ eyeballs #139/#140/#154.
   2-mode sweep found 0 foreign bond crossings through the fitted backplates.
   `probe-final`, `probe-compact-main`, `probe-coverage56` green, `node --check`,
   `git diff --check`; `?v=59.39`.
+- **Present solved-component 3D green (v59.40, owner report).** A solved
+  substituent stayed green in 2D but not in 3D in presentation quiz mode. Two
+  causes: (1) since v59.37 `fMulerSelectPushState()` treated a Present step with
+  no live quiz target as “hide the selection” and erased the 3D atom colours on
+  every repaint — the shared colour channel took the component green with it;
+  it now erases only when there is actual pick paint (3D selection atoms/bonds)
+  and no classic `.selected` display; (2) the SDF load tail (`select all; color
+  atoms none`) clears any paint issued before the model finished loading.
+  `fMulerPresentSolved3DFlush()` re-asserts the selected solved/classic
+  component after the 3D analysis is fresh, and the load script now ends with
+  `javascript "fMulerAfter3DLoad()"` so the same flush runs after the queued
+  load+init clears (authoring sticky flush + the scenario pending highlight are
+  included there too). Verified headlessly: solved substitute
+  (dimethyl-2,4-pentanone-3, `compSecondSub1`) → last 3D colour script is the
+  green `X79dc6d` set after a forced reload and after a classic solved click;
+  `probe-scenario-quiz`, `probe-final`, `probe-compact-main` green,
+  `node --check`, `git diff --check`. `?v=59.40`.
 - **Docs resync (2026-11-23, docs-only).** Current-tree references were synced
   to v59.10 across `README`, `AGENTS`, `PROJECT-PLAN`/`PROJECT-PLAN-GR`,
   `LAYERS-PLAN`, `didactic-scenario-plan` and the harness README; the EN
