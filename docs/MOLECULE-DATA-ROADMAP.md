@@ -1,6 +1,6 @@
 # MolWave molecule-data roadmap
 
-Status: planning — development mode is v59.48 (`?v=59.48`; working tree 2026-12-22)
+Status: planning — development mode is v59.48 (`?v=59.48`; committed & pushed `d57924a`, 2026-12-22)
 
 Progress: v59.23 exports engine-test molecules as JSON (`schemaVersion: 2`,
 flat legacy record + stamp — a **stopgap**) and stores the `unsupported` naming
@@ -603,7 +603,7 @@ runs in `files` mode, loads 2 valid records (155 menu rows), builds both
 `mainChain_*`, selects a new `?mol=` deep link, and reports the malformed file
 without blocking; no page errors.
 
-### M6 — Migrate the 154 built-ins — DONE (v59.48 working tree)
+### M6 — Migrate the 154 built-ins — DONE (v59.48, `d57924a`)
 
 - [x] Convert current `nameExamples` entries to `molecules/builtin/*.json`
       (v3 shape; `MOL2D` text and `file3D` SDF inline). Done as one batch via

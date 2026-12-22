@@ -1,19 +1,25 @@
 # Session notes — 2026-12-22 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-22 — **v59.48 working tree**
-> (`?v=59.48`; uncommitted with the v59.44–v59.48 batch). Done: title-bar
-> Load/Export JSON icons (up-arrow `loadMolecule` + 20px molecule buttons);
-> M2b mirrored-chain probe; M4 naming audit (`audit-naming.js --bless`,
+> **Resume pointer (cross-machine):** 2026-12-22 — **v59.48 committed &
+> pushed** (`d57924a`, `origin/main` matches; `?v=59.48`). Done in the batch:
+> title-bar Load/Export JSON icons (up-arrow `loadMolecule` + 20px molecule
+> buttons); M2b mirrored-chain probe; M4 naming audit (`audit-naming.js --bless`,
 > `reference.history`); M5 dev per-file loader (`js/mulermoc-nom-loader-59.js`,
 > `/api/molecules`, `MulerDataReady`, `menuIndex`, bundled fallback); M6 154
 > built-ins migrated to `molecules/builtin/*.json` (audit + validator 154/154,
 > menu/probe parity); v59.47 inline-3D custom JSON fix (`fInitData` respects
 > `sdf3D`); v59.48 Arial override for 2D SVG labels in Firefox. **Next:** M7
-> release generator (generated bundles/menu index/thumbs). **v59.42 committed**
-> (`b22dfeb`): JSON-only export + M3 dev JSON sandbox, shared `MulerRecord`;
-> **v59.41** (`4356bab`) schema v3 + samples + validator; baseline commit
-> `6d72268` (`probe-name-baseline.js` + `name-baseline.json`). **v59.40
-> committed** (`?v=59.40`): a solved
+> release generator (generated bundles/menu index/thumbs); post-2013 later.
+> **From home:** `git pull`; `node tools\muler-harness\server.js 8901`;
+> `http://localhost:8901/mulermoc-nom-59.html?lang=gr` (dev loader mode
+> `files` with `/api/molecules`, bundled fallback otherwise). Local-only note:
+> two user custom JSONs (`custom_3_4_dimethylnonane`,
+> `custom_3_5_7_trimethylundecane`) are staged in the work index but **not**
+> committed/pushed; re-add or drop them on the other machine. **v59.42
+> committed** (`b22dfeb`): JSON-only export + M3 dev JSON sandbox, shared
+> `MulerRecord`; **v59.41** (`4356bab`) schema v3 + samples + validator;
+> baseline commit `6d72268` (`probe-name-baseline.js` + `name-baseline.json`).
+> **v59.40 committed** (`?v=59.40`): a solved
 > substituent keeps its 3D green in presentation quiz mode —
 > `fMulerSelectPushState` no longer erases the 3D paint on a target-less
 > classic/solved display, and `fMulerPresentSolved3DFlush` (called from the new
