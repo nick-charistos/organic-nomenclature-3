@@ -1,0 +1,686 @@
+{
+ "format": "mulermoc-name-baseline",
+ "version": 1,
+ "core": "v59.40",
+ "count": 154,
+ "molecules": {
+  "Oxopropanoic_acid": {
+   "gr": "2-οξοπροπανικό οξύ",
+   "en": "2-oxopropanoic acid"
+  },
+  "aminobutanoic_acid_3": {
+   "gr": "3-αμινοβουτανικό οξύ",
+   "en": "3-aminobutanoic acid"
+  },
+  "bromo_2_chlorobutane_3": {
+   "gr": "2-βρωμο-3-χλωροβουτάνιο",
+   "en": "2-bromo-3-chlorobutane"
+  },
+  "bromo_3_chloropentane_1": {
+   "gr": "3-βρωμο-1-χλωροπεντάνιο",
+   "en": "3-bromo-1-chloropentane"
+  },
+  "bromo_4_butene_1": {
+   "gr": "4-βρωμο-1-βουτένιο",
+   "en": "4-bromobut-1-ene"
+  },
+  "bromopropane_2": {
+   "gr": "2-βρωμοπροπάνιο",
+   "en": "2-bromopropane"
+  },
+  "butadiene_1_2": {
+   "gr": "1,2-βουταδιένιο",
+   "en": "buta-1,2-diene"
+  },
+  "butadiene_1_3": {
+   "gr": "1,3-βουταδιένιο",
+   "en": "buta-1,3-diene"
+  },
+  "butanal": {
+   "gr": "βουτανάλη",
+   "en": "butanal"
+  },
+  "butane": {
+   "gr": "βουτάνιο",
+   "en": "butane"
+  },
+  "butanenitrile": {
+   "gr": "βουτανονιτρίλιο",
+   "en": "butanenitrile"
+  },
+  "butanoic_acid": {
+   "gr": "βουτανικό οξύ",
+   "en": "butanoic acid"
+  },
+  "butanol_1": {
+   "gr": "1-βουτανόλη",
+   "en": "butan-1-ol"
+  },
+  "butanol_2": {
+   "gr": "2-βουτανόλη",
+   "en": "butan-2-ol"
+  },
+  "butanone": {
+   "gr": "βουτανόνη",
+   "en": "butan-2-one"
+  },
+  "buten_1_yne_3": {
+   "gr": "1-βουτεν-3-ίνιο",
+   "en": "but-1-en-3-yne"
+  },
+  "butene_1": {
+   "gr": "1-βουτένιο",
+   "en": "but-1-ene"
+  },
+  "butene_2": {
+   "gr": "2-βουτένιο",
+   "en": "but-2-ene"
+  },
+  "butene_3_ol_2": {
+   "gr": "3-βουτεν-2-όλη",
+   "en": "but-3-en-2-ol"
+  },
+  "butyl_methyl_ether": {
+   "gr": "1-μεθοξυβουτάνιο",
+   "en": "1-methoxybutane",
+   "grCommon": "βουτυλομεθυλαιθέρας",
+   "enCommon": "butyl methyl ether"
+  },
+  "butyl_propanoate": {
+   "gr": "προπανικός βουτυλεστέρας",
+   "en": "butyl propanoate"
+  },
+  "butyne_1": {
+   "gr": "1-βουτίνιο",
+   "en": "but-1-yne"
+  },
+  "butyne_2": {
+   "gr": "2-βουτίνιο",
+   "en": "but-2-yne"
+  },
+  "chlorobutane_1": {
+   "gr": "1-χλωροβουτάνιο",
+   "en": "1-chlorobutane"
+  },
+  "dichlorobutane_2_2": {
+   "gr": "2,2-διχλωροβουτάνιο",
+   "en": "2,2-dichlorobutane"
+  },
+  "diethyl_4_5_dimethyl_2_6_heptanone_3": {
+   "gr": "4,5-διαιθυλο-2,6-διμεθυλο-3-επτανόνη",
+   "en": "4,5-diethyl-2,6-dimethylheptan-3-one"
+  },
+  "diethyl_ether": {
+   "gr": "αιθοξυαιθάνιο",
+   "en": "ethoxyethane",
+   "grCommon": "διαιθυλαιθέρας",
+   "enCommon": "diethyl ether"
+  },
+  "dihydroxybutanedioic_acid_2_3": {
+   "gr": "2,3-διυδροξυβουτανοδιικό οξύ",
+   "en": "2,3-dihydroxybutanedioic acid"
+  },
+  "dimethyl_2_2_butane": {
+   "gr": "2,2-διμεθυλοβουτάνιο",
+   "en": "2,2-dimethylbutane"
+  },
+  "dimethyl_2_2_pentanol_3": {
+   "gr": "2,2-διμεθυλο-3-πεντανόλη",
+   "en": "2,2-dimethylpentan-3-ol"
+  },
+  "dimethyl_2_2_propane": {
+   "gr": "2,2-διμεθυλοπροπάνιο",
+   "en": "2,2-dimethylpropane"
+  },
+  "dimethyl_2_2_propanoic_acid": {
+   "gr": "2,2-διμεθυλοπροπανικό οξύ",
+   "en": "2,2-dimethylpropanoic acid"
+  },
+  "dimethyl_2_3_butanal": {
+   "gr": "2,3-διμεθυλοβουτανάλη",
+   "en": "2,3-dimethylbutanal"
+  },
+  "dimethyl_2_3_butane": {
+   "gr": "2,3-διμεθυλοβουτάνιο",
+   "en": "2,3-dimethylbutane"
+  },
+  "dimethyl_2_3_pentadiene_1_3": {
+   "gr": "2,3-διμεθυλο-1,3-πενταδιένιο",
+   "en": "2,3-dimethylpenta-1,3-diene"
+  },
+  "dimethyl_2_3_penten_1_yne_4": {
+   "gr": "2,3-διμεθυλο-1-πεντεν-4-ίνιο",
+   "en": "2,3-dimethylpent-1-en-4-yne"
+  },
+  "dimethyl_2_4_pentanone_3": {
+   "gr": "2,4-διμεθυλο-3-πεντανόνη",
+   "en": "2,4-dimethylpentan-3-one"
+  },
+  "dimethyl_4_5_hexen_5_yn_1_one_3": {
+   "gr": "4,5-διμεθυλο-5-εξεν-1-ιν-3-όνη",
+   "en": "4,5-dimethylhex-5-en-1-yn-3-one"
+  },
+  "dimethylether": {
+   "gr": "μεθοξυμεθάνιο",
+   "en": "methoxymethane",
+   "grCommon": "διμεθυλαιθέρας",
+   "enCommon": "dimethyl ether"
+  },
+  "ethanal": {
+   "gr": "αιθανάλη",
+   "en": "ethanal"
+  },
+  "ethane": {
+   "gr": "αιθάνιο",
+   "en": "ethane"
+  },
+  "ethanenitrile": {
+   "gr": "αιθανονιτρίλιο",
+   "en": "ethanenitrile"
+  },
+  "ethanoic_methyl_ester": {
+   "gr": "αιθανικός μεθυλεστέρας",
+   "en": "methyl ethanoate"
+  },
+  "ethanol": {
+   "gr": "αιθανόλη",
+   "en": "ethanol"
+  },
+  "ethene": {
+   "gr": "αιθένιο",
+   "en": "ethene"
+  },
+  "ethyl_2_butene_1": {
+   "gr": "2-αιθυλο-1-βουτένιο",
+   "en": "2-ethylbut-1-ene"
+  },
+  "ethyl_2_isopropyl_3_dimethyl_6_6_hepten_2_yn_4_dioic_acid": {
+   "gr": "2-αιθυλο-3-ισοπροπυλο-6,6-διμεθυλο-2-επτεν-4-ινοδιικό οξύ",
+   "en": "2-ethyl-3-isopropyl-6,6-dimethylhept-2-en-4-ynedioic acid",
+   "grSys": "2-αιθυλο-3-προπαν-2-υλο-6,6-διμεθυλο-2-επτεν-4-ινοδιικό οξύ",
+   "enSys": "2-ethyl-6,6-dimethyl-3-(propan-2-yl)hept-2-en-4-ynedioic acid"
+  },
+  "ethyl_2_methyl_3_hexen_2_yn_4_dial": {
+   "gr": "2-αιθυλο-3-μεθυλο-2-εξεν-4-ινοδιάλη",
+   "en": "2-ethyl-3-methylhex-2-en-4-yne-dial"
+  },
+  "ethyl_2_methyl_3_pentanal": {
+   "gr": "2-αιθυλο-3-μεθυλοπεντανάλη",
+   "en": "2-ethyl-3-methylpentanal"
+  },
+  "ethyl_2_methyl_3_pentanoic_acid": {
+   "gr": "2-αιθυλο-3-μεθυλοπεντανικό οξύ",
+   "en": "2-ethyl-3-methylpentanoic acid"
+  },
+  "ethyl_2_methyl_3_penten_2_yn_4_oic_acid": {
+   "gr": "2-αιθυλο-3-μεθυλο-2-πεντεν-4-ινικό οξύ",
+   "en": "2-ethyl-3-methylpent-2-en-4-ynoic acid"
+  },
+  "ethyl_3_dimethyl_2_5_hexane": {
+   "gr": "3-αιθυλο-2,5-διμεθυλοεξάνιο",
+   "en": "3-ethyl-2,5-dimethylhexane"
+  },
+  "ethyl_3_dimethyl_2_5_hexene_2": {
+   "gr": "3-αιθυλο-2,5-διμεθυλο-2-εξένιο",
+   "en": "3-ethyl-2,5-dimethylhex-2-ene"
+  },
+  "ethyl_3_dimethyl_4_5_hexadiene_1_4": {
+   "gr": "3-αιθυλο-4,5-διμεθυλο-1,4-εξαδιένιο",
+   "en": "3-ethyl-4,5-dimethylhexa-1,4-diene"
+  },
+  "ethyl_3_isopropyl_2_dimethyl_4_5_hexadien_2_4_dioic_acid": {
+   "gr": "3-αιθυλο-2-ισοπροπυλο-4,5-διμεθυλο-2,4-εξαδιενοδιικό οξύ",
+   "en": "3-ethyl-2-isopropyl-4,5-dimethylhexa-2,4-dienedioic acid",
+   "grSys": "3-αιθυλο-2-προπαν-2-υλο-4,5-διμεθυλο-2,4-εξαδιενοδιικό οξύ",
+   "enSys": "3-ethyl-4,5-dimethyl-2-(propan-2-yl)hexa-2,4-dienedioic acid"
+  },
+  "ethyl_3_isopropyl_2_dimethyl_4_5_hexanoic_acid": {
+   "gr": "3-αιθυλο-2-ισοπροπυλο-4,5-διμεθυλοεξανικό οξύ",
+   "en": "3-ethyl-2-isopropyl-4,5-dimethylhexanoic acid",
+   "grSys": "3-αιθυλο-2-προπαν-2-υλο-4,5-διμεθυλοεξανικό οξύ",
+   "enSys": "3-ethyl-4,5-dimethyl-2-(propan-2-yl)hexanoic acid"
+  },
+  "ethyl_3_methyl_2_pentane": {
+   "gr": "3-αιθυλο-2-μεθυλοπεντάνιο",
+   "en": "3-ethyl-2-methylpentane"
+  },
+  "ethyl_3_methyl_4_hexen_3_yn_5_ol_2": {
+   "gr": "3-αιθυλο-4-μεθυλο-3-εξεν-5-ιν-2-όλη",
+   "en": "3-ethyl-4-methylhex-3-en-5-yn-2-ol"
+  },
+  "ethyl_3_methyl_4_octen_3_yn_5_dione_2_7": {
+   "gr": "3-αιθυλο-4-μεθυλο-3-οκτεν-5-ιν-2,7-διόνη",
+   "en": "3-ethyl-4-methyloct-3-en-5-yne-2,7-dione"
+  },
+  "ethyl_3_pentane": {
+   "gr": "3-αιθυλοπεντάνιο",
+   "en": "3-ethylpentane"
+  },
+  "ethyl_4_dimethyl_2_3_hepten_2_yne_5": {
+   "gr": "4-αιθυλο-2,3-διμεθυλο-2-επτεν-5-ίνιο",
+   "en": "4-ethyl-2,3-dimethylhept-2-en-5-yne"
+  },
+  "ethyl_4_dimethyl_3_5_heptyne_1": {
+   "gr": "4-αιθυλο-3,5-διμεθυλο-1-επτίνιο",
+   "en": "4-ethyl-3,5-dimethylhept-1-yne"
+  },
+  "ethyl_4_heptane": {
+   "gr": "4-αιθυλοεπτάνιο",
+   "en": "4-ethylheptane"
+  },
+  "ethyl_4_isopropyl_3_methyl_2_hexanal": {
+   "gr": "4-αιθυλο-3-ισοπροπυλο-2-μεθυλοεξανάλη",
+   "en": "4-ethyl-3-isopropyl-2-methylhexanal",
+   "grSys": "4-αιθυλο-3-προπαν-2-υλο-2-μεθυλοεξανάλη",
+   "enSys": "4-ethyl-2-methyl-3-(propan-2-yl)hexanal"
+  },
+  "ethyl_4_penten_4_yn_2_al": {
+   "gr": "4-αιθυλο-4-πεντεν-2-ινάλη",
+   "en": "4-ethylpent-4-en-2-ynal"
+  },
+  "ethyl_isopropyl_ether": {
+   "gr": "2-αιθοξυπροπάνιο",
+   "en": "2-ethoxypropane",
+   "grCommon": "αιθυλοϊσοπροπυλαιθέρας",
+   "grCommonSys": "αιθυλοπροπαν-2-υλοαιθέρας",
+   "enCommon": "ethyl isopropyl ether",
+   "enCommonSys": "ethyl propan-2-yl ether"
+  },
+  "ethyl_methyl_ether": {
+   "gr": "μεθοξυαιθάνιο",
+   "en": "methoxyethane",
+   "grCommon": "αιθυλομεθυλαιθέρας",
+   "enCommon": "ethyl methyl ether"
+  },
+  "ethyl_propyl_ether": {
+   "gr": "1-αιθοξυπροπάνιο",
+   "en": "1-ethoxypropane",
+   "grCommon": "αιθυλοπροπυλαιθέρας",
+   "enCommon": "ethyl propyl ether"
+  },
+  "ethyl_sec_butyl_ether": {
+   "gr": "2-αιθοξυβουτάνιο",
+   "en": "2-ethoxybutane",
+   "grCommon": "αιθυλο-sec-βουτυλαιθέρας",
+   "grCommonSys": "αιθυλο-βουταν-2-υλοαιθέρας",
+   "enCommon": "ethyl- sec-butyl ether",
+   "enCommonSys": "ethyl butan-2-yl ether"
+  },
+  "ethyne": {
+   "gr": "αιθίνιο",
+   "en": "ethyne"
+  },
+  "hexen_1_yne_4": {
+   "gr": "1-εξεν-4-ίνιο",
+   "en": "hex-1-en-4-yne"
+  },
+  "hexen_2_yn_4_dioic_acid": {
+   "gr": "2-εξεν-4-ινοδιικό οξύ",
+   "en": "hex-2-en-4-ynedioic acid"
+  },
+  "hexen_2_yne_4": {
+   "gr": "2-εξεν-4-ίνιο",
+   "en": "hex-2-en-4-yne"
+  },
+  "hydroxybutanenitrile_2": {
+   "gr": "2-υδροξυβουτανονιτρίλιο",
+   "en": "2-hydroxybutanenitrile"
+  },
+  "hydroxypropanenitrile_2": {
+   "gr": "2-υδροξυπροπανονιτρίλιο",
+   "en": "2-hydroxypropanenitrile"
+  },
+  "hydroxypropanoic_acid_2": {
+   "gr": "2-υδροξυπροπανικό οξύ",
+   "en": "2-hydroxypropanoic acid"
+  },
+  "isobutyl_2_methylpropanoate": {
+   "gr": "2-μεθυλοπροπανικός ισοβουτυλεστέρας",
+   "en": "isobutyl 2-methylpropanoate",
+   "grSys": "2-μεθυλοπροπανικός 2-μεθυλοπροπυλεστέρας",
+   "enSys": "2-methylpropyl 2-methylpropanoate"
+  },
+  "isobutyl_isopropyl_ether": {
+   "gr": "1-ισοπροποξυ-2-μεθυλοπροπάνιο",
+   "en": "1-isopropoxy-2-methylpropane",
+   "grSys": "1-προπαν-2-υλοξυ-2-μεθυλοπροπάνιο",
+   "enSys": "2-methyl-1-(propan-2-yloxy)propane",
+   "grCommon": "ισοβουτυλοϊσοπροπυλαιθέρας",
+   "grCommonSys": "2-μεθυλοπροπυλοπροπαν-2-υλοαιθέρας",
+   "enCommon": "isobutyl isopropyl ether",
+   "enCommonSys": "2-methylpropyl propan-2-yl ether"
+  },
+  "isopropyl_2_3_dimethylbutanoate": {
+   "gr": "2,3-διμεθυλοβουτανικός ισοπροπυλεστέρας",
+   "en": "isopropyl 2,3-dimethylbutanoate",
+   "grSys": "2,3-διμεθυλοβουτανικός προπαν-2-υλεστέρας",
+   "enSys": "propan-2-yl 2,3-dimethylbutanoate"
+  },
+  "isopropyl_2_buten_2_dial": {
+   "gr": "2-ισοπροπυλο-2-βουτενοδιάλη",
+   "en": "2-isopropylbut-2-enedial",
+   "grSys": "2-προπαν-2-υλο-2-βουτενοδιάλη",
+   "enSys": "2-(propan-2-yl)but-2-enedial"
+  },
+  "isopropyl_4_dimethyl_3_5_heptanol_2": {
+   "gr": "4-ισοπροπυλο-3,5-διμεθυλο-2-επτανόλη",
+   "en": "4-isopropyl-3,5-dimethylheptan-2-ol",
+   "grSys": "4-προπαν-2-υλο-3,5-διμεθυλο-2-επτανόλη",
+   "enSys": "3,5-dimethyl-4-(propan-2-yl)heptan-2-ol"
+  },
+  "isopropyl_4_dimethyl_3_6_octen_3_yn_7_dione_2_5": {
+   "gr": "4-ισοπροπυλο-3,6-διμεθυλο-3-οκτεν-7-ιν-2,5-διόνη",
+   "en": "4-isopropyl-3,6-dimethyloct-3-en-7-yne-2,5-dione",
+   "grSys": "4-προπαν-2-υλο-3,6-διμεθυλο-3-οκτεν-7-ιν-2,5-διόνη",
+   "enSys": "3,6-dimethyl-4-(propan-2-yl)oct-3-en-7-yne-2,5-dione"
+  },
+  "isopropyl_5_trimethyl_2_3_7_octane": {
+   "gr": "5-ισοπροπυλο-2,3,7-τριμεθυλοοκτάνιο",
+   "en": "5-isopropyl-2,3,7-trimethyloctane",
+   "grSys": "5-προπαν-2-υλο-2,3,7-τριμεθυλοοκτάνιο",
+   "enSys": "2,3,7-trimethyl-5-(propan-2-yl)octane"
+  },
+  "isopropyl_ethanoate": {
+   "gr": "αιθανικός ισοπροπυλεστέρας",
+   "en": "isopropyl ethanoate",
+   "grSys": "αιθανικός προπαν-2-υλεστέρας",
+   "enSys": "propan-2-yl ethanoate"
+  },
+  "isopropyl_methyl_ether": {
+   "gr": "2-μεθοξυπροπάνιο",
+   "en": "2-methoxypropane",
+   "grCommon": "ισοπροπυλομεθυλαιθέρας",
+   "grCommonSys": "προπαν-2-υλομεθυλαιθέρας",
+   "enCommon": "isopropyl methyl ether",
+   "enCommonSys": "propan-2-yl methyl ether"
+  },
+  "methanal": {
+   "gr": "μεθανάλη",
+   "en": "methanal"
+  },
+  "methane": {
+   "gr": "μεθάνιο",
+   "en": "methane"
+  },
+  "methanoicacid": {
+   "gr": "μεθανικό οξύ",
+   "en": "methanoic acid"
+  },
+  "methyl_2_butane": {
+   "gr": "2-μεθυλοβουτάνιο",
+   "en": "2-methylbutane"
+  },
+  "methyl_2_buten_1_yne_3": {
+   "gr": "2-μεθυλο-1-βουτεν-3-ίνιο",
+   "en": "2-methylbut-1-en-3-yne"
+  },
+  "methyl_2_butene_1": {
+   "gr": "2-μεθυλο-1-βουτένιο",
+   "en": "2-methylbut-1-ene"
+  },
+  "methyl_2_pentane": {
+   "gr": "2-μεθυλοπεντάνιο",
+   "en": "2-methylpentane"
+  },
+  "methyl_2_propanal": {
+   "gr": "2-μεθυλοπροπανάλη",
+   "en": "2-methylpropanal"
+  },
+  "methyl_2_propane": {
+   "gr": "2-μεθυλοπροπάνιο",
+   "en": "2-methylpropane"
+  },
+  "methyl_2_propanediol_1_2": {
+   "gr": "2-μεθυλο-1,2-προπανοδιόλη",
+   "en": "2-methylpropane-1,2-diol"
+  },
+  "methyl_2_propanoic_acid": {
+   "gr": "2-μεθυλοπροπανικό οξύ",
+   "en": "2-methylpropanoic acid"
+  },
+  "methyl_2_propenal": {
+   "gr": "2-μεθυλοπροπενάλη",
+   "en": "2-methylprop-2-enal"
+  },
+  "methyl_2_propene": {
+   "gr": "2-μεθυλοπροπένιο",
+   "en": "2-methylprop-1-ene"
+  },
+  "methyl_2_propenoic_acid": {
+   "gr": "2-μεθυλο-2-προπενικό οξύ",
+   "en": "2-methylprop-2-enoic acid"
+  },
+  "methyl_3_buten_3_ol_2": {
+   "gr": "3-μεθυλο-3-βουτεν-2-όλη",
+   "en": "3-methylbut-3-en-2-ol"
+  },
+  "methyl_3_butene_1": {
+   "gr": "3-μεθυλο-1-βουτένιο",
+   "en": "3-methylbut-1-ene"
+  },
+  "methyl_3_butyne_1": {
+   "gr": "3-μεθυλο-1-βουτίνιο",
+   "en": "3-methylbut-1-yne"
+  },
+  "methyl_3_hexane": {
+   "gr": "3-μεθυλοεξάνιο",
+   "en": "3-methylhexane"
+  },
+  "methyl_3_pentadiene_1_3": {
+   "gr": "3-μεθυλο-1,3-πενταδιένιο",
+   "en": "3-methylpenta-1,3-diene"
+  },
+  "methyl_3_pentane": {
+   "gr": "3-μεθυλοπεντάνιο",
+   "en": "3-methylpentane"
+  },
+  "methyl_3_penten_2_dial": {
+   "gr": "3-μεθυλο-2-πεντενοδιάλη",
+   "en": "3-methylpent-2-enedial"
+  },
+  "methyl_3_pentyn_4_ol_2": {
+   "gr": "3-μεθυλο-4-πεντιν-2-όλη",
+   "en": "3-methylpent-4-yn-2-ol"
+  },
+  "methyl_3_pentyne_1": {
+   "gr": "3-μεθυλο-1-πεντίνιο",
+   "en": "3-methylpent-1-yne"
+  },
+  "methyl_4_pentanol_2": {
+   "gr": "4-μεθυλο-2-πεντανόλη",
+   "en": "4-methylpentan-2-ol"
+  },
+  "methyl_4_penten_4_yn_2_ol_1": {
+   "gr": "4-μεθυλο-4-πεντεν-2-ιν-1-όλη",
+   "en": "4-methylpent-4-en-2-yn-1-ol"
+  },
+  "methyl_4_pentyne_2": {
+   "gr": "4-μεθυλο-2-πεντίνιο",
+   "en": "4-methylpent-2-yne"
+  },
+  "methyl_6_hepten_3_dione_2_5": {
+   "gr": "6-μεθυλο-3-επτεν-2,5-διόνη",
+   "en": "6-methylhept-3-ene-2,5-dione"
+  },
+  "methyl_methanoate": {
+   "gr": "μεθανικός μεθυλεστέρας",
+   "en": "methyl methanoate"
+  },
+  "methyl_propyl_ether": {
+   "gr": "1-μεθοξυπροπάνιο",
+   "en": "1-methoxypropane",
+   "grCommon": "μεθυλοπροπυλαιθέρας",
+   "enCommon": "methyl propyl ether"
+  },
+  "nitroethane": {
+   "gr": "νιτροαιθάνιο",
+   "en": "nitroethane"
+  },
+  "nitropropane_2": {
+   "gr": "2-νιτροπροπάνιο",
+   "en": "2-nitropropane"
+  },
+  "oxobutanoic_acid": {
+   "gr": "4-οξοβουτανικό οξύ",
+   "en": "4-oxobutanoic acid"
+  },
+  "pentadiene_1_3": {
+   "gr": "1,3-πενταδιένιο",
+   "en": "penta-1,3-diene"
+  },
+  "pentadiene_1_4": {
+   "gr": "1,4-πενταδιένιο",
+   "en": "penta-1,4-diene"
+  },
+  "pentanal": {
+   "gr": "πεντανάλη",
+   "en": "pentanal"
+  },
+  "pentane": {
+   "gr": "πεντάνιο",
+   "en": "pentane"
+  },
+  "pentanoic_acid": {
+   "gr": "πεντανικό οξύ",
+   "en": "pentanoic acid"
+  },
+  "pentanone_2": {
+   "gr": "2-πεντανόνη",
+   "en": "pentan-2-one"
+  },
+  "pentanone_3": {
+   "gr": "3-πεντανόνη",
+   "en": "pentan-3-one"
+  },
+  "penten_1_one_3": {
+   "gr": "1-πεντεν-3-όνη",
+   "en": "pent-1-en-3-one"
+  },
+  "penten_1_yn_4_one_3": {
+   "gr": "1-πεντεν-4-ιν-3-όνη",
+   "en": "pent-1-en-4-yn-3-one"
+  },
+  "penten_2_ol_1": {
+   "gr": "2-πεντεν-1-όλη",
+   "en": "pent-2-en-1-ol"
+  },
+  "penten_2_yn_4_oic_acid": {
+   "gr": "2-πεντεν-4-ινικό οξύ",
+   "en": "pent-2-en-4-ynoic acid"
+  },
+  "penten_3_yne_1": {
+   "gr": "3-πεντεν-1-ίνιο",
+   "en": "pent-3-en-1-yne"
+  },
+  "penten_4_ol_2": {
+   "gr": "4-πεντεν-2-όλη",
+   "en": "pent-4-en-2-ol"
+  },
+  "pentyn_4_one_2": {
+   "gr": "4-πεντιν-2-όνη",
+   "en": "pent-4-yn-2-one"
+  },
+  "propadiene": {
+   "gr": "προπαδιένιο",
+   "en": "propa-1,2-diene"
+  },
+  "propanal": {
+   "gr": "προπανάλη",
+   "en": "propanal"
+  },
+  "propane": {
+   "gr": "προπάνιο",
+   "en": "propane"
+  },
+  "propanedial": {
+   "gr": "προπανοδιάλη",
+   "en": "propanedial"
+  },
+  "propanedioic_acid": {
+   "gr": "προπανοδιικό οξύ",
+   "en": "propanedioic acid"
+  },
+  "propanediol_1_2": {
+   "gr": "1,2-προπανοδιόλη",
+   "en": "propane-1,2-diol"
+  },
+  "propanenitrile": {
+   "gr": "προπανονιτρίλιο",
+   "en": "propanenitrile"
+  },
+  "propanetriol": {
+   "gr": "1,2,3-προπανοτριόλη",
+   "en": "propane-1,2,3-triol"
+  },
+  "propanoic_methyl_ester": {
+   "gr": "προπανικός μεθυλεστέρας",
+   "en": "methyl propanoate"
+  },
+  "propanol_1": {
+   "gr": "1-προπανόλη",
+   "en": "propan-1-ol"
+  },
+  "propanone": {
+   "gr": "προπανόνη",
+   "en": "propan-2-one"
+  },
+  "propenal": {
+   "gr": "προπενάλη",
+   "en": "prop-2-enal"
+  },
+  "propene": {
+   "gr": "προπένιο",
+   "en": "propene"
+  },
+  "propenoic_acid": {
+   "gr": "προπενικό οξύ",
+   "en": "prop-2-enoic acid"
+  },
+  "propionicacid": {
+   "gr": "προπανικό οξύ",
+   "en": "propanoic acid"
+  },
+  "propyl_3_hexen_1_yn_4": {
+   "gr": "3-προπυλο-1-εξεν-4-ίνιο",
+   "en": "3-propylhex-1-en-4-yne"
+  },
+  "propynal": {
+   "gr": "προπινάλη",
+   "en": "prop-2-ynal"
+  },
+  "propyne": {
+   "gr": "προπίνιο",
+   "en": "propyne"
+  },
+  "sec_butyl_ethanoate": {
+   "gr": "αιθανικός sec-βουτυλεστέρας",
+   "en": "sec-butyl ethanoate",
+   "grSys": "αιθανικός βουταν-2-υλεστέρας",
+   "enSys": "butan-2-yl ethanoate"
+  },
+  "tert_butyl_isopropyl_ether": {
+   "gr": "2-ισοπροποξυ-2-μεθυλοπροπάνιο",
+   "en": "2-isopropoxy-2-methylpropane",
+   "grSys": "2-προπαν-2-υλοξυ-2-μεθυλοπροπάνιο",
+   "enSys": "2-methyl-2-(propan-2-yloxy)propane",
+   "grCommon": "tert-βουτυλοϊσοπροπυλαιθέρας",
+   "grCommonSys": "2-μεθυλοπροπαν-2-υλοπροπαν-2-υλοαιθέρας",
+   "enCommon": "tert-butyl isopropyl ether",
+   "enCommonSys": "2-methylpropan-2-yl propan-2-yl ether"
+  },
+  "tert_butyl_methanoate": {
+   "gr": "μεθανικός tert-βουτυλεστέρας",
+   "en": "tert-butyl methanoate",
+   "grSys": "μεθανικός 2-μεθυλοπροπαν-2-υλεστέρας",
+   "enSys": "2-methylpropan-2-yl methanoate"
+  },
+  "trichloropentane_1_1_2": {
+   "gr": "1,1,2-τριχλωροπεντάνιο",
+   "en": "1,1,2-trichloropentane"
+  },
+  "trimethyl_3_4_4_pentanone_2": {
+   "gr": "3,4,4-τριμεθυλο-2-πεντανόνη",
+   "en": "3,4,4-trimethylpentan-2-one"
+  }
+ }
+}

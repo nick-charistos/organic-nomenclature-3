@@ -88,6 +88,16 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   grip/toggles corners, `.scStepText`/`.scStepSettings` blocks, controls
   non-absolute). Hard-fail; covers the Present path no other probe enters.
 - `probe-skel-joints.js` — skeletal vertex→atom assignment: for 16 molecules across aldehydes, ketones, acids, ester, alkene, alkyne, nitrile and nitro, asserts every vertex pick is an endpoint of all its incident bonds, no offset multi-line end is left unmerged, and every carbonyl carbon's incident-bond line endpoints (the old "click the carbon, get the oxygen" spot) select the carbon. Guards the C=O offset-end merge in `fMulerSelectVertices`.
+- `probe-name-baseline.js [--bless|--verbose]` — name regression baseline:
+  opens the live app once, selects every `nameExamples` molecule and records
+  its Greek name, systematic Greek substituent variant, engine English name
+  (+ systematic variant) and ether common-frame names (GR/EN, school and
+  systematic labels) into `name-baseline.json`. A normal run compares against
+  that file and lists every diff (exit 1); `--bless` rewrites it after a
+  reviewed change. Suspicious entries (empty, mixed script, stray hyphen/space)
+  are printed as non-fatal warnings. The baseline records what the engine says,
+  not a correctness verdict; main-chain selection is not recorded (that is the
+  v3 `reference.chains` / `derived.chains` layer).
 - `audit.js <port> <query|- > <width> <out>` — tooltip clip audit:
   measures every `[data-tooltip]` bubble against overflow ancestors and the
   viewport; prints TOTAL / SPILL count + offending entries.
