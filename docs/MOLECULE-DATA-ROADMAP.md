@@ -1,6 +1,6 @@
 # MolWave molecule-data roadmap
 
-Status: planning — development mode is v59.40 (`?v=59.40`; committed 2026-12-05)
+Status: planning — development mode is v59.41 (`?v=59.41`; committed 2026-12-22)
 
 Progress: v59.23 exports engine-test molecules as JSON (`schemaVersion: 2`,
 flat legacy record + stamp — a **stopgap**) and stores the `unsupported` naming
@@ -12,9 +12,12 @@ di-/bis- prefix rule; v59.26 fixes the decline-audit semantics, stamps
 builder fail closed on any untransliterable fragment; v59.28 elides the Greek
 C9 stem's final alpha before a vowel (`εννεάνιο`); v59.29 adds the ε+ι
 diaeresis (`εννεϊνόλη`, `εννεΐνιο`); v59.30 keeps the locant tasks required
-after the main chain is solved (chain→locants stay open). The record **shape** is
-frozen at v3 (2026-11-26, below); schema files, the v3 export, the normalizer,
-the per-file dev loader and the generated release bundle are not built yet.
+after the main chain is solved (chain→locants stay open); v59.41 ships schema v3
+(`molecules/schema.json`), two samples, the v3 JSON export (`fMolRecordV3`,
+single + bundle) and the pure-Node validator (`tools/muler-harness/validate-molecule.js`).
+The record **shape** is frozen at v3 (2026-11-26, below); the JSON layer is a
+fresh v3 start (no v2 normalizer; v59.23 `schemaVersion: 2` is retired). The
+per-file dev loader and the generated release bundle are not built yet.
 
 Batch order (owner, 2026-11-26): **v59.24 ether naming (done) → v59.25 di/bis
 prefixes (done) → v59.26 audit + v3 decisions (done) → schema files + export +
@@ -443,12 +446,16 @@ open questions).
 
 - [x] Decide authoritative vs derived fields (table above, 2026-11-26; full
       decision list in `docs/SCHEMA-V3-PLAN.md` §3).
-- [ ] Write `molecules/schema.json` + human-readable schema notes for v3.
+- [x] Write `molecules/schema.json` + human-readable schema notes for v3
+      (v59.41; schema lives in `molecules/schema.json`, record documentation
+      here).
 - [ ] Define the loader/runtime contract (`nameExamples`, `menuIndex`,
       `MulerDataReady`), including which saved chain fields the loader hydrates
-      (`mainChain_*` / `mainChain3D` from `reference`/`derived`).
-- [ ] Add one hand-written v3 sample plus one synthetic record whose
-      `iupac-2013` chain differs from school, and a validation checklist.
+      (`mainChain_*` / `mainChain3D` from `reference`/`derived`). (M5 work.)
+- [x] Add one hand-written v3 sample plus one synthetic record whose
+      `iupac-2013` chain differs from school, and a validation checklist
+      (v59.41: `molecules/samples/ethyl_isopropyl_ether.json`,
+      `molecules/samples/synthetic-rule-era.json`).
 
 Acceptance: a JSON file can be authored by hand and reviewed without app code;
 the synthetic record validates without the post-2013 algorithm existing.
@@ -456,15 +463,17 @@ the synthetic record validates without the post-2013 algorithm existing.
 ### M2 — JSON export (v3)
 
 - [x] Add “Export molecule JSON” (one object, no JS wrapper) — v59.23, flat v2.
-- [ ] Replace the v2 payload with the v3 shape (`representations`, `reference`,
-      `provenance.verdicts`, `oracle`, `naming.rule`/`engine`, `derived`).
-- [ ] Write the v2 → v3 normalizer with the explicit field map in
-      `docs/SCHEMA-V3-PLAN.md` §6 (no silent drops).
-- [ ] Stamp `derived.engine` from `MULER_CORE_VERSION` and bundle metadata
-      (`engine`, `generatedAt`, `count`).
-- [ ] Keep legacy `.js` export temporarily for compatibility.
-- [ ] Add “Export all” JSON bundle for corpus work.
-- [ ] Use `<key>.json` filenames.
+- [x] Replace the v2 payload with the v3 shape (`representations`, `reference`,
+      `provenance.verdicts`, `oracle`, `naming.rule`/`engine`, `derived`) —
+      v59.41, `fMolRecordV3`; v2 is retired outright.
+- [x] ~~Write the v2 → v3 normalizer~~ — **dropped** (owner 2026-12-22: no
+      stored v2 JSON; JSON is a fresh v3 start).
+- [x] Stamp `derived.engine` from `MULER_CORE_VERSION` and bundle metadata
+      (`engine`, `generatedAt`, `count`) — v59.41.
+- [x] Keep legacy `.js` export temporarily for compatibility.
+- [x] Add “Export all” JSON bundle for corpus work (new session customs as a v3
+      bundle; the 154 built-ins are M6).
+- [x] Use `<key>.json` filenames.
 
 Acceptance: downloaded JSON reparses losslessly and validates against M1; the
 structural validator passes and `derived.chains[0]` equals `reference` at the
@@ -503,9 +512,11 @@ Acceptance: student JSON can be loaded without a reload and debugged immediately
 
 ### M4 — Shared validator
 
-- [ ] Node/harness structural validator for one file or a folder (schema,
+- [x] Node/harness structural validator for one file or a folder (schema,
       duplicate keys, molfile parse, atom/bond/valence, chains, formula,
-      ethers, `reference` vs `derived.chains[0]` at the same engine stamp).
+      ethers, `reference` vs `derived.chains[0]` at the same engine stamp) —
+      v59.41, `tools/muler-harness/validate-molecule.js` (skeleton landed with
+      M2; no npm dependency).
 - [ ] Playwright naming audit that regenerates `derived` and reports diffs;
       `--bless` updates `reference` with a history entry. This is separate
       because naming needs the JSME applet.
@@ -634,7 +645,9 @@ Drupal build; no runtime corpus network dependency.
 3. v59.26 audit + v3 decisions — **done**: the decline audit checks host
    carbons and P-41 seniority, `naming.rule`/`naming.engine` are written, and
    the decisions above are recorded in `docs/SCHEMA-V3-PLAN.md`.
-4. Next: schema files + v3 export + normalizer + structural validator (M1/M2/M4).
+4. v59.41 — schema files + v3 export + structural validator (M1/M2/M4
+   skeleton) — **done**; normalizer dropped (fresh v3 start).
 5. Quiz multi-chain (M2b) — verification only (pool matching already shipped),
    then the post-2013 algorithm as population.
-6. Only then start the 154-molecule migration and the release generator.
+6. Only then the Playwright naming audit, the 154-molecule migration and the
+   release generator.

@@ -8,12 +8,37 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.40`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.41`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.40 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.41 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
 
+- **Schema v3 JSON layer (v59.41).** Fresh-start molecule data contract: added
+  `molecules/schema.json` (JSON Schema draft 2020-12) and two samples —
+  `molecules/samples/ethyl_isopropyl_ether.json` (structure, ether
+  decomposition, hand-verified chains, derived block) and
+  `molecules/samples/synthetic-rule-era.json` (a synthetic `iupac-2013`
+  derived chain different from `school-pre2013`, valid without any 2013
+  algorithm). `fMolRecordV3()` in `molview-59` replaces the v59.23 flat v2 JSON
+  payload: one molecule = one `schemaVersion: 3` object with
+  `representations` (condensed/expanded/skeletal + inline 3D SDF when present),
+  `provenance` (author/note/status/human verdicts/history), `oracle` (PubChem /
+  OpenClatura / identity inputs), optional `reference`, `ethers` and `naming`,
+  and an engine-stamped `derived` block (Hill `molecularFormula` computed from
+  the molfile, `names`, `classification`, chains when a legacy record carries
+  `mainChain_*`). “Export all” writes a `mulermoc-molecule-bundle` with
+  `engine`, `generatedAt`, `count`. No v2 → v3 normalizer: the owner confirmed
+  there are no stored v2 JSON molecules; v2 is retired outright. The legacy
+  `MULERMOC_*.js` custom save is untouched. Added
+  `tools/muler-harness/validate-molecule.js` — dependency-free Node validator
+  for a file/folder/bundle (strict fields, V2000 parse, valence, carbon chain
+  paths, condensed=expanded, Hill formula, ether structure/no label text,
+  reference vs derived chains with engine-version report, naming decline,
+  duplicate keys). `?v=59.41`; `MULER_CORE_VERSION` v59.41. Verified: both
+  samples pass; a headless v3 export (single + bundle) passes; breakage tests
+  (wrong formula, broken chain, ether label, future engine, v2 record) fail
+  with clear messages; `node --check`, `git diff --check`.
 - **154 molecules.** The six branched alkanes the sibling project ships as
   `nameExamplesCustom` are now native entries: `methyl_2_butane`,
   `methyl_3_pentane`, `ethyl_3_pentane`, `dimethyl_2_2_propane`,
@@ -93,7 +118,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.40`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.41`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`

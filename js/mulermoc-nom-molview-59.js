@@ -9187,16 +9187,197 @@ function fMolDraftDownloadSingle(rec) {  // One molecule per file (Accept auto-s
   return false;
 }
 
-// JSON export (v59.23): canonical handoff format for the next data phase.
-// One molecule = one JSON object; multiple molecules = a JSON bundle.
-// The legacy .js bundle above stays available for the current script loader.
+// Hill formula from a V2000 molfile (v59.41, schema v3): explicit atoms plus
+// implicit H from normal valence and the bond table. Covers the engine's
+// element scope (C, H, N, O, halogens, B, Si, P, S) and common charges; returns
+// null for anything it cannot count safely (the caller writes null).
+function fMolRecordHillFromMolText(molText) {
+  try {
+    var m = (typeof fParseMolV2000 === "function") ? fParseMolV2000(molText) : null;
+    if (!m || !m.atoms || !m.atoms.length) return null;
+    var val = { H: 1, B: 3, C: 4, N: 3, O: 2, F: 1, Cl: 1, Br: 1, I: 1, Si: 4, P: 3, S: 2 };
+    var counts = {}, bondSum = [];
+    for (var i = 0; i < m.atoms.length; i++) {
+      var el = m.atoms[i].el;
+      counts[el] = (counts[el] || 0) + 1;
+      bondSum[i] = 0;
+    }
+    for (var j = 0; j < m.bonds.length; j++) {
+      var b = m.bonds[j];
+      var o = b[2] || 1;
+      bondSum[b[0] - 1] += o;
+      bondSum[b[1] - 1] += o;
+    }
+    for (var k = 0; k < m.atoms.length; k++) {
+      var a = m.atoms[k];
+      if (a.el === "H") continue;
+      var v = val[a.el];
+      if (v == null) return null;
+      var ch = a.chg || 0;
+      if (a.el === "C" && ch !== 0) v = 4 - Math.abs(ch);
+      else if (a.el === "N" && ch === 1) v = 4;
+      else if (a.el === "O" && ch === -1) v = 1;
+      else if (ch !== 0) return null;
+      var imp = v - bondSum[k];
+      if (imp < 0) return null;
+      if (imp > 0) counts.H = (counts.H || 0) + imp;
+    }
+    var parts = [];
+    if (counts.C) {
+      parts.push("C" + (counts.C > 1 ? counts.C : ""));
+      if (counts.H) parts.push("H" + (counts.H > 1 ? counts.H : ""));
+      delete counts.C;
+      delete counts.H;
+    }
+    var rest = Object.keys(counts).sort();
+    for (var r = 0; r < rest.length; r++) {
+      var n = counts[rest[r]];
+      if (n > 0) parts.push(rest[r] + (n > 1 ? n : ""));
+    }
+    return parts.length ? parts.join("") : null;
+  } catch (eH) { return null; }
+}
+
+// Canonical schema-v3 molecule record (v59.41, docs/SCHEMA-V3-PLAN.md).
+// Stored data (structures, provenance, verdicts, oracle inputs, decline trace)
+// plus an engine-stamped derived block; no v2 field survives unmapped.
+function fMolRecordV3(rec) {
+  var src = (rec && typeof rec === "object") ? rec : {};
+  var core = (typeof fMulerCoreVersion === "function") ? fMulerCoreVersion() : null;
+  var clone = function (v) {
+    try { return (v == null) ? v : JSON.parse(JSON.stringify(v)); } catch (eC) { return null; }
+  };
+  var out = {
+    format: "mulermoc-molecule",
+    schemaVersion: 3,
+    key: String(src.key || ""),
+    formula: String(src.formula || ""),
+    inchiKey: src.inchiKey ? String(src.inchiKey) : null,
+    aliases: Array.isArray(src.aliases) ? src.aliases.slice() : [],
+    representations: {},
+  };
+
+  // 2D forms: the draft writes condensed/skeletal normalized molfiles and
+  // derives expanded from condensed; 3D keeps its draft tier as source.
+  var reps = [
+    ["condensed", "structure2D_Condensed", "normalized"],
+    ["expanded", "structure2D_Expanded", "derived"],
+    ["skeletal", "structure2D_Skeletal", "normalized"],
+  ];
+  for (var ri = 0; ri < reps.length; ri++) {
+    if (src[reps[ri][1]]) {
+      out.representations[reps[ri][0]] = {
+        format: "mol", mdl: "V2000", mol: String(src[reps[ri][1]]), source: reps[ri][2],
+      };
+    }
+  }
+  if (src.sdf3D) {
+    var t3 = { format: "sdf", mdl: "V2000", mol: String(src.sdf3D), source: src.sdf3DSource ? String(src.sdf3DSource) : "unknown" };
+    if (src.file3D) t3.file = String(src.file3D);
+    out.representations.threeD = t3;
+  }
+
+  // Legacy stored chain fields (if present) become the verification baseline
+  // and a one-element derived pool; fresh drafts carry none until the audit.
+  var chainFields = {
+    condensed: "mainChain_Condensed",
+    expanded: "mainChain_Expanded",
+    skeletal: "mainChain_Skeletal",
+    threeD: "mainChain3D",
+  };
+  var refChains = {};
+  Object.keys(chainFields).forEach(function (rep) {
+    var c = src[chainFields[rep]];
+    if (Array.isArray(c) && c.length) refChains[rep] = c.slice();
+  });
+  if (Object.keys(refChains).length) {
+    out.reference = {
+      source: "record mainChain fields (not hand-verified)",
+      verifiedAt: null,
+      chains: { "school-pre2013": refChains },
+    };
+  }
+  if (src.ethers && typeof src.ethers === "object") out.ethers = clone(src.ethers);
+
+  var nc = (src.nameCheck && typeof src.nameCheck === "object") ? src.nameCheck : {};
+  var autoSrc = nc.enAutoSource;
+  if (["openclatura", "openclatura-sys", "pubchem", "pubchem-sys"].indexOf(autoSrc) < 0) autoSrc = null;
+  out.provenance = {
+    author: String(src.author || ""),
+    proposedName: String(src.proposedName || ""),
+    note: String(src.authorNote != null ? src.authorNote : (src.note != null ? src.note : "")),
+    status: (src.status === "candidate" || src.status === "verified") ? src.status : "draft",
+    verdicts: {
+      gr: (nc.gr === "correct" || nc.gr === "wrong") ? nc.gr : "unconfirmed",
+      en: (nc.en === "correct" || nc.en === "wrong") ? nc.en : "unconfirmed",
+      enAutoValidated: !!nc.enAutoValidated,
+      enAutoSource: autoSrc,
+    },
+    history: Array.isArray(src.history) ? (clone(src.history) || []) : [],
+  };
+
+  out.oracle = {
+    pubchem: {
+      cid: (src.pubchemCID != null && src.pubchemCID !== "") ? src.pubchemCID : null,
+      iupac: src.iupacPubchem || null,
+      title: src.titlePubchem || null,
+      systematic: src.systematicEN || null,
+    },
+    openclatura: {
+      name: src.openclaturaEN || null,
+      opsin: src.openclaturaOpsin || null,
+      done: !!src.openclaturaDone,
+    },
+    identity: {
+      smiles: src.smiles != null ? String(src.smiles) : null,
+      canonicalSmiles: src.canonicalSmiles != null ? String(src.canonicalSmiles) : null,
+    },
+  };
+
+  if (src.naming && typeof src.naming === "object") {
+    var n = clone(src.naming) || {};
+    if (!n.rule) n.rule = "school-pre2013";
+    if (!n.engine) n.engine = core;
+    out.naming = n;
+  }
+
+  // Derived block: always engine-stamped; names are the engine's stored output
+  // for this record (Greek school/sys + English school/sys when present).
+  var derived = { engine: core };
+  var formulaMol = src.structure2D_Expanded || src.sdf3D || src.structure2D_Condensed || null;
+  derived.molecularFormula = formulaMol ? fMolRecordHillFromMolText(formulaMol) : null;
+  derived.smiles = src.smiles != null ? String(src.smiles) : null;
+  if (Object.keys(refChains).length) {
+    var pool = {};
+    Object.keys(refChains).forEach(function (rep) {
+      pool[rep] = [{ atoms: refChains[rep].slice(), len: refChains[rep].length, fg: null, fgCover: 0, anchors: 0, multi: 0, dbl: 0 }];
+    });
+    derived.chains = { "school-pre2013": pool };
+  }
+  var isEther = !!(src.classification && src.classification.chemicalClass === "ethers");
+  var names = [];
+  var addName = function (lang, text, substStyle, delegated) {
+    if (!text) return;
+    var e = { lang: lang, rule: "school-pre2013", substStyle: substStyle, representation: "condensed", chain: 0, text: String(text) };
+    if (isEther) e.etherStyle = "iupac";
+    if (delegated) e.delegated = true;
+    names.push(e);
+  };
+  addName("gr", src.grName, "school", false);
+  addName("gr", src.engineName_sys, "sys", false);
+  addName("en", src.engineEN, "school", !!src.engineDelegated);
+  addName("en", src.engineEN_sys, "sys", false);
+  derived.names = names;
+  derived.classification = (src.classification && typeof src.classification === "object") ? (clone(src.classification) || {}) : {};
+  out.derived = derived;
+  return out;
+}
+
+// JSON export (v59.41): schema v3 (docs/SCHEMA-V3-PLAN.md). One molecule =
+// one JSON object; multiple molecules = a JSON bundle. The legacy .js save
+// above stays available for the current script loader.
 function fMolDraftJsonRecord(rec) {
-  var copy = {};
-  try { copy = JSON.parse(JSON.stringify(rec || {})); } catch (e) { copy = {}; }
-  if (!copy || typeof copy !== "object") copy = {};
-  copy.format = "mulermoc-molecule";
-  copy.schemaVersion = 2;
-  return copy;
+  return fMolRecordV3(rec);
 }
 
 function fMolDraftDownloadJson(recs) {
@@ -9206,11 +9387,20 @@ function fMolDraftDownloadJson(recs) {
     var payload = null;
     var filename = "";
     if (list.length === 1) {
-      payload = fMolDraftJsonRecord(list[0]);
+      payload = fMolRecordV3(list[0]);
       filename = String(list[0].key).replace(/[^A-Za-z0-9_.-]+/g, "_") + ".json";
     } else {
-      payload = { format: "mulermoc-molecule-bundle", schemaVersion: 2, molecules: {} };
-      for (var i = 0; i < list.length; i++) payload.molecules[list[i].key] = fMolDraftJsonRecord(list[i]);
+      var genAt = "";
+      try { genAt = new Date().toISOString(); } catch (eG) { genAt = ""; }
+      payload = {
+        format: "mulermoc-molecule-bundle",
+        schemaVersion: 3,
+        engine: (typeof fMulerCoreVersion === "function") ? fMulerCoreVersion() : null,
+        generatedAt: genAt,
+        count: list.length,
+        molecules: {},
+      };
+      for (var i = 0; i < list.length; i++) payload.molecules[list[i].key] = fMolRecordV3(list[i]);
       var date = "";
       try { date = new Date().toISOString().slice(0, 10).replace(/-/g, ""); } catch (eD) { date = "nodate"; }
       filename = "MULERMOC_custom_" + date + "_" + list.length + "mols.json";

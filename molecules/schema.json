@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mulermoc-molecule-v3.schema.json",
+  "title": "MuLERMoC / MolWave molecule record (schema v3)",
+  "description": "Canonical one-molecule source record (2026-11-26 decisions, docs/SCHEMA-V3-PLAN.md). Store what cannot be recomputed (geometry, provenance, human verdicts, oracle inputs, decline diagnostics, ether structure, optional hand-verified chain baseline); engine output lives in the machine-written, engine-stamped derived block. Atom indices are 1-based molfile numbers; chains and ether descriptors are carbons only. Rule eras are string ids (school-pre2013, iupac-2013).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "key", "formula", "representations", "provenance", "oracle"],
+  "properties": {
+    "format": { "const": "mulermoc-molecule" },
+    "schemaVersion": { "const": 3 },
+    "key": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+$", "description": "Stable menu key; also the <key>.json filename stem." },
+    "formula": { "type": "string", "minLength": 1, "description": "Menu structural label (e.g. (CH3)2CHOCH2CH3), not a Hill formula." },
+    "inchiKey": { "type": ["string", "null"], "description": "Optional; no InChI in the app." },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "representations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condensed", "expanded", "skeletal"],
+      "properties": {
+        "condensed": { "$ref": "#/$defs/molBlock" },
+        "expanded": { "$ref": "#/$defs/molBlock" },
+        "skeletal": { "$ref": "#/$defs/molBlock" },
+        "threeD": { "$ref": "#/$defs/threeDBlock" }
+      }
+    },
+    "reference": { "$ref": "#/$defs/reference" },
+    "ethers": { "$ref": "#/$defs/ethers" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "oracle": { "$ref": "#/$defs/oracle" },
+    "naming": { "$ref": "#/$defs/naming" },
+    "derived": { "$ref": "#/$defs/derived" }
+  },
+  "$defs": {
+    "molBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "mdl", "mol", "source"],
+      "properties": {
+        "format": { "const": "mol" },
+        "mdl": { "const": "V2000" },
+        "mol": { "type": "string", "minLength": 1, "description": "Full V2000 molfile text." },
+        "source": {
+          "type": "string", "minLength": 1,
+          "description": "Provenance of this block: namelecule, derived, jsme, normalized, drawn, or a draft 3D tier string."
+        }
+      }
+    },
+    "threeDBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "mdl", "mol", "source"],
+      "properties": {
+        "format": { "const": "sdf" },
+        "mdl": { "const": "V2000" },
+        "mol": { "type": "string", "minLength": 1, "description": "Inline SDF/V2000 text (3D is inline in the JSON source)." },
+        "source": { "type": "string", "minLength": 1, "description": "Draft 3D tier (pubchem-jsmol, pubchem, remote, jsmol-min, jsmol-unminimized, ...) or namelecule." },
+        "file": { "type": ["string", "null"], "description": "Optional legacy SDF path for reference." }
+      }
+    },
+    "ruleId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "repName": { "enum": ["condensed", "expanded", "skeletal", "threeD"] },
+    "atomList": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 1, "uniqueItems": true },
+    "repAtomMap": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/repName" },
+      "additionalProperties": { "$ref": "#/$defs/atomList" }
+    },
+    "repLocantMap": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/repName" },
+      "additionalProperties": { "type": ["integer", "null"], "minimum": 1 }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chains"],
+      "properties": {
+        "source": { "type": "string" },
+        "verifiedAt": { "type": ["string", "null"] },
+        "chains": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/ruleId" },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": { "$ref": "#/$defs/repName" },
+            "additionalProperties": { "$ref": "#/$defs/atomList" }
+          }
+        }
+      }
+    },
+    "ethers": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Structural decomposition per naming frame; label text is engine output and never stored here.",
+      "properties": {
+        "common": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["symmetric", "groups"],
+          "properties": {
+            "symmetric": { "type": "boolean" },
+            "groups": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/etherArm" }
+            }
+          }
+        },
+        "substitutive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["parent", "alkoxy"],
+          "properties": {
+            "parent": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rule", "chain"],
+              "properties": {
+                "rule": { "$ref": "#/$defs/ruleId" },
+                "chain": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "alkoxy": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["parentChain", "attachLocant"],
+              "properties": {
+                "parentChain": { "$ref": "#/$defs/repAtomMap" },
+                "attachLocant": { "$ref": "#/$defs/repLocantMap" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "etherArm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "atoms", "parentChain", "attachLocant", "substituents"],
+      "properties": {
+        "role": { "enum": ["parent", "alkoxy"] },
+        "atoms": { "$ref": "#/$defs/repAtomMap" },
+        "parentChain": { "$ref": "#/$defs/repAtomMap" },
+        "attachLocant": { "$ref": "#/$defs/repLocantMap" },
+        "substituents": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author", "proposedName", "note", "status", "verdicts", "history"],
+      "properties": {
+        "author": { "type": "string" },
+        "proposedName": { "type": "string" },
+        "note": { "type": "string" },
+        "status": { "enum": ["draft", "candidate", "verified"] },
+        "verdicts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gr", "en", "enAutoValidated", "enAutoSource"],
+          "properties": {
+            "gr": { "enum": ["unconfirmed", "correct", "wrong"] },
+            "en": { "enum": ["unconfirmed", "correct", "wrong"] },
+            "enAutoValidated": { "type": "boolean" },
+            "enAutoSource": { "enum": [null, "openclatura", "openclatura-sys", "pubchem", "pubchem-sys"] }
+          }
+        },
+        "history": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "oracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pubchem", "openclatura", "identity"],
+      "properties": {
+        "pubchem": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cid", "iupac", "title", "systematic"],
+          "properties": {
+            "cid": { "type": ["integer", "null"], "minimum": 1 },
+            "iupac": { "type": ["string", "null"] },
+            "title": { "type": ["string", "null"] },
+            "systematic": { "type": ["string", "null"] }
+          }
+        },
+        "openclatura": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "opsin", "done"],
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "opsin": { "type": ["string", "null"] },
+            "done": { "type": "boolean" }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["smiles", "canonicalSmiles"],
+          "properties": {
+            "smiles": { "type": ["string", "null"] },
+            "canonicalSmiles": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "naming": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "rule", "engine", "reason"],
+      "properties": {
+        "status": { "const": "unsupported" },
+        "rule": { "$ref": "#/$defs/ruleId" },
+        "engine": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "callSite": { "type": ["string", "null"] },
+        "frame": { "type": ["string", "null"] },
+        "at": { "type": ["string", "null"] },
+        "features": { "type": "array", "items": { "type": "object" } },
+        "snapshot": { "type": ["object", "null"] }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine"],
+      "description": "Machine-written, engine-stamped output; never read at runtime; regenerated by the naming audit.",
+      "properties": {
+        "engine": { "type": "string", "minLength": 1 },
+        "molecularFormula": { "type": ["string", "null"], "description": "Hill formula checked against the molfile." },
+        "chains": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/ruleId" },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": { "$ref": "#/$defs/repName" },
+            "additionalProperties": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/chainScore" } }
+          }
+        },
+        "names": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/derivedName" }
+        },
+        "ethers": { "type": "object", "description": "Optional per-arm audit labels (GR/EN common/systematic); never a stored source." },
+        "classification": { "type": "object" },
+        "smiles": { "type": ["string", "null"] }
+      }
+    },
+    "chainScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atoms", "len", "fg", "fgCover", "anchors", "multi", "dbl"],
+      "properties": {
+        "atoms": { "$ref": "#/$defs/atomList" },
+        "len": { "type": "integer", "minimum": 1 },
+        "fg": { "type": ["string", "null"] },
+        "fgCover": { "type": "integer", "minimum": 0 },
+        "anchors": { "type": "integer", "minimum": 0 },
+        "multi": { "type": "integer", "minimum": 0 },
+        "dbl": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "derivedName": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lang", "rule", "text"],
+      "properties": {
+        "lang": { "enum": ["gr", "en"] },
+        "rule": { "$ref": "#/$defs/ruleId" },
+        "substStyle": { "enum": ["school", "sys"] },
+        "etherStyle": { "enum": ["iupac", "common"] },
+        "representation": { "enum": ["condensed", "expanded", "skeletal", "threeD"] },
+        "chain": { "type": "integer", "minimum": 0 },
+        "text": { "type": "string" },
+        "delegated": { "type": "boolean" }
+      }
+    }
+  }
+}

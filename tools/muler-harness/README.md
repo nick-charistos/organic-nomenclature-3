@@ -1,7 +1,7 @@
 # muler-harness (headless verification)
 
 Playwright + installed Chrome probes for the MuLERMoC live working tree
-(currently v59.39 — the suite targets `mulermoc-nom-59.html`; v58 and older
+(currently v59.41 — the suite targets `mulermoc-nom-59.html`; v58 and older
 pages stay in the repo but are frozen, so the probes follow the live build).
 Run from the repo root. Requires node + Playwright (`npm i playwright-core`
 once, anywhere on NODE_PATH or in this dir) and a Chrome binary.
@@ -98,6 +98,15 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   are printed as non-fatal warnings. The baseline records what the engine says,
   not a correctness verdict; main-chain selection is not recorded (that is the
   v3 `reference.chains` / `derived.chains` layer).
+- `validate-molecule.js <file-or-folder> [...]` — pure-Node schema-v3
+  validator (v59.41, no npm dependency): strict field whitelists, duplicate
+  keys, file/bundle checks, V2000 molfile parse + valence, carbon chain/simple
+  path checks, condensed=expanded, Hill formula from explicit atoms + implicit
+  H across every readable representation, ether descriptors (`attachLocant`
+  inside `parentChain`, no stored label text), reference vs derived chains
+  (same-engine diff = failure, older derived engine = warning report), naming
+  decline contract. Exit 1 on any failure; warnings never fail. Run on
+  `molecules/samples/` and on exported v3 JSON.
 - `audit.js <port> <query|- > <width> <out>` — tooltip clip audit:
   measures every `[data-tooltip]` bubble against overflow ancestors and the
   viewport; prints TOTAL / SPILL count + offending entries.

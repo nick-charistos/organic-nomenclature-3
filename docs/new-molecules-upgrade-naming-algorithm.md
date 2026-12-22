@@ -1,6 +1,6 @@
 # New molecules → upgrading the naming algorithm
 
-> **Current tree:** v59.40 (`mulermoc-nom-59.html`, `?v=59.40`). This plan covers
+> **Current tree:** v59.41 (`mulermoc-nom-59.html`, `?v=59.41`). This plan covers
 > the authoring→engine feedback loop introduced in v59.23 and the order in which
 > the remaining naming-scope gaps should be closed.
 
@@ -21,12 +21,15 @@ v59.23 separates the two concerns:
 
 The accepted record is the test fixture: draw → Submit → Accept → save/export.
 `Export JSON` is the canonical handoff (`format: "mulermoc-molecule"`,
-`schemaVersion: 2` — a **provisional** flat payload; the frozen corpus record is
-**v3**, see `docs/MOLECULE-DATA-ROADMAP.md`: all four mol blocks, `provenance`,
-`oracle`, `naming.rule` and a regenerable engine-stamped `derived` block); the
-legacy `MULERMOC_*.js` save still works with the current script loader. Either
-way the molecule sits in the menu with its formula, and its record says exactly
-which guard rejected it and which atoms/groups triggered it.
+`schemaVersion: 3` since v59.41 — all four mol blocks, `provenance`, `oracle`,
+`naming`, optional `reference`/`ethers`, and a regenerable engine-stamped
+`derived` block; see `molecules/schema.json`, `docs/SCHEMA-V3-PLAN.md` and
+`docs/MOLECULE-DATA-ROADMAP.md`; validate with
+`node tools/muler-harness/validate-molecule.js <file>`); v2 is retired (no
+v2 normalizer), and the legacy `MULERMOC_*.js` save still works with the
+current script loader. Either way the molecule sits in the menu with its
+formula, and its record says exactly which guard rejected it and which
+atoms/groups triggered it.
 
 ## 2. What used to block (the 18 decline guards)
 

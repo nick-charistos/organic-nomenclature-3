@@ -1,11 +1,13 @@
-# Schema v3 freeze — implementation plan (v59.40)
+# Schema v3 freeze — implementation plan (v59.41)
 
-Status: **decisions locked; audit semantics fixed** (2026-11-26). Current tree:
-v59.40 (`?v=59.40`, committed 2026-12-05). Scope: the
-molecule record shape, the v3 JSON
-export, the v2 → v3 normalizer and the validator skeleton. Runtime naming does
-not change in this batch. **Next session starts at §5 M1** (`molecules/schema.json`
-+ samples), then §6 M2.
+Status: **M1 + M2 implemented** (v59.41, 2026-12-22): `molecules/schema.json`,
+both samples, the v3 export builder (`fMolRecordV3` in `molview-59`) and the
+Node validator skeleton (`tools/muler-harness/validate-molecule.js`). Owner
+decision (2026-12-22): **no v2 → v3 normalizer** — there are no stored v2 JSON
+molecules and the JSON layer is a fresh v3 start; the v2 flat export is replaced
+outright. Runtime naming does not change in this batch. Next: M2b multi-chain
+verification, then the Playwright naming audit (`--bless`) and the built-in
+migration.
 
 Related: `docs/MOLECULE-DATA-ROADMAP.md` (record section, M1/M2/M2b),
 `docs/new-molecules-upgrade-naming-algorithm.md` (test-molecule workflow).
@@ -210,98 +212,109 @@ index 0 = displayed). Scenario `chainIdx` already indexes this pool.
 `reference.chains` is the hand-verified expectation (one path per
 representation) that index 0 is compared against.
 
-## 5. M1 — schema files
+## 5. M1 — schema files — DONE (v59.41)
 
-- [ ] `molecules/schema.json` (JSON Schema, draft 2020-12) for the shape above.
-- [ ] `docs/MOLECULE-DATA-ROADMAP.md` record section stays the human reference.
-- [ ] One hand-written sample (`molecules/samples/ethyl_isopropyl_ether.json`)
-      — structure only, `derived` optional, validates.
-- [ ] One synthetic `molecules/samples/synthetic-rule-era.json` whose
+- [x] `molecules/schema.json` (JSON Schema, draft 2020-12) for the shape above.
+- [x] `docs/MOLECULE-DATA-ROADMAP.md` record section stays the human reference.
+- [x] One hand-written sample (`molecules/samples/ethyl_isopropyl_ether.json`)
+      — structure, ether decomposition and hand-verified chains; validates.
+- [x] One synthetic `molecules/samples/synthetic-rule-era.json` whose
       `derived.chains["iupac-2013"]` deliberately differs from
-      `school-pre2013`; it must validate **without** the 2013 algorithm.
+      `school-pre2013`; it validates **without** the 2013 algorithm.
 
 Acceptance: a reviewer can read a molecule file and the schema without running
 the app; both samples validate; the synthetic record proves the shape is
 rule-agnostic.
 
-## 6. M2 — export, normalizer, validator skeleton
+## 6. M2 — export + validator skeleton — DONE (v59.41)
 
 Files:
-- `js/mulermoc-nom-molview-59.js` — replace the v2 payload with a v3 builder
-  (`fMolRecordV3(rec)`); keep the legacy `.js` save untouched.
-- `js/mulermoc-nom-molview-59.js` — `fMolRecordV2ToV3(rec)` normalizer.
-- `tools/muler-harness/validate-molecule.js` — node validator (one file or a
-  folder), shared by the dev loader later.
+- `js/mulermoc-nom-molview-59.js` — `fMolRecordV3(rec)` builds the v3 record
+  (replaces the v2 payload; `fMolDraftJsonRecord` now delegates to it); the
+  legacy `.js` save is untouched.
+- `js/mulermoc-nom-molview-59.js` — `fMolRecordHillFromMolText()` computes the
+  derived Hill formula from a V2000 molfile (explicit atoms + implicit H).
+- `tools/muler-harness/validate-molecule.js` — pure-Node structural validator
+  for one file or a folder (no npm dependency; later shared by the dev loader).
 
-Normalizer mapping (explicit — no silent drops):
+**No v2 → v3 normalizer (owner 2026-12-22).** There are no stored v2 JSON
+molecules; the JSON layer is a fresh v3 start and the v2 export is replaced
+outright. The historical v2 mapping table (v59.23 flat record → v3) is removed
+from this plan; current custom records are mapped directly by `fMolRecordV3`:
 
-| v2 | v3 |
-|---|---|
-| `structure2D_Condensed/_Expanded/_Skeletal` | `representations.*.mol` (`source: "drawn\|jsme\|normalized"`) |
-| `sdf3D` | `representations.threeD.mol` |
-| `sdf3DSource` | `representations.threeD.source` |
-| `file3D` | `representations.threeD.file` (kept when no inline SDF) |
-| `mainChain_Condensed/_Expanded/_Skeletal` | `reference.chains["school-pre2013"][rep]` **and** one-element `derived.chains[…]` |
-| `mainChain3D` | `reference.chains["school-pre2013"].threeD` |
-| `grName` / `engineEN` / `slots` | `derived.names[]` (`gr` / `en` entries, engine stamp added) |
-| `engineDelegated` | `derived.names[].delegated` |
-| `nameCheck` | **`provenance.verdicts`** (human data, never `derived`) |
-| `author`/`proposedName`/`authorNote`/`history`/`status` | `provenance` |
-| `systematicEN` / `iupacPubchem` / `titlePubchem` | `oracle.pubchem.*` |
-| `openclaturaEN` / `openclaturaOpsin` / `openclaturaDone` | `oracle.openclatura.*` |
-| `pubchemCID` | `oracle.pubchem.cid` |
-| `smiles` / `canonicalSmiles` | `oracle.identity.*` (and `derived.smiles` from the engine) |
-| `classification` | `derived.classification` |
-| `formula` | `formula` (menu structural label, verbatim) |
-| `naming` | `naming` (+ `rule`/`engine` when absent) |
-| — | `derived.molecularFormula` (Hill, computed) |
+- `structure2D_Condensed/_Expanded/_Skeletal` → `representations.*` molfiles
+  (sources `normalized` / `derived` / `normalized`);
+- `sdf3D` / `sdf3DSource` / `file3D` → `representations.threeD` (inline SDF);
+- legacy `mainChain_*` / `mainChain3D` (when present) → `reference.chains` and a
+  one-element `derived.chains` pool; fresh drafts have none until the audit;
+- `grName` / `engineEN` / `engineEN_sys` / `engineName_sys` / `engineDelegated`
+  → `derived.names[]`;
+- `nameCheck` → `provenance.verdicts`; `author`/`proposedName`/`authorNote`/
+  `history`/`status` → `provenance`;
+- `iupacPubchem`/`titlePubchem`/`systematicEN`/`pubchemCID` →
+  `oracle.pubchem`; `openclatura*` → `oracle.openclatura`; `smiles`/
+  `canonicalSmiles` → `oracle.identity` (and `derived.smiles`);
+- `classification` → `derived.classification`; `formula` stays the menu label;
+- `naming` → `naming` (+ `rule`/`engine` when absent);
+- `derived.molecularFormula` is computed; `derived.engine` is
+  `MULER_CORE_VERSION`.
 
-Bundle shape becomes
-`{ "format": "mulermoc-molecule-bundle", "schemaVersion": 3, "engine": "v59.31",
+Bundle shape is
+`{ "format": "mulermoc-molecule-bundle", "schemaVersion": 3, "engine": "v59.41",
    "generatedAt": "…", "count": N, "molecules": {…} }`.
 
-Validator checks (minimum):
-- schema shape, duplicate keys in a folder/bundle;
+Validator checks (implemented):
+- schema shape (strict field whitelists), duplicate keys in a folder/bundle,
+  file-name/key match;
 - molfile parse (V2000), atom/bond counts, valence sanity;
 - every chain index exists and is a carbon; chain is a simple path;
-  primary index in range; `condensed` chain equals `expanded` chain;
-- `derived.molecularFormula` matches the molfile atom counts with H —
-  **not** `formula`, which is the display label;
+  `condensed` chain equals `expanded` chain;
+- `derived.molecularFormula` matches the molfile formula (explicit atoms +
+  implicit H) across readable representations — **not** `formula`, which is
+  the display label;
 - `reference.chains[rule][rep]` equals `derived.chains[rule][rep][0].atoms`
-  when `derived.engine` equals the core version; a diff is **reported** (not a
-  failure) when the engine version changed; `--bless` re-stamps `reference`;
-- ethers: each `attachLocant` matches the atom inside `parentChain`, and no
-  stored label text exists in `ethers`;
+  when `derived.engine` equals the core version (failure); a diff is a
+  **warning** when the engine version changed (`--bless` re-stamping is M4);
+- ethers: `attachLocant` is inside `parentChain`, parent chains are valid carbon
+  chains, and no stored label text exists in `ethers`;
 - `derived.engine` present and not newer than the core version;
-- `naming.status === "unsupported"` ⇒ `grName` empty, decline reason present,
+- `naming.status === "unsupported"` ⇒ no Greek name, decline reason present,
   `naming.rule`/`naming.engine` present.
 
 Acceptance: `node tools/muler-harness/validate-molecule.js <path>` validates one
-file or a folder and reports pass/fail per file; a v2 record normalizes to v3 and
-re-validates; on the sample, `derived.chains[0]` equals `reference` at the same
-engine version (full `derived` regeneration is the Playwright audit, not this
-script).
+file or a folder and reports pass/fail per file; both samples pass; a downloaded
+v3 export (single and bundle) validates; breakage tests (wrong formula, broken
+chain, ether label, future engine, schemaVersion 2) fail with clear messages;
+on the sample, `derived.chains[rule][rep][0].atoms` equals `reference` at the
+same engine version (full `derived` regeneration is the Playwright audit, not
+this script).
 
 ## 7. Verification
 
 ```powershell
 Get-ChildItem js\*-59.js | ForEach-Object { node --check $_.FullName }
 git diff --check
+node tools\muler-harness\validate-molecule.js molecules\samples
+# plus a headless v3 export + bundle check (single + bundle validate)
 cd tools\muler-harness
 $env:MULER_BASE = "http://localhost:8901"
-node probe-final.js
-node probe-branch-quiz.js
+node probe-name-baseline.js
 ```
 
-Export/normalizer changes are data-only; if runtime naming is untouched, the
-probe set is unchanged from v59.31. Do not run probes for the schema JSON/docs
-alone.
+v59.41 run: both samples pass; headless v3 export (single `custom_export_1.json`
+and a 2-molecule bundle) validates; breakage tests (wrong formula, out-of-range
+chain, ether label key, future `derived.engine`, `schemaVersion: 2`) fail with
+clear messages; an older derived engine yields warning-only chain reports.
+Export/validator changes are data-only; runtime naming is untouched (no naming
+probes rerun; the v59.40 probe suite stands). Do not run probes for schema
+JSON/docs alone.
 
 ## 8. Out of scope (next batches)
 
 - quiz multi-chain acceptance (already shipped — verification only, M2b);
 - the post-2013 algorithm (adds `iupac-2013` chains/names as population);
-- migrating the 154 built-ins;
+- migrating the 154 built-ins (M6);
+- the Playwright naming audit + `--bless` (M4);
 - the release generator and menu index.
 
 ## 9. Open questions

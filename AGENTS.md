@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.40** (2026-12-05).
+`mulermoc-nom-59.html`. Current live version: **v59.41** (2026-12-22).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -46,6 +46,7 @@ reports.
 - Scripts: `js/mulermoc-nom-{tooltip,core,molview,teaching,note,scenario,iupac,lang,name-en}-59.js`
 - Styles: `css/jsme-nick-59.css` (app/naming), `css/mulermoc-nom-scenario-59.css` (scenario UI)
 - Data: `js/jsme-nick-nomeclature-moc2-data_59.js` (154 molecules)
+- JSON contract: `molecules/schema.json` + `molecules/samples/`; validator: `tools/muler-harness/validate-molecule.js`; name regression: `probe-name-baseline.js` + `name-baseline.json`
 - Init: `spt/init-3-59.spt`; harness page: `zz-test-core59.html`
 - Shared (not forked): `js/ui-icons.js`, `js/vendor/`, `jsme/`; JSmol is CDN-loaded
 - Verification: `tools/muler-harness/`
@@ -214,6 +215,14 @@ Update docs in the same commit as the change:
   the only precomputed runtime projection (names + classification + search +
   thumbnails). Batch order: v59.26 audit + decisions (done) → schema files,
   v3 export, validator → quiz multi-chain → post-2013 → corpus/release.
+- JSON export is schema v3 (v59.41, `docs/SCHEMA-V3-PLAN.md`): `fMolRecordV3(rec)`
+  in `molview-59` is the single builder for single files and bundles; stored
+  facts live outside `derived`, which is engine-stamped (`MULER_CORE_VERSION`)
+  and never read at runtime. There is no v2 normalizer (fresh v3 start; v2 is
+  retired); the legacy `MULERMOC_*.js` save stays untouched. `molecules/schema.json`
+  is the contract; `node tools/muler-harness/validate-molecule.js <path>` must pass
+  on samples and exported records. Do not add fields to `derived` without updating
+  both the schema and the validator.
 - CSS comments must be `/* ... */`. `//` is invalid and silently drops the
   following rule (this already happened to `body.scPinned #creditsUs`).
 - Generated draft files (`fMolDraftDownload*`) must pass user text through

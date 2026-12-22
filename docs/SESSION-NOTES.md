@@ -1,7 +1,13 @@
-# Session notes — 2026-12-05 (resume point for next session, other machine)
+# Session notes — 2026-12-22 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-05 — **v59.40 committed**
-> (`?v=59.40`; tree clean). New: a solved
+> **Resume pointer (cross-machine):** 2026-12-22 — **v59.41 committed**
+> (`?v=59.41`; tree clean). New: schema v3 JSON layer — `molecules/schema.json`
+> + two samples, v3 export (`fMolRecordV3`, single + bundle), pure-Node
+> `tools/muler-harness/validate-molecule.js`; no v2 normalizer (fresh v3
+> start; v2 retired). Also committed `6d72268` harness name baseline
+> (`probe-name-baseline.js` + `name-baseline.json`, names only). **Next:**
+> step M2b quiz multi-chain verification, then post-2013 / Playwright naming
+> audit / migration. **v59.40 committed** (`?v=59.40`): a solved
 > substituent keeps its 3D green in presentation quiz mode —
 > `fMulerSelectPushState` no longer erases the 3D paint on a target-less
 > classic/solved display, and `fMulerPresentSolved3DFlush` (called from the new
@@ -1202,3 +1208,11 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Cause 1 (regression from v59.37): `fMulerSelectPushState()` treats `fMulerSelectPresentBlocked()` as “Present hides the selection” and erased the 3D atom colours on every repaint. After v59.37 the block is true whenever no live quiz target exists, i.e. on every solved/classic display, so the shared atom-colour channel lost the component green. It now erases only when there is actual 3D pick paint (`sel.atoms3D`/`bonds3D`) and no classic `.selected` display.
 * Cause 2: the SDF load tail (`select all; color atoms none` + init-3 style) clears any paint issued before the model finishes loading (pre-solved step entry / revisit). New `fMulerPresentSolved3DFlush()` repaints the selected solved/classic component once the 3D analysis is fresh (no target, no arming; `__mulerQuizReward` lets `fExplainNameComp` through its selection guard), and the load script now ends with `javascript "fMulerAfter3DLoad()"` — a page callback that runs after the queued load+init clears and calls the Present flush, the authoring sticky flush and the scenario pending-highlight hook.
 * Verified headlessly with a temporary Playwright probe (deleted): dimethyl-2,4-pentanone-3, `compSecondSub1` quiz step; solved display after a forced late `fLoadMol3D()` → last 3D colour script is the green `X79dc6d` set (`atomno=6,7`), and a classic solved-box click after the load is green again. `probe-scenario-quiz`, `probe-final`, `probe-compact-main` green, `node --check`, `git diff --check`. `?v=59.40`. Committed in v59.40.
+
+## 2026-12-22 - schema v3 JSON layer (?v=59.41, owner request)
+* Owner: step 3 of the data plan after the name baseline; JSON implementation is a fresh start (no stored v2 JSON), so no v2 -> v3 normalizer.
+* Added `molecules/schema.json` (JSON Schema draft 2020-12, strict fields) and samples `molecules/samples/ethyl_isopropyl_ether.json` (structures, ether common/substitutive decomposition, reference chains, derived) and `molecules/samples/synthetic-rule-era.json` (synthetic `iupac-2013` derived chain [1,2,4] vs school [1,2,3], valid without a 2013 algorithm).
+* `js/mulermoc-nom-molview-59.js`: new `fMolRecordHillFromMolText()` and `fMolRecordV3(rec)`; `fMolDraftJsonRecord` delegates to the v3 builder. The v2 flat payload is replaced outright; legacy `.js` custom save untouched. Bundle becomes `{format:"mulermoc-molecule-bundle", schemaVersion:3, engine, generatedAt, count, molecules}`. Fresh draft records carry no `mainChain_*`; when present (legacy) they map to `reference.chains.school-pre2013` and a one-element `derived.chains` pool. Custom `ethers` blocks are only carried when present (no fake decomposition); fresh draft ether export has no `ethers` block yet.
+* Added `tools/muler-harness/validate-molecule.js` (pure Node, no npm dependency): strict field whitelists, file/bundle duplicate keys, V2000 parse + valence, carbon chain/simple-path checks, condensed=expanded, Hill formula from explicit atoms + implicit H against every readable representation, ether attachLocant/parentChain checks + no label text, reference vs derived (same engine = error; older derived engine = warning report), naming unsupported contract. `--bless` remains M4.
+* Version: `?v=59.41` (14 HTML refs), `MULER_CORE_VERSION` v59.41; docs banners updated. Name baseline committed separately in `6d72268` (names only; chains removed by owner request).
+* Verified: `node --check` molview + validator; `validate-molecule.js molecules/samples` -> 2 passed; headless v3 export (single `custom_export_1.json` + bundle) validates; breakage tests fail with clear errors (wrong formula, out-of-range chain atom, ether label key, future derived.engine, schemaVersion 2; older engine mismatch only warns); `git diff --check`. No naming/core probes needed (naming untouched).

@@ -1,6 +1,6 @@
 # Docs index
 
-Current tree is **v59** (`mulermoc-nom-59.html`, `?v=59.40`). This page separates
+Current tree is **v59** (`mulermoc-nom-59.html`, `?v=59.41`). This page separates
 current guidance from historical records.
 
 ## Current / source of truth
@@ -18,10 +18,11 @@ current guidance from historical records.
   data plan: per-file JSON in development, generated bundle + menu index for
   the closed ~1000-molecule release. Frozen record shape is **v3** (all four mol
   blocks, `provenance`, `oracle`, `naming.rule`, engine-stamped `derived`
-  block); the v59.23 `schemaVersion: 2` export is a provisional stopgap.
+  block); v59.41 ships `molecules/schema.json`, the v3 export
+  (`fMolRecordV3`) and the Node validator; the old v2 export is retired.
 - [SCHEMA-V3-PLAN.md](SCHEMA-V3-PLAN.md) — the v3 record contract (decisions
-  locked in v59.26): schema files, v3 export, v2 → v3 normalizer, validator
-  checks, samples and open questions.
+  locked in v59.26; M1+M2 implemented in v59.41): schema files, v3 export,
+  validator checks, samples and open questions (no v2 normalizer).
 - [TEAM-COLLABORATION-PLAN.md](TEAM-COLLABORATION-PLAN.md) — roadmap,
   proposals, structured opinions, decision register and GitHub workflow for
   the supervisor/student/colleague team.

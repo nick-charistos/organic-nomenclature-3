@@ -1,0 +1,204 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "synthetic-rule-era",
+  "formula": "CH3C(CH3)(CH3)CH3",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "dimethyl_2_2_propane\n  Namelecule 2D\n\n  5  4  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0\n  2  3  1  0  0  0  0\n  2  4  1  0  0  0  0\n  2  5  1  0  0  0  0\nM  END\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "dimethyl_2_2_propane\n  Namelecule 2D\n\n 17 16  0  0  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7800    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0000   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1200   -0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9500   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3900   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9500    1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3900    1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0\n  2  3  1  0  0  0  0\n  2  4  1  0  0  0  0\n  2  5  1  0  0  0  0\n  1  6  1  0  0  0\n  1  7  1  0  0  0\n  1  8  1  0  0  0\n  3  9  1  0  0  0\n  3 10  1  0  0  0\n  3 11  1  0  0  0\n  4 12  1  0  0  0\n  4 13  1  0  0  0\n  4 14  1  0  0  0\n  5 15  1  0  0  0\n  5 16  1  0  0  0\n  5 17  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "dimethyl_2_2_propane\n  Namelecule 2D\n\n  5  4  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0132    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0265    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0132    1.7550    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1568    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0\n  2  3  1  0  0  0  0\n  2  4  1  0  0  0  0\n  2  5  1  0  0  0  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "reference": {
+    "source": "synthetic sample (school chain from v59 data)",
+    "verifiedAt": null,
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2,
+          3
+        ],
+        "expanded": [
+          1,
+          2,
+          3
+        ],
+        "skeletal": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "author": "synthetic sample",
+    "proposedName": "",
+    "note": "Synthetic record, not a real molecule entry: derived.chains['iupac-2013'] deliberately uses the equivalent alternative chain [1,2,4] to prove the shape is rule-agnostic without a 2013 algorithm.",
+    "status": "draft",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": "CC(C)(C)C",
+      "canonicalSmiles": "CC(C)(C)C"
+    }
+  },
+  "derived": {
+    "engine": "v59.41",
+    "molecularFormula": "C5H12",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          }
+        ]
+      },
+      "iupac-2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2,2-????????????????"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2,2-dimethylpropane"
+      }
+    ],
+    "classification": {
+      "chemicalClass": "hydrocarbons",
+      "seriesKey": "alkanes"
+    },
+    "smiles": "CC(C)(C)C"
+  }
+}
