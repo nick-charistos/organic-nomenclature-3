@@ -252,9 +252,13 @@
       if (!isObj(ref)) err(sourceLabel + ": reference must be an object");
       else {
         keys = Object.keys(ref);
-        for (i = 0; i < keys.length; i++) if (["source", "verifiedAt", "chains"].indexOf(keys[i]) < 0) err(sourceLabel + ": reference has unknown field '" + keys[i] + "'");
+        for (i = 0; i < keys.length; i++) if (["source", "verifiedAt", "history", "chains"].indexOf(keys[i]) < 0) err(sourceLabel + ": reference has unknown field '" + keys[i] + "'");
         if (ref.source !== undefined && !isStr(ref.source)) err(sourceLabel + ": reference.source must be a string");
         if (ref.verifiedAt !== undefined && !isStrOrNull(ref.verifiedAt)) err(sourceLabel + ": reference.verifiedAt must be string or null");
+        if (ref.history !== undefined) {
+          if (!Array.isArray(ref.history)) err(sourceLabel + ": reference.history must be an array");
+          else for (i = 0; i < ref.history.length; i++) if (!isObj(ref.history[i])) err(sourceLabel + ": reference.history[" + i + "] must be an object");
+        }
         if (!isObj(ref.chains)) err(sourceLabel + ": reference.chains must be an object");
         else {
           var rrules = Object.keys(ref.chains);

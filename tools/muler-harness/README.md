@@ -103,6 +103,15 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   are printed as non-fatal warnings. The baseline records what the engine says,
   not a correctness verdict; main-chain selection is not recorded (that is the
   v3 `reference.chains` / `derived.chains` layer).
+- `audit-naming.js <file-or-folder> [...] [--bless] [--report file.json]` —
+  M4 Playwright naming audit: regenerates engine names (GR/EN school +
+  systematic), classification, Hill formula and the 2D ranked chain pools in
+  the real applet, compares with stored `derived` + `reference.chains`.
+  Same-engine diff = failure; older/missing derived = report; `--bless`
+  writes regenerated `derived`, re-stamps 2D `reference.chains` and appends
+  `reference.history`; `--report` writes the JSON report (includes
+  oracle/proposed `nameReview`). threeD chain pool is preserved, not
+  regenerated. Exit 1 on failures.
 - `validate-molecule.js <file-or-folder> [...]` — pure-Node schema-v3
   validator (v59.41, no npm dependency): strict field whitelists, duplicate
   keys, file/bundle checks, V2000 molfile parse + valence, carbon chain/simple

@@ -235,7 +235,9 @@ Record rules:
 
 - **Optional blocks appear only where applicable**: `reference`, `ethers` for
   ethers, `naming` for engine declines, `representations.threeD` when a 3D model
-  exists, `derived.ethers` only when per-arm audit labels are wanted. The
+  exists, `derived.ethers` only when per-arm audit labels are wanted.
+  `reference.history` (optional array) records naming-audit bless entries
+  (`at`, `action`, `engine`, `fromEngine`, `changedReps`). The
   `ethers` keys follow the v59.24 implementation (frame → arm descriptor →
   per-representation atoms/chains/locants), **without** label text.
 
@@ -538,15 +540,26 @@ invalid JSON, synthetic promote → Export JSON → validator).
       M2; no npm dependency); v59.42 moved the rule set to the shared
       `js/mulermoc-nom-record-59.js` used by both the CLI and the browser
       sandbox.
-- [ ] Playwright naming audit that regenerates `derived` and reports diffs;
+- [x] Playwright naming audit that regenerates `derived` and reports diffs;
       `--bless` updates `reference` with a history entry. This is separate
-      because naming needs the JSME applet.
-- [ ] Run naming and compare with oracle/proposed names; write a report.
-- [ ] Use the structural half in the dev loader and release generator.
+      because naming needs the JSME applet. Implemented as
+      `tools/muler-harness/audit-naming.js`: regenerates names (GR/EN school +
+      systematic), classification, Hill formula and the 2D ranked chain pools
+      in the live applet; same-engine diff = failure, older/missing engine =
+      report; `--bless` writes regenerated `derived`, re-stamps the 2D
+      `reference.chains` and appends `reference.history` entries (threeD chain
+      pool preserved, not regenerated). Samples blessed to the current engine.
+- [x] Run naming and compare with oracle/proposed names; write a report
+      (`nameReview` in stdout / `--report <file.json>`; informational).
+- [ ] Use the structural half in the dev loader and release generator (M5/M7).
 
-Acceptance: one command validates a folder and produces a clear pass/fail report;
-a diff after an engine change is reported (not failed) and can be blessed; a
-same-version diff is a failure.
+Acceptance met for the audit (v59.45 harness work, no app version bump): one
+command validates a folder and produces a clear pass/fail report; a diff after
+an engine change is reported (not failed) and can be blessed; a same-version
+diff is a failure. Verified on samples (pass), injected same-engine name
+mismatch (fail), older engine (report → bless → pass), missing derived
+(report → bless → validator pass), unsupported naming record and oracle/proposed
+name review.
 
 ### M5 — Development per-file loader
 
@@ -668,8 +681,9 @@ Drupal build; no runtime corpus network dependency.
    the decisions above are recorded in `docs/SCHEMA-V3-PLAN.md`.
 4. v59.41 — schema files + v3 export + structural validator (M1/M2/M4
    skeleton) — **done**; normalizer dropped (fresh v3 start). v59.42 — JSON-only
-   export + M3 sandbox JSON import — **done**.
+   export + M3 sandbox JSON import — **done**. M4 naming audit (`audit-naming.js`
+   + `--bless`, `reference.history`) — **done** (harness work; no app version).
 5. Quiz multi-chain (M2b) — verification only (pool matching already shipped),
    then the post-2013 algorithm as population.
-6. Only then the Playwright naming audit, the per-file dev loader (M5), the
-   154-molecule migration (M6) and the release generator (M7).
+6. Next: the per-file dev loader (M5), the 154-molecule migration (M6) and the
+   release generator (M7); the Playwright naming audit is done.

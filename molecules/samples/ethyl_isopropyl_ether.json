@@ -34,7 +34,7 @@
   },
   "reference": {
     "source": "v59 data (hand-verified)",
-    "verifiedAt": "2026-12-05",
+    "verifiedAt": "2026-12-22",
     "chains": {
       "school-pre2013": {
         "condensed": [
@@ -58,7 +58,16 @@
           4
         ]
       }
-    }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T12:26:29.696Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.41",
+        "changedReps": []
+      }
+    ]
   },
   "ethers": {
     "common": {
@@ -230,7 +239,7 @@
     }
   },
   "derived": {
-    "engine": "v59.41",
+    "engine": "v59.42",
     "molecularFormula": "C5H12O",
     "chains": {
       "school-pre2013": {
@@ -244,7 +253,7 @@
             "len": 3,
             "fg": null,
             "fgCover": 0,
-            "anchors": 0,
+            "anchors": 1,
             "multi": 0,
             "dbl": 0
           }
@@ -259,7 +268,7 @@
             "len": 3,
             "fg": null,
             "fgCover": 0,
-            "anchors": 0,
+            "anchors": 1,
             "multi": 0,
             "dbl": 0
           }
@@ -274,7 +283,7 @@
             "len": 3,
             "fg": null,
             "fgCover": 0,
-            "anchors": 0,
+            "anchors": 1,
             "multi": 0,
             "dbl": 0
           }
@@ -301,19 +310,19 @@
         "lang": "gr",
         "rule": "school-pre2013",
         "substStyle": "school",
-        "etherStyle": "iupac",
         "representation": "condensed",
         "chain": 0,
-        "text": "2-αιθοξυπροπάνιο"
+        "text": "2-αιθοξυπροπάνιο",
+        "etherStyle": "iupac"
       },
       {
         "lang": "en",
         "rule": "school-pre2013",
         "substStyle": "school",
-        "etherStyle": "iupac",
         "representation": "condensed",
         "chain": 0,
-        "text": "2-ethoxypropane"
+        "text": "2-ethoxypropane",
+        "etherStyle": "iupac"
       }
     ],
     "classification": {

@@ -3,7 +3,10 @@
 Status: **M1 + M2 implemented** (v59.41, 2026-12-22); **v59.42** removes the
 legacy JS export (Export JSON only), moves the validator rules to the shared
 `js/mulermoc-nom-record-59.js` (`window.MulerRecord`, used by both the Node
-CLI and the dev JSON sandbox) and ships the M3 sandbox import. Files:
+CLI and the dev JSON sandbox) and ships the M3 sandbox import; **M4 naming
+audit** is live as `tools/muler-harness/audit-naming.js` (`--bless` writes
+`derived` and re-stamps `reference.chains` + `reference.history`; threeD chain
+pool preserved, not regenerated). Files:
 `molecules/schema.json`, both samples, the v3 export builder (`fMolRecordV3`
 in `molview-59`) and `tools/muler-harness/validate-molecule.js` (thin CLI). Owner
 decision (2026-12-22): **no v2 → v3 normalizer** — there are no stored v2 JSON
@@ -281,7 +284,8 @@ Validator checks (implemented):
   the display label;
 - `reference.chains[rule][rep]` equals `derived.chains[rule][rep][0].atoms`
   when `derived.engine` equals the core version (failure); a diff is a
-  **warning** when the engine version changed (`--bless` re-stamping is M4);
+  **warning** when the engine version changed (`audit-naming.js --bless`
+  re-stamps `reference` and appends a `reference.history` entry);
 - ethers: `attachLocant` is inside `parentChain`, parent chains are valid carbon
   chains, and no stored label text exists in `ethers`;
 - `derived.engine` present and not newer than the core version;
@@ -321,7 +325,7 @@ JSON/docs alone.
 - quiz multi-chain acceptance (already shipped — verification only, M2b);
 - the post-2013 algorithm (adds `iupac-2013` chains/names as population);
 - migrating the 154 built-ins (M6);
-- the Playwright naming audit + `--bless` (M4);
+- ~~the Playwright naming audit + `--bless` (M4)~~ — done (`audit-naming.js`);
 - the release generator and menu index.
 
 ## 9. Open questions

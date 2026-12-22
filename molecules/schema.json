@@ -80,6 +80,11 @@
       "properties": {
         "source": { "type": "string" },
         "verifiedAt": { "type": ["string", "null"] },
+        "history": {
+          "type": "array",
+          "description": "Bless history entries written by the naming audit (at, action, engine, fromEngine, changed reps).",
+          "items": { "type": "object" }
+        },
         "chains": {
           "type": "object",
           "propertyNames": { "$ref": "#/$defs/ruleId" },

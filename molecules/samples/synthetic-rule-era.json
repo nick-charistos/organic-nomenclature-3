@@ -27,26 +27,39 @@
   },
   "reference": {
     "source": "synthetic sample (school chain from v59 data)",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-22",
     "chains": {
       "school-pre2013": {
         "condensed": [
           1,
           2,
-          3
+          5
         ],
         "expanded": [
           1,
           2,
-          3
+          5
         ],
         "skeletal": [
           1,
           2,
-          3
+          5
         ]
       }
-    }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T12:26:29.737Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.41",
+        "changedReps": [
+          "condensed",
+          "expanded",
+          "skeletal"
+        ]
+      }
+    ]
   },
   "provenance": {
     "author": "synthetic sample",
@@ -79,7 +92,7 @@
     }
   },
   "derived": {
-    "engine": "v59.41",
+    "engine": "v59.42",
     "molecularFormula": "C5H12",
     "chains": {
       "school-pre2013": {
@@ -88,7 +101,72 @@
             "atoms": [
               1,
               2,
+              5
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
               3
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              5
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              4,
+              2,
+              5
             ],
             "len": 3,
             "fg": null,
@@ -103,7 +181,72 @@
             "atoms": [
               1,
               2,
+              5
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
               3
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              5
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              4,
+              2,
+              5
             ],
             "len": 3,
             "fg": null,
@@ -118,7 +261,72 @@
             "atoms": [
               1,
               2,
+              5
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
               3
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              5
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              4,
+              2,
+              5
             ],
             "len": 3,
             "fg": null,
@@ -196,8 +404,15 @@
       }
     ],
     "classification": {
+      "taxonomy": "Υδρογονάνθρακες",
+      "carbonCount": 5,
+      "principalFunctionalGroup": "hydrocarbon",
+      "bondSeries": "alkanes",
+      "seriesKey": "alkanes",
       "chemicalClass": "hydrocarbons",
-      "seriesKey": "alkanes"
+      "functionalGroups": [
+        "hydrocarbon"
+      ]
     },
     "smiles": "CC(C)(C)C"
   }
