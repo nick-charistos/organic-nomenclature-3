@@ -4083,3 +4083,12 @@ color: var(--veryLightEarth);
 .jsonSandboxWarn { color: #b45309; font-weight: 600; }
 .jsonSandboxActions { display: flex; gap: 6px; margin-top: 6px; }
 .jsonSandboxActions .settingsBtn { padding: 3px 8px; }
+
+/* v59.44 — 20px molecule icons in the title-bar Edit / New / Load JSON / Export JSON buttons */
+#editMolBtn svg,
+#newMolBtn svg,
+#loadJsonBtn svg,
+#exportJsonBtn svg {
+  width: 20px;
+  height: 20px;
+}
