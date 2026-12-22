@@ -1472,6 +1472,102 @@ const clickBtn = async (p, id) => {
   check(shapeOnly && shapeOnly.real > 0 && shapeOnly.chips === 0 && shapeOnly.marker === "",
     "drawer menu-vs-name choice must come from the step shape, not quiz.mol, got " + JSON.stringify(shapeOnly));
 
+  // --- 24. M2b mirrored / alternate equivalent main chain (v59.45) ---
+  // A reversed chain is exact, a different equivalent chain is adopted (pool
+  // index + mainChainAtomsList follow it), the chain-first unlock still fires
+  // (compCarbonsCount + locants solved/free), and the branch target moves to
+  // the arm left out of the adopted chain.
+  await openMol(p, "dimethyl_2_2_propane");
+  const m2bId = await makeScenario(p, "probeq-m2b-chain", [
+    {
+      selectedMol: "dimethyl_2_2_propane",
+      quiz: { kind: "nameComp", mode: "compCarbonsCount", mol: "dimethyl_2_2_propane", modes: ["compCarbonsCount"], modeLabels: ["main chain"] },
+      requireSolution: true,
+      showExtra: { nameClick: true, naming: true },
+    },
+    {
+      selectedMol: "ethyl_3_pentane",
+      quiz: { kind: "nameComp", mode: "compCarbonsCount", mol: "ethyl_3_pentane", modes: ["compCarbonsCount", "compSecondSub1"], modeLabels: ["main chain", "ethyl"] },
+      requireSolution: true,
+      showExtra: { nameClick: true, naming: true },
+    },
+  ]);
+  check(typeof m2bId === "string" && m2bId.indexOf("err:") !== 0, "M2b scenario creation failed: " + m2bId);
+  await p.evaluate((id) => { try { fScenarioPresentBegin(id, 0); } catch (e) {} }, m2bId);
+  await p.waitForTimeout(1500);
+  check(await armBox(p, "comp5", "compCarbonsCount"), "M2b mirror step arm failed");
+  const mirPre = await p.evaluate(() => ({ chain: (mainChainAtomsList || []).slice(), idx: mainChainPoolIdx }));
+  for (const a of mirPre.chain.slice().reverse()) { if (!await clickAtom(p, a)) break; }
+  await p.waitForTimeout(500);
+  const mirPost = await p.evaluate(() => {
+    try {
+      return {
+        chain: (mainChainAtomsList || []).slice(), idx: mainChainPoolIdx,
+        solved: fMulerQuizIsSolved("compCarbonsCount"),
+        target: window.MulerQuizTarget || null,
+        chainSolved: !!(window.__mulerChainSolved && window.__mulerChainSolved["dimethyl_2_2_propane"]),
+      };
+    } catch (e) { return "err"; }
+  });
+  check(mirPre.chain.length === 3 && mirPost && mirPost.solved === true && mirPost.target === null && mirPost.chainSolved === true,
+    "M2b mirrored main chain must be exact + unlock, got " + JSON.stringify({ pre: mirPre, post: mirPost }));
+
+  await p.evaluate((id) => { try { fScenarioPresent(id).index = 1; fScenarioGo(1); } catch (e) {} }, m2bId);
+  await p.waitForTimeout(1700);
+  // Keep the step's own navigation path (fScenarioGo works once step 0 is solved).
+  const pre1 = await p.evaluate(() => {
+    try {
+      return {
+        chain: (mainChainAtomsList || []).slice(), idx: mainChainPoolIdx,
+        pool: (mainChainPool || []).map((p) => p.chain.slice()),
+        branch: (fMulerQuizResolveTarget("compSecondSub1") || []).slice().sort((a, b) => a - b),
+        todo: fScenarioQuizTodo(fScenarioPresent().steps[fScenarioPresent().index]),
+      };
+    } catch (e) { return "err"; }
+  });
+  const altChain = (pre1 && pre1.pool || []).find((c) => {
+    const a = c.slice().sort((x, y) => x - y).join(",");
+    const b = (pre1.chain || []).slice().sort((x, y) => x - y).join(",");
+    return a !== b && c.length === pre1.chain.length;
+  });
+  check(!!altChain, "M2b ethyl_3_pentane should expose an equivalent alternate chain, got " + JSON.stringify(pre1));
+  check(await armBox(p, "comp5", "compCarbonsCount"), "M2b alternate-chain step arm failed");
+  if (altChain) for (const a of altChain) { if (!await clickAtom(p, a)) break; }
+  await p.waitForTimeout(600);
+  const post1 = await p.evaluate((alt) => {
+    try {
+      const st = fScenarioPresent().steps[fScenarioPresent().index];
+      const ch = (mainChainAtomsList || []).slice();
+      const rem = (mainChainPool[mainChainPoolIdx] && mainChainPool[mainChainPoolIdx].chain ? mainChainPool[mainChainPoolIdx].chain : ch);
+      return {
+        chain: ch, idx: mainChainPoolIdx, expectedAlt: alt,
+        solved: fMulerQuizIsSolved("compCarbonsCount"),
+        target: window.MulerQuizTarget || null,
+        chainSolved: !!(window.__mulerChainSolved && window.__mulerChainSolved["ethyl_3_pentane"]),
+        locSolved: fMulerQuizIsSolved("compNumber1"),
+        todo: fScenarioQuizTodo(st),
+        branch: (fMulerQuizResolveTarget("compSecondSub1") || []).slice().sort((a, b) => a - b),
+      };
+    } catch (e) { return "err:" + String((e && e.message) || e); }
+  }, altChain || []);
+  check(post1 && Array.isArray(post1.chain) && altChain && post1.chain.join(",") === altChain.join(",") && post1.solved === true && post1.target === null && post1.chainSolved === true,
+    "M2b alternate equivalent chain must be adopted + unlock, got " + JSON.stringify({ pre: pre1, post: post1 }));
+  check(post1 && post1.locSolved === true && Array.isArray(post1.todo) && post1.todo.indexOf("compCarbonsCount") < 0 && post1.todo.indexOf("compNumber1") < 0 && post1.todo.indexOf("compSecondSub1") >= 0,
+    "M2b chain solve must free locants and keep the required branch target, got " + JSON.stringify(post1));
+  if (post1 && Array.isArray(post1.chain) && Array.isArray(post1.branch)) {
+    const remAtoms = (pre1.pool && (() => {
+      const all = new Set(); for (const c of pre1.pool) for (const a of c) all.add(a);
+      return Array.from(all).filter((a) => post1.chain.indexOf(a) < 0);
+    })()) || [];
+    check(post1.branch.length > 0 && JSON.stringify(post1.branch) !== JSON.stringify(pre1.branch) &&
+      post1.branch.every((a) => remAtoms.indexOf(a) >= 0),
+      "M2b branch target must follow the adopted chain (unused arm), got " + JSON.stringify({ preBranch: pre1.branch, postBranch: post1.branch, remAtoms: remAtoms }));
+  }
+  const branchSolve = await solveMode(p, "compSecondSub1");
+  check(branchSolve === true, "M2b branch target should solve after adoption, got " + JSON.stringify(branchSolve));
+  await p.evaluate(() => { try { fScenarioExitPresent(); } catch (e) {} });
+  await p.waitForTimeout(600);
+
   console.log(JSON.stringify({ failures, warnings }, null, 1));
   console.log("PAGEERRORS:" + JSON.stringify(errs));
   try { await b.close(); } catch (e) {}

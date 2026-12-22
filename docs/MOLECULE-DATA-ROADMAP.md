@@ -491,18 +491,23 @@ Already in the tree before v59.24: `mainChainPool` / `mainChainPool3D` with
 `chainIdx` (v47), and `fMulerQuizComparePool` + chain adoption
 (`mainChainPoolIdx` + `fApplyChainStep`) in `fMulerQuizRefresh`.
 
-- [ ] Verify in Present that a mirrored but equivalent chain scores exact for the
+- [x] Verify in Present that a mirrored but equivalent chain scores exact for the
       chain component, and that numbering/locant/group/bond targets follow the
-      adopted chain.
-- [ ] Add a mirrored-selection case to `probe-scenario-quiz` (or
-      `probe-branch-quiz`) if absent; keep the existing single-chain assertions.
-- [ ] Confirm `compCarbonsCount` solved-state unlocking still fires after an
-      adoption (it is captured before the target clears).
-- [ ] Defer `quiz.parentRule` until a second rule era exists; keep it documented
+      adopted chain (owner manual pass 2026-12-22: 2,2-dimethylpropane,
+      3-ethylpentane, 2-ethylbut-1-ene, 2-methylpropanoic acid; all pass).
+- [x] Add a mirrored-selection case to `probe-scenario-quiz`; keep the existing
+      single-chain assertions (v59.45 section 24: reversed chain exact on
+      2,2-dimethylpropane; alternate equivalent chain adopted on
+      3-ethylpentane with branch target following the unused arm).
+- [x] Confirm `compCarbonsCount` solved-state unlocking still fires after an
+      adoption (it is captured before the target clears; probe asserts
+      `__mulerChainSolved`, locants solved/free and required branch still open).
+- [x] Defer `quiz.parentRule` until a second rule era exists; keep it documented
       as a forward provision, not implemented logic.
 
-Acceptance: the engine's primary chain and a mirrored equivalent chain both
-solve the step, with consistent numbering; no probe assertion is weakened.
+Acceptance met (v59.45): the engine's primary chain and a mirrored equivalent
+chain both solve the step, with consistent numbering; `probe-scenario-quiz`
+is green with the new section 24; no existing probe assertion was weakened.
 
 ### M3 — Sandbox JSON import (dev app) — DONE (v59.42)
 

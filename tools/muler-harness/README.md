@@ -65,7 +65,7 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   `allowSelect` gating (hide entry when off, uncheck-while-active exits),
   Present block (toggle no-op + CSS hides the entry). Hard-fail.
 - `probe-compact-main.js` — main-chain versus free compacted-label semantics: COOH/HCOOH/CN resolve to the anchor carbon under a main-chain target, NO2 stays a fragment, free selection stays a fragment; checks C-only paint, hover box, badge, exact reward, the free-mode backplate edge, clear/marker restore and methanal (no highlight geometry).
-- `probe-scenario-quiz.js` — v59.04 scenario quiz contract (live `?v=59.39`):
+- `probe-scenario-quiz.js` — v59.04 scenario quiz contract (live `?v=59.44`):
   capture stores the task + its required component set + labels, `Update` keeps
   an authored task and `startMode`, switching the drawer master checkbox off
   clears it; the drawer Start select + `.is-start` marker work, Present stays idle with
@@ -87,6 +87,11 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   script), plus the v58.14–v58.16 step-row structure (grid head with direct
   grip/toggles corners, `.scStepText`/`.scStepSettings` blocks, controls
   non-absolute). Hard-fail; covers the Present path no other probe enters.
+  Also covers M2b (v59.45 section 24): a reversed equivalent chain is exact
+  (2,2-dimethylpropane), a different equivalent chain is adopted
+  (3-ethylpentane: `mainChainPoolIdx`/`mainChainAtomsList` switch), the
+  chain-first unlock keeps `__mulerChainSolved` + locants free, and the
+  required branch target follows the unused arm.
 - `probe-skel-joints.js` — skeletal vertex→atom assignment: for 16 molecules across aldehydes, ketones, acids, ester, alkene, alkyne, nitrile and nitro, asserts every vertex pick is an endpoint of all its incident bonds, no offset multi-line end is left unmerged, and every carbonyl carbon's incident-bond line endpoints (the old "click the carbon, get the oxygen" spot) select the carbon. Guards the C=O offset-end merge in `fMulerSelectVertices`.
 - `probe-name-baseline.js [--bless|--verbose]` — name regression baseline:
   opens the live app once, selects every `nameExamples` molecule and records
