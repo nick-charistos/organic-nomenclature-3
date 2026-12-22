@@ -1,0 +1,194 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "butyl_propanoate",
+  "formula": "CH3CH2COOCH2CH2CH2CH3",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "butyl_propanoate_2D_Condensed\n     RDKit          2D\n\n  9  8  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8500    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0000    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  1  8  2  0\n  1  9  1  0\n  9  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\nM  END\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "butyl_propanoate_2D_Condensed\n     RDKit          2D\n\n 23 22  0  0  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8500    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0000    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1200    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    6.6300    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8500    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8500   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  1  8  2  0\n  1  9  1  0\n  9  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  2 10  1  0  0  0\n  2 11  1  0  0  0\n  3 12  1  0  0  0\n  3 13  1  0  0  0\n  3 14  1  0  0  0\n  4 15  1  0  0  0\n  4 16  1  0  0  0\n  5 17  1  0  0  0\n  5 18  1  0  0  0\n  6 19  1  0  0  0\n  6 20  1  0  0  0\n  7 21  1  0  0  0\n  7 22  1  0  0  0\n  7 23  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "11529\n  -OEChem-10292602263D\n\n 23 22  0     0  0  0  0  0  0999 V2000\n   -0.3814    0.4436    0.0114 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7963   -1.3789   -0.0043 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0129    0.4220    0.0204 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2678   -0.4461    0.0042 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7459   -0.4213    0.0108 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5304    0.4002   -0.0298 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6913    0.8813    0.0059 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6068   -0.1704    0.0033 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.0811    0.2695   -0.0219 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0116    1.0724    0.9042 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0057    1.0949   -0.8464 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2548   -1.1043   -0.8723 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2875   -1.0887    0.8921 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7211   -1.0511   -0.8863 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7154   -1.0621    0.8998 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5570    1.0296   -0.9250 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5907    1.0499    0.8493 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4169   -0.2417   -0.0394 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.5805    1.4905    0.9091 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.5583    1.5180   -0.8751 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2468   -0.3698    0.8515 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.8434    1.0547   -0.0209 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2226   -0.3443   -0.9177 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  5  1  0  0  0  0\n  1  8  1  0  0  0  0\n  2  8  2  0  0  0  0\n  3  4  1  0  0  0  0\n  3  5  1  0  0  0  0\n  3 10  1  0  0  0  0\n  3 11  1  0  0  0  0\n  4  6  1  0  0  0  0\n  4 12  1  0  0  0  0\n  4 13  1  0  0  0  0\n  5 14  1  0  0  0  0\n  5 15  1  0  0  0  0\n  6 16  1  0  0  0  0\n  6 17  1  0  0  0  0\n  6 18  1  0  0  0  0\n  7  8  1  0  0  0  0\n  7  9  1  0  0  0  0\n  7 19  1  0  0  0  0\n  7 20  1  0  0  0  0\n  9 21  1  0  0  0  0\n  9 22  1  0  0  0  0\n  9 23  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n11529\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.6\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n64\n93\n12\n95\n4\n17\n79\n76\n9\n94\n38\n77\n55\n3\n56\n88\n91\n57\n44\n22\n19\n27\n25\n65\n86\n45\n43\n72\n105\n42\n71\n74\n98\n49\n104\n32\n90\n97\n10\n23\n62\n2\n101\n87\n40\n82\n92\n39\n41\n81\n8\n61\n50\n13\n52\n30\n11\n69\n89\n78\n73\n85\n31\n21\n68\n53\n29\n103\n67\n47\n16\n54\n18\n28\n83\n51\n48\n70\n75\n96\n46\n6\n20\n35\n37\n80\n84\n24\n59\n26\n66\n5\n100\n14\n106\n15\n63\n102\n33\n7\n58\n34\n36\n60\n99\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n5\n1 -0.43\n2 -0.57\n5 0.28\n7 0.06\n8 0.66\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n5\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n3\n1 2 acceptor\n1 6 hydrophobe\n1 9 hydrophobe\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n9\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n1\n\n> <PUBCHEM_CONFORMER_ID>\n00002D0900000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n0.4581\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n15.223\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n11062470 55 18131632279152573024\n12932764 1 17023169557321798228\n14123238 8 18335139799505185197\n14325111 11 18410575098017563658\n17834076 25 17703792513617842504\n190213 19 17312825961225962948\n20211469 26 10807934859933313898\n20279233 1 17846505833169345366\n20645477 70 17560526093090529854\n20719005 15 18410575084673641410\n21293036 1 16200429169526753436\n23402539 116 18201711843546376469\n366044 4 18411418397824714539\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n173.48\n8.27\n0.96\n0.6\n3.16\n0.15\n0\n-1.27\n0.09\n-0.33\n0\n0.02\n-0.01\n-0.01\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n311.841\n\n> <PUBCHEM_SHAPE_VOLUME>\n112.5\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/butyl_propanoate_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "butyl_propanoate_2D_Skeletal\n     RDKit          2D\n\n  9  8  0  0  0  0  0  0  0  0999 V2000\n   -0.0000   -0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0133   -0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0264   -0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0264    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0396   -0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0529    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0662   -0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0133   -0.5850    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  1  8  2  0\n  1  9  1  0\n  9  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2,
+          3
+        ],
+        "expanded": [
+          1,
+          2,
+          3
+        ],
+        "skeletal": [
+          1,
+          2,
+          3
+        ],
+        "threeD": [
+          8,
+          7,
+          9
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:24.061Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:53.975Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C7H14O2",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": "ester",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": "ester",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": "ester",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "προπανικός βουτυλεστέρας"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "butyl propanoate"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Εστέρες",
+      "carbonCount": 7,
+      "principalFunctionalGroup": "ester",
+      "bondSeries": "alkanes",
+      "seriesKey": "ester",
+      "chemicalClass": "esters",
+      "functionalGroups": [
+        "ester"
+      ]
+    },
+    "smiles": "CCCCOC(=O)CC"
+  }
+}

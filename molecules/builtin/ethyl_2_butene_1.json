@@ -1,0 +1,243 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "ethyl_2_butene_1",
+  "formula": "CH2=C(CH2CH3)CH2CH3",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "\nJME 2023-07-31 Wed Nov 25 10:50:57 GMT+200 2026\n\n  6  5  0  0  0  0  0  0  0  0999 V2000\n    1.1700   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -2.3400    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0\n  2  3  2  0  0  0  0\n  2  4  1  0  0  0  0\n  1  5  1  0  0  0  0\n  4  6  1  0  0  0  0\nM  END\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "\nJME 2023-07-31 Wed Nov 25 10:50:57 GMT+200 2026\n\n 18 17  0  0  0  0  0  0  0  0  0  0999 V2000\n    1.1700   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -2.3400    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9500   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3900   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7800    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -3.1200    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9500   -2.3400    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3900   -2.3400    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2900   -0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0\n  2  3  2  0  0  0  0\n  2  4  1  0  0  0  0\n  1  5  1  0  0  0  0\n  4  6  1  0  0  0  0\n  1  7  1  0  0  0\n  1  8  1  0  0  0\n  3  9  1  0  0  0\n  3 10  1  0  0  0\n  4 11  1  0  0  0\n  4 12  1  0  0  0\n  5 13  1  0  0  0\n  5 14  1  0  0  0\n  5 15  1  0  0  0\n  6 16  1  0  0  0\n  6 17  1  0  0  0\n  6 18  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "__Jmol-16.11252610503D 1   1.00000     0.00000     0\nJmol version 16.4.23  2026-08-24 10:15 EXTRACT: ({0:17})\n\n 18 17  0  0  0  0            999 V2000\n   -0.0001    0.3933    0.0001 C   0  0  0  0  0  0\n    1.1279   -0.3802    0.6439 C   0  0  2  0  0  0\n   -1.1275   -0.3806   -0.6438 C   0  0  2  0  0  0\n    2.2658   -0.6847   -0.3204 C   0  0  0  0  0  0\n   -2.2661   -0.6844    0.3204 C   0  0  0  0  0  0\n    0.0000    1.7367   -0.0002 C   0  0  0  0  0  0\n    0.7393   -1.3149    1.0656 H   0  0  0  0  0  0\n    1.5298    0.1862    1.4938 H   0  0  0  0  0  0\n   -0.7389   -1.3157   -1.0647 H   0  0  0  0  0  0\n   -1.5291    0.1852   -1.4943 H   0  0  0  0  0  0\n    3.0546   -1.2452    0.1913 H   0  0  0  0  0  0\n    2.7074    0.2360   -0.7162 H   0  0  0  0  0  0\n    1.9172   -1.2867   -1.1661 H   0  0  0  0  0  0\n   -2.7079    0.2365    0.7152 H   0  0  0  0  0  0\n   -1.9178   -1.2858    1.1667 H   0  0  0  0  0  0\n   -3.0547   -1.2453   -0.1913 H   0  0  0  0  0  0\n   -0.8059    2.3003   -0.4583 H   0  0  0  0  0  0\n    0.8061    2.3005    0.4576 H   0  0  0  0  0  0\n  1  2  1\n  1  3  1\n  1  6  2\n  2  4  1\n  2  7  1\n  2  8  1\n  3  5  1\n  3  9  1\n  3 10  1\n  4 11  1\n  4 12  1\n  4 13  1\n  5 14  1\n  5 15  1\n  5 16  1\n  6 17  1\n  6 18  1\nM  END\n\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/ethyl_2_butene_1_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "\nJME 2023-07-31 Wed Nov 25 10:50:57 GMT+200 2026\n\n  6  5  0  0  0  0  0  0  0  0999 V2000\n    1.0132    1.7550    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0132    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0265    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    2.3400    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0397    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0\n  2  3  2  0  0  0  0\n  2  4  1  0  0  0  0\n  1  5  1  0  0  0  0\n  4  6  1  0  0  0  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          3,
+          2,
+          4,
+          6
+        ],
+        "expanded": [
+          3,
+          2,
+          4,
+          6
+        ],
+        "skeletal": [
+          3,
+          2,
+          4,
+          6
+        ],
+        "threeD": [
+          6,
+          1,
+          3,
+          5
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:25.008Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:55.016Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C6H12",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              3,
+              2,
+              4,
+              6
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              1,
+              5
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              3,
+              2,
+              4,
+              6
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              1,
+              5
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              3,
+              2,
+              4,
+              6
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          },
+          {
+            "atoms": [
+              3,
+              2,
+              1,
+              5
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2-αιθυλο-1-βουτένιο"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2-ethylbut-1-ene"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Υδρογονάνθρακες",
+      "carbonCount": 6,
+      "principalFunctionalGroup": "hydrocarbon",
+      "bondSeries": "alkenes",
+      "seriesKey": "alkenes",
+      "chemicalClass": "hydrocarbons",
+      "functionalGroups": [
+        "hydrocarbon"
+      ]
+    },
+    "smiles": "C=C(CC)CC"
+  }
+}

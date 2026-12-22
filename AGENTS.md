@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.42** (2026-12-22).
+`mulermoc-nom-59.html`. Current live version: **v59.48** (2026-12-22).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -43,10 +43,10 @@ reports.
 ## Live tree (v59)
 
 - Page: `mulermoc-nom-59.html`
-- Scripts: `js/mulermoc-nom-{tooltip,core,record,molview,teaching,note,scenario,iupac,lang,name-en}-59.js`
+- Scripts: `js/mulermoc-nom-{tooltip,core,record,loader,molview,teaching,note,scenario,iupac,lang,name-en}-59.js`
 - Styles: `css/jsme-nick-59.css` (app/naming), `css/mulermoc-nom-scenario-59.css` (scenario UI)
 - Data: `js/jsme-nick-nomeclature-moc2-data_59.js` (154 molecules)
-- JSON contract: `molecules/schema.json` + `molecules/samples/`; validator: `tools/muler-harness/validate-molecule.js`; name regression: `probe-name-baseline.js` + `name-baseline.json`
+- JSON contract: `molecules/schema.json` + `molecules/samples/` + `molecules/builtin/` (154 migrated built-ins); tools: `tools/muler-harness/{validate-molecule,audit-naming,migrate-builtins}.js`; name regression: `probe-name-baseline.js` + `name-baseline.json`
 - Init: `spt/init-3-59.spt`; harness page: `zz-test-core59.html`
 - Shared (not forked): `js/ui-icons.js`, `js/vendor/`, `jsme/`; JSmol is CDN-loaded
 - Verification: `tools/muler-harness/`
@@ -229,6 +229,34 @@ Update docs in the same commit as the change:
   restores the live selection; Promote adds a validated record to
   `nameExamplesCustom` (marked new so Export JSON writes it). Do not add fields
   to `derived` without updating schema, record module and validator.
+- Dev per-file data loader (v59.46, M5): `js/mulermoc-nom-loader-59.js` exposes
+  `window.MulerDataReady` / `MulerDevLoader`; tries `/api/molecules` (harness
+  server lists `molecules/builtin/**/*.json`, never `incoming/`), then
+  `molecules/index.json`, else bundled v59 data. Validates each v3 record with
+  `MulerRecord.inspectPayload`, merges into `nameExamples`/`MOL2D`/`menuIndex`
+  (loaded keys override same-key built-ins; bad files go to
+  `MulerDevLoader.failed` without blocking the rest), and hydrates
+  `mainChain_*` / `mainChain3D` from `reference.chains` then
+  `derived.chains[rep][0].atoms`. `jsmeOnLoad` waits for the gate
+  (`fJsmeOnLoadBody`); `fScenarioWhenReady` waits too. The closed release ships
+  generated synchronous data and must not include this fetch-based loader.
+  `molecules/builtin/*.json` are the migrated 154 built-ins (M6); regenerate
+  base records with `migrate-builtins.js`, then `audit-naming.js molecules/builtin --bless`
+  (samples and builtins pass audit + `validate-molecule.js`). `representations.skeletal`
+  is optional (methane has none); `reference.history` holds bless entries
+  (including `previous` chains).
+- Inline 3D vs SDF path (v59.47): `fInitData()` sets the default
+  `file3D = mols/nomeclature-moc2/<key>_3D.sdf` only when the record has
+  neither `file3D` nor `sdf3D`. Records with inline `sdf3D` (v3 JSON customs,
+  loader-merged records with no `file`) keep `file3D = null` so `fLoadMol3D()`
+  takes the inline `fJSmolLoadInlineSDF` branch instead of requesting a missing
+  `.sdf` (JSmol "unrecognized file format"). Do not give custom inline records
+  a synthetic file path.
+- 2D label fonts (v59.48): JSME emits `font-family="Helvetica"` on SVG atom
+  labels; Chrome/Brave alias Helvetica→Arial on Windows, Firefox falls back to
+  Times. `css/jsme-nick-59.css` forces
+  `#jsmeNomeclatureSVG text, #jsmeNomeclatureSVG text tspan { font-family: Arial, Helvetica, sans-serif !important; }`
+  — keep that override.
 - CSS comments must be `/* ... */`. `//` is invalid and silently drops the
   following rule (this already happened to `body.scPinned #creditsUs`).
 - Keep the scenario probe contract stable: `data-sc-row` / `data-sc-role`

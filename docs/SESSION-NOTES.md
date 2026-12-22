@@ -1,18 +1,19 @@
 # Session notes — 2026-12-22 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-22 — **v59.42** (`?v=59.42`).
-> New: JSON-only export + M3 dev JSON sandbox — legacy JS export button/writers
-> removed, Export JSON uses the save-molecule icon; `#loadJsonBtn` loads a v3
-> record/bundle into `window.MulerJsonSandbox`, validates via the shared
-> `js/mulermoc-nom-record-59.js` (`window.MulerRecord`, also used by
-> `validate-molecule.js`), compares engine vs stored names and promotes or
-> discards. **v59.41 committed** (`4356bab`): schema v3 JSON layer —
-> `molecules/schema.json` + two samples, v3 export (`fMolRecordV3`, single +
-> bundle), pure-Node validator; no v2 normalizer (fresh v3 start; v2 retired).
-> Also committed `6d72268` harness name baseline (`probe-name-baseline.js` +
-> `name-baseline.json`, names only). **Next:** step M2b quiz multi-chain
-> verification, then post-2013 / Playwright naming audit / migration.
-> **v59.40 committed** (`?v=59.40`): a solved
+> **Resume pointer (cross-machine):** 2026-12-22 — **v59.48 working tree**
+> (`?v=59.48`; uncommitted with the v59.44–v59.48 batch). Done: title-bar
+> Load/Export JSON icons (up-arrow `loadMolecule` + 20px molecule buttons);
+> M2b mirrored-chain probe; M4 naming audit (`audit-naming.js --bless`,
+> `reference.history`); M5 dev per-file loader (`js/mulermoc-nom-loader-59.js`,
+> `/api/molecules`, `MulerDataReady`, `menuIndex`, bundled fallback); M6 154
+> built-ins migrated to `molecules/builtin/*.json` (audit + validator 154/154,
+> menu/probe parity); v59.47 inline-3D custom JSON fix (`fInitData` respects
+> `sdf3D`); v59.48 Arial override for 2D SVG labels in Firefox. **Next:** M7
+> release generator (generated bundles/menu index/thumbs). **v59.42 committed**
+> (`b22dfeb`): JSON-only export + M3 dev JSON sandbox, shared `MulerRecord`;
+> **v59.41** (`4356bab`) schema v3 + samples + validator; baseline commit
+> `6d72268` (`probe-name-baseline.js` + `name-baseline.json`). **v59.40
+> committed** (`?v=59.40`): a solved
 > substituent keeps its 3D green in presentation quiz mode —
 > `fMulerSelectPushState` no longer erases the 3D paint on a target-less
 > classic/solved display, and `fMulerPresentSolved3DFlush` (called from the new
@@ -1241,3 +1242,20 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Rules: same-engine diff = failure; older/missing derived engine = report; reference mismatch compares 2D regenerated primary chains; threeD chain pool is preserved and compared to reference like the validator. `--bless` writes regenerated `derived` (keeping non-school rule pools/names such as synthetic `iupac-2013`), re-stamps 2D `reference.chains` and appends a `reference.history` entry (`at`, `action:"bless"`, `engine`, `fromEngine`, `changedReps`). `--report <file.json>` writes the JSON report; oracle/proposed name comparison is printed + included as `nameReview` (informational). Schema/shared validator accept `reference.history`.
 * Samples blessed to v59.42 engine: ethyl_isopropyl_ether derived chain `anchors` corrected to 1 (reference unchanged); synthetic-rule-era school pool/baseline updated to actual engine primary `[1,2,5]` per 2D rep while `iupac-2013` `[1,2,4]` is preserved (still deliberately different).
 * Verified: `audit-naming.js molecules/samples` -> 2 passed (report file writes); injected same-engine name mismatch -> FAIL exit 1; older engine -> REPORT exit 0 -> `--bless` -> PASS with reference history; missing derived -> REPORT -> `--bless` -> PASS + validator; unsupported naming record -> REPORT -> bless -> PASS/validator; oracle/proposed review lines appear on a temp copy; `node --check`, `git diff --check`, `validate-molecule.js molecules/samples` pass.
+
+## 2026-12-22 - M5 dev per-file molecule loader (?v=59.46)
+* Added `js/mulermoc-nom-loader-59.js` (loaded after data + record scripts): tries `/api/molecules` (harness `server.js` endpoint lists `molecules/builtin/**/*.json`; never `incoming/`), then `molecules/index.json`, else bundled mode. Validates each fetched v3 record with `MulerRecord.inspectPayload` (coreVersion from `window.MULER_CORE_VERSION`), converts v3 → live record (`fV3ToLive`: names/classification/oracle/provenance/naming, `structure2D_*`, `sdf3D`, `mainChain_*`/`mainChain3D` hydrated from `reference.chains` else `derived.chains[rep][0].atoms`), merges into `nameExamples`/`window.MOL2D` and builds `window.menuIndex` (`fV3ToMenuIndex`: names, formula, Hill, carbonCount, classification, aliases, normalized search, thumbRef). Loaded keys override same-key built-ins; bad files recorded in `MulerDevLoader.failed`/errors without blocking.
+* Gate: `window.MulerDataReady` promise; `window.fWhenMulerDataReady`; `jsmeOnLoad` wrapper waits and calls `fJsmeOnLoadBody`; `fScenarioWhenReady` waits on the promise before deep links. `window.nameExamples` aliases the data object. Menu builder uses `fMenuMeta(key)` (`window.menuIndex` preferred, record fallback) for grouping sorting/carbonCount/formula.
+* Verified headlessly (server restarted for new endpoint): no builtin files → `MulerDevLoader.mode = bundled`, 154 molecules, 154 menu rows, no errors; temporary `molecules/builtin/` with overridden ethyl sample + new synthetic-rule-era + malformed `bad.json` → mode files, 2 loaded, 1 failed with JSON error, 155 molecules/menu rows, `menuIndex` entries (names/formula/classification/search), v3 provenance author applied, `mainChain_*` = [1,2,5], `?mol=synthetic-rule-era` deep link selected + named `2,2-διμεθυλoπροπάνιο`, no page errors; temporary files removed. `probe-final`, `probe-scenario-quiz`, `probe-name-baseline` green (154 compared, 0 diffs); all `js/*-59.js` node --check; `git diff --check`.
+
+## 2026-12-22 - M6 migrate the 154 built-ins to molecules/builtin/*.json (v59.46 working tree)
+* Added `tools/muler-harness/migrate-builtins.js` (VM-loads `data_59.js`, reads `window.MOL2D` + `mols/nomeclature-moc2/*_3D.sdf`): wrote 154 v3 JSON files (`molecules/builtin/<key>.json`, ~1.44 MB) with condensed/expanded/skeletal molfiles, inline 3D SDF + `file` path, provenance status `verified`, oracle defaults, and `reference.chains` from stored `mainChain_*` (`source: "v59 data (hand-verified)"`; 144 records; 10 had no stored chains).
+* Schema/record module: `representations.skeletal` is now optional (methane has no stored skeletal MOL; `mainChain_Skeletal` omitted); `parseMol` accepts 2 legacy 3D SDFs with a tagless counts line (`aminobutanoic_acid_3`, `pentyn_4_one_2`). Audit: 2D pool is rotated so the displayed horizontal chain is index 0; `derived.smiles` captured from the raw condensed molfile (`smiles()`); audit now compares smiles; `applyBless` history entries record `previous` chains.
+* Ran pre-bless audit: 154 reports (missing derived), 21 reference chain diffs on 11 molecules (equivalent reversed/alternate chains: bromopropane_2, butene_2, dihydroxybutanedioic_acid_2_3, dimethyl_2_2_butane, dimethyl_2_2_propane, ethyl_3_dimethyl_4_5_hexadiene_1_4, isobutyl_isopropyl_ether, nitropropane_2, propanetriol, propanone, tert_butyl_isopropyl_ether, ...). `audit-naming.js molecules/builtin --bless` then filled derived and blessed 2D references (old chains kept in history.previous); after bless audit 154 passed; `validate-molecule.js molecules/builtin` 154 passed. Samples re-blessed (synthetic school primary back to displayed [1,2,3]; iupac-2013 [1,2,4] preserved).
+* Parity headless: dev loader mode `files`, expected 154, loaded 154, failed 0, menu 154 rows, menuIndex 154; files-mode vs bundled (route-aborted `/api/molecules`) menu ids + formulas identical; `probe-name-baseline` 154 compared 0 diffs (with files loaded); `probe-final`, `probe-scenario-quiz` green; `node --check` all `js/*-59.js` + tools; `git diff --check`.
+* Roadmap M6 ticked + acceptance, progress/immediate actions, AGENTS live tree/JSON loader invariant, CHANGELOG v59.46 bullet extended, harness README (migrate tool, audit rotation/smiles). Builtin files uncommitted (154 new JSON files + tool/doc updates).
+
+## 2026-12-22 - inline-3D custom JSON fix + Firefox Arial 2D labels (v59.47–v59.48)
+* Bug report: two custom v3 JSON files placed in `molecules/builtin/` loaded with the dev loader, but JSmol showed `unrecognized file format for .../mols/nomeclature-moc2/custom_3_4_dimethylnonane_3D.sdf`. Cause: `fInitData()` unconditionally set `file3D = "mols/nomeclature-moc2/<key>_3D.sdf"` for every `nameExamples` key, overriding custom records' inline `sdf3D` (their `threeD.mol` holds the full SDF text and no `file` path); `fLoadMol3D()` prefers `file3D` over inline. Fix: only set the legacy default path when both `file3D` and `sdf3D` are absent. `?v=59.47` (16 refs). Verified headlessly: both custom JSONs load files mode (`loaded: 156` incl. the two customs), `file3D: null`, inline SDF used, 3D analysis fresh (35 and 44 atoms), no page/console errors; migrated `ethyl_isopropyl_ether` + `methane` keep `file3D` paths and load.
+* Bug report: 2D labels render Times New Roman in Firefox locally while Brave shows Arial. Cause: JSME SVG `<text>` carries `font-family="Helvetica"`; Windows Brave/Chrome alias Helvetica→Arial, Firefox falls back to serif. Fix: CSS override in `css/jsme-nick-59.css` for `#jsmeNomeclatureSVG text` and `tspan` → `Arial, Helvetica, sans-serif !important`. `?v=59.48` (16 refs). Verified computed style in headless Chrome: Arial stack on both text and tspan (attribute remains Helvetica).
+* Docs sync: AGENTS invariants (inline 3D vs path; 2D fonts), CHANGELOG v59.47/v59.48 bullets + ?v=59.48, SESSION-NOTES pointer + this entry, roadmap status/README/harness banners to v59.48. Uncommitted tree still contains the full v59.44–v59.48 batch (loader, 154 builtin JSONs, migrate/audit tools, schema/samples, docs).

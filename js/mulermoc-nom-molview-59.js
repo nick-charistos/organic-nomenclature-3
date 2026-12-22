@@ -388,6 +388,16 @@ fInitViewerSplitDrag();
 // options() cannot flip depict/edit — only construction options can).
 
 function jsmeOnLoad() {
+  // v59.46 (M5): wait for the dev data loader (bundled mode resolves
+  // immediately; per-file mode waits for fetch/validation).
+  if (typeof fWhenMulerDataReady === "function") {
+    fWhenMulerDataReady(function () { try { fJsmeOnLoadBody(); } catch (eBody) {} });
+    return;
+  }
+  fJsmeOnLoadBody();
+}
+
+function fJsmeOnLoadBody() {
   jsmeNomeclatureApplet = new JSApplet.JSME(
     "jsmeNomeclature",
     "590px",
@@ -10983,8 +10993,13 @@ function fInitData() {
     nameExamples[prop].structure2D_Expanded = my2D_Expanded;
     nameExamples[prop].structure2D_Skeletal = my2D_Skeletal;
 
+    // Legacy built-ins without inline 3D use the SDF file path. Records with
+    // inline sdf3D (loaded v3 JSON / customs) keep their own file3D or null,
+    // so fLoadMol3D uses the inline SDF instead of a missing file.
     const my3D = "mols/nomeclature-moc2/" + prop + "_3D.sdf";
-    nameExamples[prop].file3D = my3D;
+    if (!nameExamples[prop].file3D && !nameExamples[prop].sdf3D) {
+      nameExamples[prop].file3D = my3D;
+    }
   }
 }
 

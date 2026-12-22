@@ -1,0 +1,208 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "pentyn_4_one_2",
+  "formula": "HC_CCH2COCH3",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-1b.cdx\n  ChemDraw03272422322D\n\n  6  5  0  0  0  0  0  0  0  0999 V2000\n   -2.3400    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -0.5850    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  3  0      \n  2  3  1  0      \n  3  4  1  0      \n  4  5  1  0      \n  4  6  2  0      \nM  END\n$$$$\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-1b.cdx\n  ChemDraw03272422322D\n\n 12 11  0  0  0  0  0  0  0  0  0  0999 V2000\n   -2.3400    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -0.5850    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1200    0.5850    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    1.3650    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000   -0.1950    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1200    0.5850    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    1.3650    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400   -0.1950    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  3  0      \n  2  3  1  0      \n  3  4  1  0      \n  4  5  1  0      \n  4  6  2  0      \n  1  7  1  0  0  0\n  3  8  1  0  0  0\n  3  9  1  0  0  0\n  5 10  1  0  0  0\n  5 11  1  0  0  0\n  5 12  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "138979\r\n\r\nCreated by GaussView 6.0.16\r\n 12 11  0  0  0  0  0  0  0  0  0    0\r\n   -1.7017   -0.5188   -0.7412 O   0  0  0  0  0  0  0  0  0  0  0  0\r\n   -0.9385    1.4332    0.2965 C   0  0  0  0  0  0  0  0  0  0  0  0\r\n   -0.8342   -0.0095   -0.0562 C   0  0  0  0  0  0  0  0  0  0  0  0\r\n    2.6283   -0.0031   -0.5284 C   0  0  0  0  0  0  0  0  0  0  0  0\r\n    0.2919   -0.8490    0.4511 C   0  0  0  0  0  0  0  0  0  0  0  0\r\n    1.5741   -0.3842   -0.0865 C   0  0  0  0  0  0  0  0  0  0  0  0\r\n   -0.9777    1.5447    1.3978 H   0  0  0  0  0  0  0  0  0  0  0  0\r\n   -1.8634    1.8555   -0.1470 H   0  0  0  0  0  0  0  0  0  0  0  0\r\n   -0.0630    1.9757   -0.1106 H   0  0  0  0  0  0  0  0  0  0  0  0\r\n    0.1298   -1.9000    0.1358 H   0  0  0  0  0  0  0  0  0  0  0  0\r\n    0.3116   -0.8063    1.5574 H   0  0  0  0  0  0  0  0  0  0  0  0\r\n    3.5538    0.3304   -0.9188 H   0  0  0  0  0  0  0  0  0  0  0  0\r\n  1  3  2  0  0  0  0\r\n  2  3  1  0  0  0  0\r\n  2  7  1  0  0  0  0\r\n  2  8  1  0  0  0  0\r\n  2  9  1  0  0  0  0\r\n  3  5  1  0  0  0  0\r\n  4 12  1  0  0  0  0\r\n  4  6  3  0  0  0  0\r\n  5  6  1  0  0  0  0\r\n  5 10  1  0  0  0  0\r\n  5 11  1  0  0  0  0\r\nM  END\r\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/pentyn_4_one_2_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-2c.cdx\n  ChemDraw03272423522D\n\n  6  5  0  0  0  0  0  0  0  0999 V2000\n   -2.2019    1.0392    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0717    0.7365    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0584    0.4335    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1886    0.1308    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2019    0.7158    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1886   -1.0392    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  3  0      \n  2  3  1  0      \n  3  4  1  0      \n  4  5  1  0      \n  4  6  2  0      \nM  END\n$$$$\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "expanded": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "skeletal": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "threeD": [
+          2,
+          3,
+          5,
+          6,
+          4
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:28.168Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:58.905Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C5H6O",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "len": 5,
+            "fg": "ketone",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 1,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "len": 5,
+            "fg": "ketone",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 1,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "len": 5,
+            "fg": "ketone",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 1,
+            "dbl": 0
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "4-πεντιν-2-όνη"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "pent-4-yn-2-one"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Κετόνες",
+      "carbonCount": 5,
+      "principalFunctionalGroup": "ketone",
+      "bondSeries": "alkynes",
+      "seriesKey": "ketone",
+      "chemicalClass": "carbonylCompounds",
+      "functionalGroups": [
+        "ketone"
+      ]
+    },
+    "smiles": "C#CCC(C)=O"
+  }
+}

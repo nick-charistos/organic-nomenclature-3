@@ -1,0 +1,189 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "ethene",
+  "formula": "CH2=CH2",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "C=C\n  ChemDraw02062422462D\n\n  2  1  0  0  0  0  0  0  0  0999 V2000\n   -0.5850    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0      \nM  END\n$$$$\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "C=C\n  ChemDraw02062422462D\n\n  6  5  0  0  0  0  0  0  0  0  0  0999 V2000\n   -0.5850    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5850   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5850    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0      \n  1  3  1  0  0  0\n  1  4  1  0  0  0\n  2  5  1  0  0  0\n  2  6  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "6325\n  -OEChem-02062416123D\n\n  6  5  0     0  0  0  0  0  0999 V2000\n   -0.6672    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6672    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2213   -0.9290    0.0708 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2212    0.9290   -0.0708 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2213    0.9290   -0.0708 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2213   -0.9290    0.0708 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0  0  0  0\n  1  3  1  0  0  0  0\n  1  4  1  0  0  0  0\n  2  5  1  0  0  0  0\n  2  6  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n6325\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.4\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n6\n1 -0.3\n2 -0.3\n3 0.15\n4 0.15\n5 0.15\n6 0.15\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n0\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n2\n1 1 hydrophobe\n1 2 hydrophobe\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n2\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n1\n\n> <PUBCHEM_CONFORMER_ID>\n000018B500000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n0.1306\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n11.86\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n21015797 1 8574413327516572042\n260 1 8574713502780882945\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n41.16\n1.06\n0.62\n0.62\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n58.377\n\n> <PUBCHEM_SHAPE_VOLUME>\n31.7\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/ethene_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "C=C\nJME 2024-04-29 Sun May 10 13:57:34 GMT+300 2026\n\n  2  1  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0  0  0  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2
+        ],
+        "expanded": [
+          1,
+          2
+        ],
+        "threeD": [
+          1,
+          2
+        ],
+        "skeletal": [
+          1,
+          2
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:24.972Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [
+          "skeletal"
+        ],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:54.945Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C2H4",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2
+            ],
+            "len": 2,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2
+            ],
+            "len": 2,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2
+            ],
+            "len": 2,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 1
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "αιθένιο"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "ethene"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Υδρογονάνθρακες",
+      "carbonCount": 2,
+      "principalFunctionalGroup": "hydrocarbon",
+      "bondSeries": "alkenes",
+      "seriesKey": "alkenes",
+      "chemicalClass": "hydrocarbons",
+      "functionalGroups": [
+        "hydrocarbon"
+      ]
+    },
+    "smiles": "C=C"
+  }
+}

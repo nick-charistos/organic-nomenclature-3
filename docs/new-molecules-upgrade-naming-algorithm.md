@@ -1,6 +1,6 @@
 # New molecules → upgrading the naming algorithm
 
-> **Current tree:** v59.42 (`mulermoc-nom-59.html`, `?v=59.42`). This plan covers
+> **Current tree:** v59.48 (`mulermoc-nom-59.html`, `?v=59.48`). This plan covers
 > the authoring→engine feedback loop introduced in v59.23 and the order in which
 > the remaining naming-scope gaps should be closed.
 
@@ -165,7 +165,11 @@ guard line numbers. `frame` keeps the full stack line (with the asset version).
 5. To debug an incoming JSON in the dev app, press **Load molecule JSON**
    (`#loadJsonBtn`): it validates, runs the engine, shows stored-vs-engine
    names, and can Promote to the session registry or Discard. Old
-   `MULERMOC_*.js` files still load if already registered.
+   `MULERMOC_*.js` files still load if already registered. For the per-file
+   dev corpus, place the validated file as `molecules/builtin/<key>.json` and
+   reload with the harness server (`/api/molecules`); the loader merges it
+   into `nameExamples`/`menuIndex` (`file3D` defaults only when the record has
+   no inline `sdf3D`).
 6. The molecule appears in the menu (formula label) and can be re-selected
    while the engine is being extended.
 7. When the engine learns the case, re-open **Edit** → Submit → Update. A named

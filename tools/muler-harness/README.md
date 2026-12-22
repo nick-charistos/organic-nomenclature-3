@@ -1,7 +1,7 @@
 # muler-harness (headless verification)
 
 Playwright + installed Chrome probes for the MuLERMoC live working tree
-(currently v59.42 — the suite targets `mulermoc-nom-59.html`; v58 and older
+(currently v59.48 — the suite targets `mulermoc-nom-59.html`; v58 and older
 pages stay in the repo but are frozen, so the probes follow the live build).
 Run from the repo root. Requires node + Playwright (`npm i playwright-core`
 once, anywhere on NODE_PATH or in this dir) and a Chrome binary.
@@ -41,7 +41,9 @@ follow-up after a green run does not invalidate that run; if code changes,
 rerun only the probe for that layer. See `AGENTS.md` → Verification.
 
 - `server.js [port]` — minimal static file server for the repo root
-  (no-cache, correct MIME incl. `.sdf`). Start first, in the background:
+  (no-cache, correct MIME incl. `.sdf`), plus the v59.46 dev endpoint
+  `GET /api/molecules` listing `molecules/builtin/**/*.json` for the per-file
+  loader. Start first, in the background:
   `node tools/muler-harness/server.js 8901`
 - `probe-final.js` — end-to-end smoke: cold load, atom pick, hover preview,
   empty-canvas clear, and mode-switch invalidation. Prints state JSON.
@@ -103,6 +105,12 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   are printed as non-fatal warnings. The baseline records what the engine says,
   not a correctness verdict; main-chain selection is not recorded (that is the
   v3 `reference.chains` / `derived.chains` layer).
+- `migrate-builtins.js [--out molecules/builtin] [--force]` — M6 one-time
+  migration of the 154 bundled v59 built-ins (`data_59.js` + `MOL2D` + 3D
+  SDFs) into v3 JSON files (structures, inline 3D, hand-verified
+  `reference.chains` from stored `mainChain_*`; no `derived` — run
+  `audit-naming.js --bless` afterwards). Skips existing files unless
+  `--force`.
 - `audit-naming.js <file-or-folder> [...] [--bless] [--report file.json]` —
   M4 Playwright naming audit: regenerates engine names (GR/EN school +
   systematic), classification, Hill formula and the 2D ranked chain pools in
@@ -111,7 +119,9 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   writes regenerated `derived`, re-stamps 2D `reference.chains` and appends
   `reference.history`; `--report` writes the JSON report (includes
   oracle/proposed `nameReview`). threeD chain pool is preserved, not
-  regenerated. Exit 1 on failures.
+  regenerated. The 2D ranked pool is rotated so the displayed (horizontal)
+  chain is index 0, and derived SMILES is captured from the raw condensed
+  molfile. Exit 1 on failures.
 - `validate-molecule.js <file-or-folder> [...]` — pure-Node schema-v3
   validator (v59.41, no npm dependency): strict field whitelists, duplicate
   keys, file/bundle checks, V2000 molfile parse + valence, carbon chain/simple

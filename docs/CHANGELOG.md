@@ -8,11 +8,67 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.42`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.48`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.42 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.48 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
+
+- **Custom JSON inline 3D fixed (v59.47).** `fInitData()` no longer overwrites
+  `file3D` with `mols/nomeclature-moc2/<key>_3D.sdf` for records that already
+  carry inline `sdf3D`: it only fills the legacy default path when both
+  `file3D` and `sdf3D` are absent. Custom v3 JSON files with inline 3D (e.g.
+  `custom_3_4_dimethylnonane`, `custom_3_5_7_trimethylundecane` in
+  `molecules/builtin/`) now load through `fJSmolLoadInlineSDF` instead of
+  JSmol failing with "unrecognized file format" on a missing `.sdf`. Migrated
+  built-ins keep their `file3D` path and legacy entries still get the default.
+  `?v=59.47`. Verified headlessly: both custom JSONs load in `files` mode
+  (35/44 3D atoms, `file3D: null`, `__muler3DAnalysisMol` set), migrated
+  `ethyl_isopropyl_ether` + `methane` keep `file3D` and load, no page/console
+  errors.
+- **2D label font forced to Arial in Firefox (v59.48).** JSME emits
+  `font-family="Helvetica"` on SVG atom labels; Windows Brave/Chrome alias
+  Helvetica to Arial, Firefox falls back to Times. `css/jsme-nick-59.css` now
+  overrides `#jsmeNomeclatureSVG text` and `tspan` with
+  `font-family: Arial, Helvetica, sans-serif !important`. `?v=59.48`.
+  Verified headlessly: computed font-family is the Arial stack for text and
+  tspan while the JSME attribute remains Helvetica.
+- **Dev per-file molecule loader (v59.46, M5).** Added
+  `js/mulermoc-nom-loader-59.js`: exposes `window.MulerDataReady` and
+  `MulerDevLoader`; tries `/api/molecules` (harness `server.js` lists
+  `molecules/builtin/**/*.json`, never `incoming/`), then
+  `molecules/index.json`, else the bundled v59 data. Each fetched v3 record is
+  validated with the shared `MulerRecord` rules, converted to the live record
+  shape (chain hydration `mainChain_*`/`mainChain3D` from `reference.chains`
+  then `derived.chains[rep][0].atoms`) and merged into
+  `nameExamples`/`window.MOL2D`/`window.menuIndex`; loaded keys override
+  same-key built-ins and bad files go to `MulerDevLoader.failed` without
+  blocking the rest. Menu builder reads `menuIndex` with record fallback
+  (`fMenuMeta`). `jsmeOnLoad` waits for the data gate (`fJsmeOnLoadBody`);
+  `fScenarioWhenReady` waits too (scenario/`?mol=` deep links). Title-bar
+  follow-ups included in this tree: Load JSON icon = export JSON molecule icon
+  with an up arrow (`MuLERIcons.loadMolecule`), 20px icons on
+  Edit/New/Load/Export (`#editMolBtn/#newMolBtn/#loadJsonBtn/#exportJsonBtn`).
+  `?v=59.46` (16 HTML refs incl. loader). Verified headlessly: empty corpus →
+  bundled mode 154/154 menu; temp builtin files (override + new + malformed) →
+  files mode, 2 loaded/155 menu rows, `menuIndex` entries, v3 provenance
+  override, chain hydration, `?mol=` deep link selection, malformed file
+  reported, no page errors; `probe-final`, `probe-scenario-quiz`,
+  `probe-name-baseline` green; `node --check`, `git diff --check`.
+- **154 built-ins migrated to schema-v3 files (v59.46, M6).** Added
+  `tools/muler-harness/migrate-builtins.js` and wrote
+  `molecules/builtin/<key>.json` for all 154 built-ins (structures + inline 3D
+  SDFs + hand-verified `reference.chains` from the stored `mainChain_*` data).
+  Schema allows optional `representations.skeletal` (methane has no stored
+  skeletal MOL); the two legacy 3D SDFs without a V2000 tag still parse. The
+  naming audit rotated the 2D chain pool so the displayed horizontal chain is
+  index 0, captured `derived.smiles` from the raw condensed molfile, blessed
+  the baseline (21 equivalent-chain reference diffs on 11 molecules recorded in
+  `reference.history[].previous`) and filled `derived`; afterwards
+  `audit-naming.js molecules/builtin` and `validate-molecule.js molecules/builtin`
+  both pass 154/154. Dev loader (`/api/molecules`) loads all 154 files (`files`
+  mode, 0 failed); menu ids/formulas identical to bundled v59;
+  `probe-name-baseline` 0 diffs, `probe-final` and `probe-scenario-quiz` green.
 
 - **JSON-only export + dev JSON sandbox (v59.42).** Removed the legacy JS
   export: the “Save new molecules” button (`#saveMolBtn`), its bundle/single
@@ -145,7 +201,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.42`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.48`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`

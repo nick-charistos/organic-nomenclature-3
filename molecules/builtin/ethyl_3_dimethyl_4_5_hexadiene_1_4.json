@@ -1,0 +1,274 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "ethyl_3_dimethyl_4_5_hexadiene_1_4",
+  "formula": "CH2=CHCH(CH2CH3)C(CH3)=C(CH3)CH3",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "ethyl_3_dimethyl_4_5_hexadiene_1_4_2D_Condensed\n     RDKit          2D\n\n 10  9  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8500    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    2.3400    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  2  3  1  0\n  3  4  1  0\n  4  5  2  0\n  5  6  1  0\n  3  7  1  0\n  7  8  1  0\n  4  9  1  0\n  5 10  1  0\nM  END\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "ethyl_3_dimethyl_4_5_hexadiene_1_4_2D_Condensed\n     RDKit          2D\n\n 28 27  0  0  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8500    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    2.3400    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    6.6300    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8500    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8500   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1200    1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5600    1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    3.1200    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1200    2.3400    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5600    2.3400    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100   -1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2900   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7300   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4600    1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9000    1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  2  3  1  0\n  3  4  1  0\n  4  5  2  0\n  5  6  1  0\n  3  7  1  0\n  7  8  1  0\n  4  9  1  0\n  5 10  1  0\n  1 11  1  0  0  0\n  1 12  1  0  0  0\n  2 13  1  0  0  0\n  3 14  1  0  0  0\n  6 15  1  0  0  0\n  6 16  1  0  0  0\n  6 17  1  0  0  0\n  7 18  1  0  0  0\n  7 19  1  0  0  0\n  8 20  1  0  0  0\n  8 21  1  0  0  0\n  8 22  1  0  0  0\n  9 23  1  0  0  0\n  9 24  1  0  0  0\n  9 25  1  0  0  0\n 10 26  1  0  0  0\n 10 27  1  0  0  0\n 10 28  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "549148\n  -OEChem-10232617593D\n\n 28 27  0     1  0  0  0  0  0999 V2000\n   -0.7247    0.0375    0.1709 C   0  0  1  0  0  0  0  0  0  0  0  0\n    0.7009    0.5088   -0.1612 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6945    1.2252    0.3850 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.8159   -0.1492    0.2493 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2349   -0.9121   -0.8907 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7821    1.7789   -0.9837 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0735    0.7919    0.8719 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.8054   -1.4169    1.0692 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2211    0.3140   -0.0582 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5979   -2.1781   -0.6525 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7011   -0.4823    1.1371 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8371    1.7959   -0.5406 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2708    1.9134    1.1276 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3190   -0.5336   -1.9069 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5866    2.6569   -0.3605 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0528    1.7533   -1.8007 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7481    1.9202   -1.4743 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9983    0.2030    1.7915 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5993    0.1964    0.1196 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6882    1.6725    1.0850 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1745   -1.2121    2.0797 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8270   -1.8891    1.1605 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4637   -2.1624    0.6086 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8919    0.0770    0.7758 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3001    1.3947   -0.1986 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5987   -0.1934   -0.9514 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9607   -2.8058   -1.4591 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5437   -2.6076    0.3414 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0\n  1  3  1  0  0  0  0\n  1  5  1  0  0  0  0\n  1 11  1  0  0  0  0\n  2  4  2  0  0  0  0\n  2  6  1  0  0  0  0\n  3  7  1  0  0  0  0\n  3 12  1  0  0  0  0\n  3 13  1  0  0  0  0\n  4  8  1  0  0  0  0\n  4  9  1  0  0  0  0\n  5 10  2  0  0  0  0\n  5 14  1  0  0  0  0\n  6 15  1  0  0  0  0\n  6 16  1  0  0  0  0\n  6 17  1  0  0  0  0\n  7 18  1  0  0  0  0\n  7 19  1  0  0  0  0\n  7 20  1  0  0  0  0\n  8 21  1  0  0  0  0\n  8 22  1  0  0  0  0\n  8 23  1  0  0  0  0\n  9 24  1  0  0  0  0\n  9 25  1  0  0  0  0\n  9 26  1  0  0  0  0\n 10 27  1  0  0  0  0\n 10 28  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n549148\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.6\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n6\n8\n10\n2\n7\n4\n11\n5\n3\n9\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n11\n1 0.28\n10 -0.3\n14 0.15\n2 -0.28\n27 0.15\n28 0.15\n4 -0.28\n5 -0.29\n6 0.14\n8 0.14\n9 0.14\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n3\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n5\n1 10 hydrophobe\n1 6 hydrophobe\n1 7 hydrophobe\n3 4 8 9 hydrophobe\n4 1 2 3 5 hydrophobe\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n10\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n1\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n1\n\n> <PUBCHEM_CONFORMER_ID>\n0008611C00000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n15.004\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n25.44\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n10219947 1 18266184928892433681\n12932764 1 18334568028126885232\n14128692 85 18122617520781849582\n14993402 34 18411136900998569309\n15775835 57 18343025458471827129\n16945 1 18342728581626328712\n18185500 45 18335691784570714606\n20871998 184 17845938545103847847\n21040471 1 18059305270501092677\n23211744 25 16176783433395363615\n23235685 24 17845937325153722393\n23552423 10 18191017017985113967\n2748010 2 17041461827425868790\n29004967 10 17386010533402905160\n528862 383 18188776028651858451\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n205.8\n4.11\n1.94\n1.05\n0.59\n0.58\n0\n-0.36\n-0.94\n-0.64\n0.37\n-0.13\n0.08\n-1.05\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n379.581\n\n> <PUBCHEM_SHAPE_VOLUME>\n132.7\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/ethyl_3_dimethyl_4_5_hexadiene_1_4_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "ethyl_3_dimethyl_4_5_hexadiene_1_4_2D_Skeletal\n     RDKit          2D\n\n 10  9  0  0  0  0  0  0  0  0999 V2000\n   -1.4624    1.5199    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2923    1.5199    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2926    0.5066    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2925   -0.5066    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.4624   -0.5066    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0476   -1.5198    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4626    0.5065    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0476   -0.5067    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2925   -1.5199    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0474    0.5066    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  2  3  1  0\n  3  4  1  0\n  4  5  2  0\n  5  6  1  0\n  3  7  1  0\n  7  8  1  0\n  4  9  1  0\n  5 10  1  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "expanded": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "skeletal": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "threeD": [
+          10,
+          5,
+          1,
+          2,
+          4,
+          8
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:25.517Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [
+          "skeletal"
+        ],
+        "previous": {
+          "skeletal": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "at": "2026-12-22T13:20:55.380Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C10H18",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "len": 6,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 2,
+            "dbl": 2
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              10
+            ],
+            "len": 6,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 2,
+            "dbl": 2
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "len": 6,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 2,
+            "dbl": 2
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              10
+            ],
+            "len": 6,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 2,
+            "dbl": 2
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              10
+            ],
+            "len": 6,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 2,
+            "dbl": 2
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "len": 6,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 2,
+            "dbl": 2
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "3-αιθυλο-4,5-διμεθυλο-1,4-εξαδιένιο"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "3-ethyl-4,5-dimethylhexa-1,4-diene"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Υδρογονάνθρακες",
+      "carbonCount": 10,
+      "principalFunctionalGroup": "hydrocarbon",
+      "bondSeries": "alkadienes",
+      "seriesKey": "alkadienes",
+      "chemicalClass": "hydrocarbons",
+      "functionalGroups": [
+        "hydrocarbon"
+      ]
+    },
+    "smiles": "C=CC(CC)C(C)=C(C)C"
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "dimethyl_2_3_butanal",
+  "formula": "CH3CH(CH3)CH(CH3)CH=O",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "dimethyl_2_3_butanal_2D_Condensed\n     RDKit          2D\n\n  7  6  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  2  5  1  0\n  3  6  1  0\n  1  7  2  0\nM  END\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "dimethyl_2_3_butanal_2D_Condensed\n     RDKit          2D\n\n 19 18  0  0  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2900    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5100    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5100   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.3900   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9500   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5600    1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1200    1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  2  5  1  0\n  3  6  1  0\n  1  7  2  0\n  1  8  1  0  0  0\n  2  9  1  0  0  0\n  3 10  1  0  0  0\n  4 11  1  0  0  0\n  4 12  1  0  0  0\n  4 13  1  0  0  0\n  5 14  1  0  0  0\n  5 15  1  0  0  0\n  5 16  1  0  0  0\n  6 17  1  0  0  0\n  6 18  1  0  0  0\n  6 19  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "102752\n  -OEChem-10262601103D\n\n 19 18  0     1  0  0  0  0  0999 V2000\n    2.4044    0.3567   -0.1629 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0574    0.3652    0.3769 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2085   -0.5237    0.4256 C   0  0  1  0  0  0  0  0  0  0  0  0\n   -2.3324   -0.4774    0.2786 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0308    1.3993   -0.7529 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3685   -1.4741   -0.7594 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4391    0.3541    0.5942 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1060    0.9246    1.3214 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1608   -1.1380    1.3347 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3553   -1.2449    1.0592 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.2179    0.1544    0.4093 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.4233   -0.9707   -0.6944 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0033    0.9226   -1.7377 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9276    2.0279   -0.7159 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1659    2.0648   -0.6708 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2917   -2.0570   -0.6629 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.4584   -2.1878   -0.8182 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4276   -0.9334   -1.7094 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4303    1.0068    1.4848 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  7  2  0  0  0  0\n  2  3  1  0  0  0  0\n  2  4  1  0  0  0  0\n  2  5  1  0  0  0  0\n  2  8  1  0  0  0  0\n  3  6  1  0  0  0  0\n  3  7  1  0  0  0  0\n  3  9  1  0  0  0  0\n  4 10  1  0  0  0  0\n  4 11  1  0  0  0  0\n  4 12  1  0  0  0  0\n  5 13  1  0  0  0  0\n  5 14  1  0  0  0  0\n  5 15  1  0  0  0  0\n  6 16  1  0  0  0  0\n  6 17  1  0  0  0  0\n  6 18  1  0  0  0  0\n  7 19  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n102752\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.4\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n3\n7\n6\n2\n5\n4\n8\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n4\n1 -0.57\n19 0.06\n3 0.06\n7 0.45\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n2\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n3\n1 1 acceptor\n1 6 hydrophobe\n3 2 4 5 hydrophobe\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n7\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n1\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n2\n\n> <PUBCHEM_CONFORMER_ID>\n0001916000000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n8.4217\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n15.228\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n16714656 1 18339644554520910830\n20096714 4 18409442570759925136\n21040471 1 18273490195600099914\n24536 1 17912915093951167345\n29004967 10 18273220789491962699\n5084963 1 18408885126928086704\n5943 1 10781576624242163587\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n138.19\n2.68\n1.34\n0.89\n0.23\n0.09\n0.07\n-0.23\n-0.21\n-0.16\n0.41\n-0.03\n0\n0.29\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n247.766\n\n> <PUBCHEM_SHAPE_VOLUME>\n90.1\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/dimethyl_2_3_butanal_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "dimethyl_2_3_butanal_2D_Skeletal\n     RDKit          2D\n\n  7  6  0  0  0  0  0  0  0  0999 V2000\n    1.1055    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000   -0.3830    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8844    0.3830    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9900   -0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2211   -1.5319    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6633    1.5319    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9900   -0.7659    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  2  5  1  0\n  3  6  1  0\n  1  7  2  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expanded": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "skeletal": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "threeD": [
+          7,
+          3,
+          2,
+          4
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:24.564Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:54.476Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C6H12O",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "len": 4,
+            "fg": "aldehyde",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "len": 4,
+            "fg": "aldehyde",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "len": 4,
+            "fg": "aldehyde",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "len": 4,
+            "fg": "aldehyde",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "len": 4,
+            "fg": "aldehyde",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "len": 4,
+            "fg": "aldehyde",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2,3-διμεθυλοβουτανάλη"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2,3-dimethylbutanal"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Αλδεϋδες",
+      "carbonCount": 6,
+      "principalFunctionalGroup": "aldehyde",
+      "bondSeries": "alkanes",
+      "seriesKey": "aldehyde",
+      "chemicalClass": "carbonylCompounds",
+      "functionalGroups": [
+        "aldehyde"
+      ]
+    },
+    "smiles": "CC(C)C(C)C=O"
+  }
+}

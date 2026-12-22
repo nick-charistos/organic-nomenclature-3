@@ -36,6 +36,9 @@
     var lines = String(text || "").split(/\r?\n/);
     var ci = -1;
     for (var i = 0; i < lines.length; i++) if (lines[i].indexOf("V2000") >= 0) { ci = i; break; }
+    // Some legacy 3D SDFs (2 built-ins) have a bare counts line without the
+    // V2000 tag at line 3; accept that when the atom/bond counts parse.
+    if (ci < 0 && lines.length > 4 && /^\s*\d+\s+\d+/.test(lines[3])) ci = 3;
     if (ci < 0) return { error: "missing V2000 counts line" };
     var nA = parseInt(lines[ci].substring(0, 3), 10);
     var nB = parseInt(lines[ci].substring(3, 6), 10);
@@ -212,7 +215,9 @@
     else {
       keys = Object.keys(rec.representations);
       for (i = 0; i < keys.length; i++) if (REP_NAMES.indexOf(keys[i]) < 0) err(sourceLabel + ": unknown representation '" + keys[i] + "'");
-      for (i = 0; i < REP2D.length; i++) if (!rec.representations[REP2D[i]]) err(sourceLabel + ": missing representation '" + REP2D[i] + "'");
+      // condensed + expanded are required; skeletal may be absent (methane).
+      if (!rec.representations.condensed) err(sourceLabel + ": missing representation 'condensed'");
+      if (!rec.representations.expanded) err(sourceLabel + ": missing representation 'expanded'");
       for (var ri = 0; ri < REP_NAMES.length; ri++) {
         var r = REP_NAMES[ri];
         var b = rec.representations[r];

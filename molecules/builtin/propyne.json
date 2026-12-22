@@ -1,0 +1,194 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "propyne",
+  "formula": "CH3C_CH",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-1.cdx\n  ChemDraw03012409162D\n\n  3  2  0  0  0  0  0  0  0  0999 V2000\n   -1.1700    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0      \n  2  3  3  0      \nM  END\n$$$$\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-1.cdx\n  ChemDraw03012409162D\n\n  7  6  0  0  0  0  0  0  0  0  0  0999 V2000\n   -1.1700    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9500    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9500    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0      \n  2  3  3  0      \n  1  4  1  0  0  0\n  1  5  1  0  0  0\n  1  6  1  0  0  0\n  3  7  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "6335\n  -OEChem-03012402383D\n\n  7  6  0     0  0  0  0  0  0999 V2000\n   -1.3750    0.0001    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0873   -0.0002    0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2877    0.0001   -0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7644    0.0660    1.0204 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7641    0.8510   -0.5673 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7644   -0.9165   -0.4533 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3527    0.0003   -0.0002 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0\n  1  4  1  0  0  0  0\n  1  5  1  0  0  0  0\n  1  6  1  0  0  0  0\n  2  3  3  0  0  0  0\n  3  7  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n6335\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.4\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n4\n1 0.2\n2 -0.2\n3 -0.18\n7 0.18\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n0\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n0\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n3\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n1\n\n> <PUBCHEM_CONFORMER_ID>\n000018BF00000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n0.0898\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n0\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n139733 1 18410575097553314021\n20096714 4 9150879598942940462\n21015797 1 18122625230058085668\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n61.74\n1.8\n0.62\n0.62\n0.15\n0\n0\n0\n0\n0\n0\n0\n0\n0\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n99.554\n\n> <PUBCHEM_SHAPE_VOLUME>\n43.1\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/propyne_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-2b.cdx\n  ChemDraw03242419422D\n\n  3  2  0  0  0  0  0  0  0  0999 V2000\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0      \n  2  3  3  0      \nM  END\n$$$$\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          3,
+          2,
+          1
+        ],
+        "expanded": [
+          3,
+          2,
+          1
+        ],
+        "skeletal": [
+          3,
+          2,
+          1
+        ],
+        "threeD": [
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:28.671Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:59.650Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C3H4",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              3,
+              2,
+              1
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              3,
+              2,
+              1
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              3,
+              2,
+              1
+            ],
+            "len": 3,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 0,
+            "multi": 1,
+            "dbl": 0
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "προπίνιο"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "propyne"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Υδρογονάνθρακες",
+      "carbonCount": 3,
+      "principalFunctionalGroup": "hydrocarbon",
+      "bondSeries": "alkynes",
+      "seriesKey": "alkynes",
+      "chemicalClass": "hydrocarbons",
+      "functionalGroups": [
+        "hydrocarbon"
+      ]
+    },
+    "smiles": "C#CC"
+  }
+}

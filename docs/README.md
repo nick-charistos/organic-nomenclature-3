@@ -1,6 +1,6 @@
 # Docs index
 
-Current tree is **v59** (`mulermoc-nom-59.html`, `?v=59.42`). This page separates
+Current tree is **v59** (`mulermoc-nom-59.html`, `?v=59.48`). This page separates
 current guidance from historical records.
 
 ## Current / source of truth
@@ -21,7 +21,11 @@ current guidance from historical records.
   block); v59.41 shipped `molecules/schema.json`, the v3 export
   (`fMolRecordV3`) and the Node validator; the old v2 export is retired, and
   v59.42 removed the legacy JS export and added the dev JSON sandbox
-  (shared `js/mulermoc-nom-record-59.js` rules).
+  (shared `js/mulermoc-nom-record-59.js` rules); v59.46 adds the dev per-file
+  loader (`/api/molecules` / `molecules/index.json`, `MulerDataReady`,
+  `menuIndex`, bundled fallback); v59.46 also migrated the 154 built-ins to
+  `molecules/builtin/*.json`, v59.47 fixes inline-3D custom JSON loading and
+  v59.48 forces Arial on 2D SVG labels in Firefox.
 - [SCHEMA-V3-PLAN.md](SCHEMA-V3-PLAN.md) — the v3 record contract (decisions
   locked in v59.26; M1+M2 implemented in v59.41): schema files, v3 export,
   validator checks, samples and open questions (no v2 normalizer).

@@ -482,13 +482,23 @@ function fSpeakNameWithPauses() {
 // Ascending total-carbon order, stable on data-file order, unclassified last.
 // Shared by series/chemclass groups and the flat "all molecules" list.
 // Rule mode keeps its pedagogical ruleExamples order (never sorted here).
+function fMenuMeta(key) {
+  try {
+    if (typeof window !== "undefined" && window.menuIndex && window.menuIndex[key]) return window.menuIndex[key];
+  } catch (e) {}
+  return null;
+}
+
 function fSortPropsByCarbonCount(props) {
   return props
-    .map((prop, originalIndex) => ({
-      prop,
-      originalIndex,
-      carbonCount: nameExamples[prop].classification?.carbonCount,
-    }))
+    .map((prop, originalIndex) => {
+      const _mi = fMenuMeta(prop);
+      return {
+        prop,
+        originalIndex,
+        carbonCount: (_mi && _mi.carbonCount != null) ? _mi.carbonCount : nameExamples[prop].classification?.carbonCount,
+      };
+    })
     .sort((left, right) => {
       const leftCount = left.carbonCount;
       const rightCount = right.carbonCount;
@@ -535,7 +545,8 @@ function fInitNomeclatureMenu() {
     });
   } else if (moleculeGroupingMode !== "all") {
     names.forEach((name) => {
-      const classification = nameExamples[name].classification;
+      const _mi = fMenuMeta(name);
+      const classification = (_mi && _mi.classification) ? _mi.classification : nameExamples[name].classification;
       const key =
         moleculeGroupingMode === "chemclass"
           ? classification?.chemicalClass || "unclassified"
@@ -578,7 +589,8 @@ function fInitNomeclatureMenu() {
   if (moleculeGroupingMode === "all") {
     let counter = 0;
     fSortPropsByCarbonCount(names).forEach((prop) => {
-      let myMolFormula = (nameExamples[prop].formula || prop).replace(
+      const _mi2 = fMenuMeta(prop);
+      let myMolFormula = (((_mi2 && _mi2.formula) || nameExamples[prop].formula) || prop).replace(
         /(\d+)/g,
         "<sub>$1</sub>",
       );

@@ -86,13 +86,19 @@ function pageAuditRecord(arg) {
         skeletal: reps.skeletal ? reps.skeletal.mol : null,
       };
     } catch (eMol) {}
-    var modes = [["condensed", "_2D_Condensed"], ["expanded", "_2D_Expanded"], ["skeletal", "_2D_Skeletal"]];
+    var modes = [["condensed", "_2D_Condensed"], ["expanded", "_2D_Expanded"]];
+    if (reps.skeletal) modes.push(["skeletal", "_2D_Skeletal"]);
     for (var i = 0; i < modes.length; i++) {
       var m = modes[i][0], suf = modes[i][1];
       try { mode2D = m; modeSuffix = suf; } catch (eMode) {}
       try { fLoadMol2D(); } catch (eLoad) {}
       out.modeLoaded[m] = (typeof mode2D !== "undefined") ? mode2D : null;
       var pool = (typeof mainChainPool !== "undefined" && Array.isArray(mainChainPool)) ? mainChainPool : [];
+      // schema contract: derived.chains[rep][0] is the displayed chain. The
+      // engine's fHorizontalEquivalentIndex moves mainChainPoolIdx to the
+      // displayed (horizontal) equivalent; rotate it to index 0 for the record.
+      var poolIdx = (typeof mainChainPoolIdx === "number") ? mainChainPoolIdx : 0;
+      if (poolIdx > 0 && poolIdx < pool.length) pool = pool.slice(poolIdx).concat(pool.slice(0, poolIdx));
       out.chains[m] = pool.map(function (p) {
         return {
           atoms: (p && Array.isArray(p.chain)) ? p.chain.slice() : [],
@@ -134,6 +140,16 @@ function pageAuditRecord(arg) {
             out.names = nm;
           } catch (eNames) { out.names = null; }
         }
+        // Capture the drawn SMILES from the RAW condensed molfile (the
+        // annotated [C] render adds brackets); do it last so the engine pass
+        // above is untouched.
+        try {
+          if (reps.condensed && reps.condensed.mol && typeof jsmeNomeclatureApplet !== "undefined" && jsmeNomeclatureApplet) {
+            jsmeNomeclatureApplet.readMolFile(reps.condensed.mol);
+            if (typeof jsmeNomeclatureApplet.getSmiles === "function") out.smiles = jsmeNomeclatureApplet.getSmiles() || null;
+            else if (typeof jsmeNomeclatureApplet.smiles === "function") out.smiles = jsmeNomeclatureApplet.smiles() || null;
+          }
+        } catch (eSm) { out.smiles = null; }
       }
     }
     out.ok = true;
@@ -229,7 +245,7 @@ function buildRegeneratedDerived(rec, pageRes) {
   regen.classification = (pageRes && pageRes.classification) ? pageRes.classification : ((old && old.classification) || {});
   const oldSmiles = (old && old.smiles !== undefined) ? old.smiles : null;
   const oracleSmiles = (rec.oracle && rec.oracle.identity && rec.oracle.identity.smiles != null) ? rec.oracle.identity.smiles : null;
-  regen.smiles = oldSmiles !== null ? oldSmiles : oracleSmiles;
+  regen.smiles = (pageRes && pageRes.smiles) ? pageRes.smiles : (oldSmiles !== null ? oldSmiles : oracleSmiles);
   if (old && old.ethers !== undefined) regen.ethers = old.ethers;
   return regen;
 }
@@ -250,6 +266,7 @@ function auditRecord(rec, pageRes) {
     }
     const regen = buildRegeneratedDerived(rec, pageRes);
     if (!deepEqual(old.molecularFormula, regen.molecularFormula)) diffs.push({ kind: "derived", field: "molecularFormula", stored: old.molecularFormula, regenerated: regen.molecularFormula });
+    if (!deepEqual(old.smiles, regen.smiles)) diffs.push({ kind: "derived", field: "smiles", stored: old.smiles, regenerated: regen.smiles });
     if (!deepEqual(old.classification, regen.classification)) diffs.push({ kind: "derived", field: "classification", stored: old.classification, regenerated: regen.classification });
     const oldSchoolNames = normalizeSchoolNames(old.names);
     const newSchoolNames = normalizeSchoolNames(regen.names);
@@ -304,13 +321,14 @@ function applyBless(rec, pageRes, audit) {
   const schoolRef = ref.chains["school-pre2013"];
   const newSchool = (regen.chains && regen.chains["school-pre2013"]) || {};
   const changedReps = [];
+  const previous = {};
   for (const rep of ["condensed", "expanded", "skeletal"]) {
     const atoms = (newSchool[rep] && newSchool[rep][0]) ? newSchool[rep][0].atoms : null;
     if (!atoms) continue;
-    if (!deepEqual(schoolRef[rep], atoms)) { schoolRef[rep] = atoms.slice(); changedReps.push(rep); }
+    if (!deepEqual(schoolRef[rep], atoms)) { previous[rep] = schoolRef[rep]; schoolRef[rep] = atoms.slice(); changedReps.push(rep); }
   }
   const hist = Array.isArray(ref.history) ? ref.history.slice() : [];
-  const entry = { at: new Date().toISOString(), action: "bless", engine: CORE_VERSION, fromEngine: audit && audit.oldEngine ? audit.oldEngine : null, changedReps: changedReps };
+  const entry = { at: new Date().toISOString(), action: "bless", engine: CORE_VERSION, fromEngine: audit && audit.oldEngine ? audit.oldEngine : null, changedReps: changedReps, previous: previous };
   hist.push(entry);
   ref.history = hist;
   if (dateToday) ref.verifiedAt = dateToday;

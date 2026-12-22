@@ -1,0 +1,233 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "methyl_2_propanoic_acid",
+  "formula": "CH3CH(CH3)COOH",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "methyl_2_propanoic_acid_2D_Condensed\n     RDKit          2D\n\n  6  5  0  1  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850    1.0132    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850   -1.0132    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  2  4  1  0\n  1  5  2  0\n  1  6  1  0\nM  STY  1   1 SUP\nM  SAL   1  3   1   5   6\nM  SBL   1  1   1\nM  SMT   1 COOH\nM  END\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "methyl_2_propanoic_acid_2D_Condensed\n     RDKit          2D\n\n 14 13  0  0  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850    1.0132    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850   -1.0132    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1200    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.3900   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9500   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3650   -1.0132    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  2  4  1  0\n  1  5  2  0\n  1  6  1  0\n  2  7  1  0  0  0\n  3  8  1  0  0  0\n  3  9  1  0  0  0\n  3 10  1  0  0  0\n  4 11  1  0  0  0\n  4 12  1  0  0  0\n  4 13  1  0  0  0\n  6 14  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "6590\n  -OEChem-10272618463D\n\n 14 13  0     0  0  0  0  0  0999 V2000\n   -1.6001   -0.7941    0.5631 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1210    1.0244   -0.7167 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6834   -0.2161    0.3625 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2773   -1.1782   -0.6593 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5123    1.0624    0.4551 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7520    0.1015   -0.0049 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6875   -0.6859    1.3541 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3074   -1.4409   -0.3973 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2803   -0.7398   -1.6635 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6935   -2.1038   -0.7079 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5683    1.5751   -0.5115 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5337    0.8414    0.7819 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0693    1.7608    1.1735 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.5355   -0.6079    0.3340 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  6  1  0  0  0  0\n  1 14  1  0  0  0  0\n  2  6  2  0  0  0  0\n  3  4  1  0  0  0  0\n  3  5  1  0  0  0  0\n  3  6  1  0  0  0  0\n  3  7  1  0  0  0  0\n  4  8  1  0  0  0  0\n  4  9  1  0  0  0  0\n  4 10  1  0  0  0  0\n  5 11  1  0  0  0  0\n  5 12  1  0  0  0  0\n  5 13  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n6590\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.4\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n2\n3\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n5\n1 -0.65\n14 0.5\n2 -0.57\n3 0.06\n6 0.66\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n1\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n4\n1 1 acceptor\n1 2 acceptor\n3 1 2 6 anion\n3 3 4 5 hydrophobe\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n6\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n1\n\n> <PUBCHEM_CONFORMER_ID>\n000019BE00000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n4.134\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n20.354\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n137420 1 14752895792284967610\n139733 1 11531642231140933486\n16714656 1 17905613550938033068\n20096714 4 18337940217077402688\n21040471 1 17534332354092641973\n24536 1 18200866284180258888\n29004967 10 18059019354523105066\n5943 1 10629580162519537354\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n111.74\n1.98\n1.29\n0.83\n0.18\n0.04\n-0.04\n-0.01\n0.08\n-0.44\n-0.12\n0.08\n0\n0.45\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n201.571\n\n> <PUBCHEM_SHAPE_VOLUME>\n72.7\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/methyl_2_propanoic_acid_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "methyl_2_propanoic_acid_2D_Skeletal\n     RDKit          2D\n\n  6  5  0  0  0  0  0  0  0  0999 V2000\n    0.5066    0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5066   -0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5199    0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5066   -1.4625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5199   -0.2925    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5066    1.4625    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  2  4  1  0\n  1  5  2  0\n  1  6  1  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2,
+          3
+        ],
+        "expanded": [
+          1,
+          2,
+          3
+        ],
+        "skeletal": [
+          1,
+          2,
+          3
+        ],
+        "threeD": [
+          6,
+          3,
+          4
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:27.029Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:57.336Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C4H8O2",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": "carboxylicAcid",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": "carboxylicAcid",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": "carboxylicAcid",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": "carboxylicAcid",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2,
+              3
+            ],
+            "len": 3,
+            "fg": "carboxylicAcid",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              4
+            ],
+            "len": 3,
+            "fg": "carboxylicAcid",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2-μεθυλοπροπανικό οξύ"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2-methylpropanoic acid"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Καροξυλικά οξέα",
+      "carbonCount": 4,
+      "principalFunctionalGroup": "carboxylicAcid",
+      "bondSeries": "alkanes",
+      "seriesKey": "carboxylicAcid",
+      "chemicalClass": "carboxylicAcids",
+      "functionalGroups": [
+        "carboxylicAcid"
+      ]
+    },
+    "smiles": "CC(C)C(=O)O"
+  }
+}

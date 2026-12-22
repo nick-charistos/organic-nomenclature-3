@@ -1,0 +1,201 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "dichlorobutane_2_2",
+  "formula": "CH3C(Cl)2CH2CH3",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-1.cdx\n  ChemDraw03012409162D\n\n  6  5  0  0  0  0  0  0  0  0999 V2000\n   -1.7550    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5850    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n    1.7550    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5850   -1.1700    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5850    1.1700    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0      \n  2  3  1  0      \n  3  4  1  0      \n  2  5  1  0      \n  2  6  1  0      \nM  END\n$$$$\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-1.cdx\n  ChemDraw03012409162D\n\n 14 13  0  0  0  0  0  0  0  0  0  0999 V2000\n   -1.7550    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5850    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n    1.7550    0.0000    0.0000 C  0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5850   -1.1700    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5850    1.1700    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n   -2.5350    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7550    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7550   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5850   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5350    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7550    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7550   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0      \n  2  3  1  0      \n  3  4  1  0      \n  2  5  1  0      \n  2  6  1  0      \n  1  7  1  0  0  0\n  1  8  1  0  0  0\n  1  9  1  0  0  0\n  3 10  1  0  0  0\n  3 11  1  0  0  0\n  4 12  1  0  0  0\n  4 13  1  0  0  0\n  4 14  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "521118\n  -OEChem-03012403223D\n\n 14 13  0     0  0  0  0  0  0999 V2000\n   -0.5676   -1.4556    0.9593 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5679    1.4549    0.9604 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n   -0.4140    0.0000   -0.0788 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9364    0.0004   -0.8209 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5701    0.0004   -1.0798 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1831    0.0001    0.0598 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9877   -0.8759   -1.4807 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9875    0.8773   -1.4798 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.5438    0.0001   -0.5757 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5334    0.8837   -1.7280 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5334   -0.8825   -1.7287 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0790    0.0004   -0.5704 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2313    0.8875    0.6971 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2314   -0.8879    0.6964 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  3  1  0  0  0  0\n  2  3  1  0  0  0  0\n  3  4  1  0  0  0  0\n  3  5  1  0  0  0  0\n  4  6  1  0  0  0  0\n  4  7  1  0  0  0  0\n  4  8  1  0  0  0  0\n  5  9  1  0  0  0  0\n  5 10  1  0  0  0  0\n  5 11  1  0  0  0  0\n  6 12  1  0  0  0  0\n  6 13  1  0  0  0  0\n  6 14  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n521118\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.4\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n2\n3\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n3\n1 -0.29\n2 -0.29\n3 0.58\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n1\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n1\n1 6 hydrophobe\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n6\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n1\n\n> <PUBCHEM_CONFORMER_ID>\n0007F39E00000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n5.3906\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n5.074\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n137420 1 16973018761641369303\n16714656 1 17274816918117052501\n20096714 4 17411919274938845832\n24536 1 18338538386005023684\n29004967 10 17702941564474229991\n5943 1 12021694211389847483\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n127.22\n2.08\n1.38\n1.25\n1.19\n0\n0.02\n0\n0.39\n-0.43\n-0.7\n-0.39\n0\n0\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n207.48\n\n> <PUBCHEM_SHAPE_VOLUME>\n90.8\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/dichlorobutane_2_2_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "nomenclature_moc2-2.cdx\n  ChemDraw03012409172D\n\n  6  5  0  0  0  0  0  0  0  0999 V2000\n   -1.5198   -0.7991    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5066   -0.2141    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0784    0.7991    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0915    0.7991    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n    0.5066   -0.7991    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5198   -0.2141    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0      \n  2  3  1  0      \n  2  4  1  0      \n  2  5  1  0      \n  5  6  1  0      \nM  END\n$$$$\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expanded": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "skeletal": [
+          1,
+          2,
+          5,
+          6
+        ],
+        "threeD": [
+          5,
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:24.238Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:54.139Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C4H8Cl2",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "len": 4,
+            "fg": null,
+            "fgCover": 0,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2,2-διχλωροβουτάνιο"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "2,2-dichlorobutane"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Υδρογονάνθρακες",
+      "carbonCount": 4,
+      "principalFunctionalGroup": "halogen",
+      "bondSeries": "alkanes",
+      "seriesKey": "halogen",
+      "chemicalClass": "alkylHalides",
+      "functionalGroups": [
+        "halogen"
+      ]
+    },
+    "smiles": "CCC(C)(Cl)Cl"
+  }
+}

@@ -1,6 +1,6 @@
 # MolWave molecule-data roadmap
 
-Status: planning — development mode is v59.42 (`?v=59.42`; committed 2026-12-22)
+Status: planning — development mode is v59.48 (`?v=59.48`; working tree 2026-12-22)
 
 Progress: v59.23 exports engine-test molecules as JSON (`schemaVersion: 2`,
 flat legacy record + stamp — a **stopgap**) and stores the `unsupported` naming
@@ -17,10 +17,17 @@ after the main chain is solved (chain→locants stay open); v59.41 ships schema 
 single + bundle) and the pure-Node validator (`tools/muler-harness/validate-molecule.js`);
 v59.42 removes the legacy JS export (Export JSON is the only export) and ships
 the dev JSON sandbox (M3: `#loadJsonBtn`, shared `MulerRecord` validation,
-engine comparison, discarding/promote to the session registry). The record
+engine comparison, discarding/promote to the session registry); v59.46 ships
+the dev per-file loader (M5: `/api/molecules` listing + `molecules/index.json`
+fallback, `js/mulermoc-nom-loader-59.js`, `window.MulerDataReady` boot gate,
+`window.menuIndex`, bundled v59 fallback); the 154 built-ins are migrated to
+`molecules/builtin/*.json` (M6) and the dev loader reads that folder (plus any
+valid custom JSON placed there); v59.47 keeps `file3D = null` for inline-3D
+records (`fInitData` only fills the legacy SDF path when neither `file3D` nor
+`sdf3D` exists) and v59.48 forces Arial on 2D SVG labels in Firefox. The record
 **shape** is frozen at v3 (2026-11-26, below); the JSON layer is a fresh v3
-start (no v2 normalizer; v59.23 `schemaVersion: 2` is retired). The per-file
-dev loader and the generated release bundle are not built yet.
+start (no v2 normalizer; v59.23 `schemaVersion: 2` is retired). The generated
+release bundle (M7) is not built yet.
 
 Batch order (owner, 2026-11-26): **v59.24 ether naming (done) → v59.25 di/bis
 prefixes (done) → v59.26 audit + v3 decisions (done) → schema files + export +
@@ -454,9 +461,14 @@ open questions).
 - [x] Write `molecules/schema.json` + human-readable schema notes for v3
       (v59.41; schema lives in `molecules/schema.json`, record documentation
       here).
-- [ ] Define the loader/runtime contract (`nameExamples`, `menuIndex`,
+- [x] Define the loader/runtime contract (`nameExamples`, `menuIndex`,
       `MulerDataReady`), including which saved chain fields the loader hydrates
-      (`mainChain_*` / `mainChain3D` from `reference`/`derived`). (M5 work.)
+      (`mainChain_*` / `mainChain3D` from `reference`/`derived`). Implemented
+      in M5: `js/mulermoc-nom-loader-59.js` sets `window.nameExamples`
+      (same object as the bundled data), `window.menuIndex`,
+      `window.MulerDataReady`; hydration prefers
+      `reference.chains["school-pre2013"][rep]`, then
+      `derived.chains["school-pre2013"][rep][0].atoms`.
 - [x] Add one hand-written v3 sample plus one synthetic record whose
       `iupac-2013` chain differs from school, and a validation checklist
       (v59.41: `molecules/samples/ethyl_isopropyl_ether.json`,
@@ -561,27 +573,64 @@ mismatch (fail), older engine (report → bless → pass), missing derived
 (report → bless → validator pass), unsupported naming record and oracle/proposed
 name review.
 
-### M5 — Development per-file loader
+### M5 — Development per-file loader — DONE (v59.46)
 
-- [ ] Add dev-server molecule listing endpoint (preferred) or generated
-      `molecules/index.json` fallback.
-- [ ] Fetch per-molecule JSONs and build `nameExamples`/`menuIndex`.
-- [ ] Gate menu build and `?mol=`/scenario deep links on `MulerDataReady`.
-- [ ] Keep current bundled v59 data as fallback during migration.
-- [ ] Reuse M4 validation; report bad files without blocking the rest.
+- [x] Add dev-server molecule listing endpoint (preferred) or generated
+      `molecules/index.json` fallback. `tools/muler-harness/server.js`
+      `/api/molecules` lists `molecules/builtin/**/*.json`; loader falls back
+      to `molecules/index.json` (`{files:[...]}` or array) and then bundled
+      data.
+- [x] Fetch per-molecule JSONs and build `nameExamples`/`menuIndex`
+      (`js/mulermoc-nom-loader-59.js`: v3 → live record conversion with chain
+      fields hydration, `window.menuIndex` entries with names/formula/
+      classification/search; menu builder reads `menuIndex` with record
+      metadata fallback via `fMenuMeta`).
+- [x] Gate menu build and `?mol=`/scenario deep links on `MulerDataReady`
+      (`jsmeOnLoad` wrapper `fJsmeOnLoadBody`, `fScenarioWhenReady` waits on
+      the promise; bundled/no-files mode resolves immediately).
+- [x] Keep current bundled v59 data as fallback during migration (loaded keys
+      override same-key built-ins; unloaded built-ins remain; no valid file →
+      mode `bundled`).
+- [x] Reuse M4 validation; report bad files without blocking the rest
+      (`MulerRecord.inspectPayload`; failures in `window.MulerDevLoader.failed`
+      / `errors`).
 
-Acceptance: the dev app runs from the per-file corpus with the same behaviour as
-the bundled data.
+Acceptance verified: with `/api/molecules` empty the app boots in `bundled`
+mode (154 molecules, 154 menu rows); with temporary `molecules/builtin/` files
+(one overridden builtin + one new v3 record + one malformed JSON) the loader
+runs in `files` mode, loads 2 valid records (155 menu rows), builds both
+`menuIndex` entries, overrides the builtin with v3 provenance, hydrates
+`mainChain_*`, selects a new `?mol=` deep link, and reports the malformed file
+without blocking; no page errors.
 
-### M6 — Migrate the 154 built-ins
+### M6 — Migrate the 154 built-ins — DONE (v59.48 working tree)
 
-- [ ] Convert current `nameExamples` entries to `molecules/builtin/*.json`
-      in family batches (v3 shape; `MOL2D` text and `file3D` SDF move inline).
-- [ ] Compare generated records, formulas, chains, structures and menu output
-      against v59.
-- [ ] Keep v59 live until v60 parity is proven.
+- [x] Convert current `nameExamples` entries to `molecules/builtin/*.json`
+      (v3 shape; `MOL2D` text and `file3D` SDF inline). Done as one batch via
+      `tools/muler-harness/migrate-builtins.js`: 154 files (~1.44 MB),
+      condensed/expanded/skeletal molfiles, inline 3D SDF + `file` path,
+      hand-verified `reference.chains` from stored `mainChain_*`
+      (`source: "v59 data (hand-verified)"`), provenance/oracle defaults.
+      Methane has no stored skeletal MOL: schema now requires only
+      `condensed` + `expanded` (skeletal optional); two legacy 3D SDFs with a
+      tagless counts line are accepted by `parseMol`.
+- [x] Compare generated records, formulas, chains, structures and menu output
+      against v59. The naming audit filled `derived` and blessed the baseline:
+      pre-bless audit showed 21 reference chain diffs (equivalent reversed /
+      alternate chains on 11 molecules); `--bless` re-stamped them with the
+      engine's displayed chain as `derived.chains[rep][0]` and stored the old
+      chains in `reference.history[].previous`; derived SMILES captured from
+      the raw condensed molfile. After bless: `audit-naming.js molecules/builtin`
+      154 passed; `validate-molecule.js molecules/builtin` 154 passed.
+      Files-mode vs bundled menu ids/formulas identical (154/154),
+      `probe-name-baseline` 0 diffs (154 compared), `probe-final` and
+      `probe-scenario-quiz` green.
+- [x] Keep v59 live until v60 parity is proven (bundled v59 data stays in the
+      app as fallback; dev loader mode `files` overrides all 154 via
+      `/api/molecules`).
 
-Acceptance: 154/154 keys match; menu and probes unchanged.
+Acceptance met: 154/154 keys match; menu and probes unchanged; per-file dev
+corpus loads in `files` mode (154 loaded, 0 failed).
 
 ### M7 — Release generator
 
@@ -683,7 +732,9 @@ Drupal build; no runtime corpus network dependency.
    skeleton) — **done**; normalizer dropped (fresh v3 start). v59.42 — JSON-only
    export + M3 sandbox JSON import — **done**. M4 naming audit (`audit-naming.js`
    + `--bless`, `reference.history`) — **done** (harness work; no app version).
+   v59.46 — dev per-file loader (M5) — **done**; 154 built-ins migrated to
+   `molecules/builtin/*.json` (M6) — **done**.
 5. Quiz multi-chain (M2b) — verification only (pool matching already shipped),
    then the post-2013 algorithm as population.
-6. Next: the per-file dev loader (M5), the 154-molecule migration (M6) and the
-   release generator (M7); the Playwright naming audit is done.
+6. Next: the release generator (M7: generated synchronous bundles + menu index
+   + thumbnails); M5/M6 and the naming audit are done.

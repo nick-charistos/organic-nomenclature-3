@@ -374,7 +374,7 @@ function fScenarioConfirm(msg, onYes, yesLabel) {
 // ── readiness: wait for JSME applet + data + entry points ──────────────
 function fScenarioWhenReady(cb) {
   var tries = 0;
-  (function poll() {
+  function poll() {
     tries++;
     try {
       if (
@@ -396,7 +396,15 @@ function fScenarioWhenReady(cb) {
     } else {
       fScenarioToast("Scenario: app did not become ready (JSME/data).");
     }
-  })();
+  }
+  // v59.46 (M5): deep links wait for the dev per-file data gate too.
+  try {
+    if (typeof window !== "undefined" && window.MulerDataReady && typeof window.MulerDataReady.then === "function") {
+      window.MulerDataReady.then(poll, poll);
+      return;
+    }
+  } catch (eD) {}
+  poll();
 }
 
 // ── 3D camera via orientationInfo.moveTo + `show moveto` fallback ─────────

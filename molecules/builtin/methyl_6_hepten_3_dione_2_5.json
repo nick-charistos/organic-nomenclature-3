@@ -1,0 +1,273 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "methyl_6_hepten_3_dione_2_5",
+  "formula": "CH3CH(CH3)COCH=CHCOCH3",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "methyl_6_hepten_3_dione_2_5_2D_Condensed\n     RDKit          2D\n\n 10  9  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6800    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8500    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -7.0200    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8500   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6800    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  6  8  1  0\n  2  9  2  0\n  5 10  2  0\nM  END\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "methyl_6_hepten_3_dione_2_5_2D_Condensed\n     RDKit          2D\n\n 22 21  0  0  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6800    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8500    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -7.0200    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8500   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6800    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7800    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3400   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5100    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8500    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -7.8000    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -7.0200    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -7.0200   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8500   -1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.0700   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.6300   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  6  8  1  0\n  2  9  2  0\n  5 10  2  0\n  1 11  1  0  0  0\n  1 12  1  0  0  0\n  1 13  1  0  0  0\n  3 14  1  0  0  0\n  4 15  1  0  0  0\n  6 16  1  0  0  0\n  7 17  1  0  0  0\n  7 18  1  0  0  0\n  7 19  1  0  0  0\n  8 20  1  0  0  0\n  8 21  1  0  0  0\n  8 22  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "71435313\n  -OEChem-10262605263D\n\n 22 21  0     0  0  0  0  0  0999 V2000\n    1.2361    1.5681    0.3789 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.8010   -1.3493   -0.3835 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3228   -0.4919   -0.2715 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7494   -1.2112    1.0040 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4783    0.3246   -0.8460 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1178    0.3992    0.0181 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2240   -0.2369   -0.1413 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3358    0.4696    0.0917 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6722   -0.1692   -0.0661 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8715    0.6970    0.2158 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0345   -1.2339   -1.0262 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.6026   -1.8706    0.8144 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9317   -1.8225    1.4006 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0345   -0.4984    1.7858 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1621    0.8643   -1.7453 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.3166   -0.3255   -1.1173 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8436    1.0661   -0.1268 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2488   -1.2771   -0.4463 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3112    1.5091    0.3986 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6559    0.4717   -0.5123 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2335    0.4956    1.2271 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6243    1.7580    0.1227 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  6  2  0  0  0  0\n  2  9  2  0  0  0  0\n  3  4  1  0  0  0  0\n  3  5  1  0  0  0  0\n  3  6  1  0  0  0  0\n  3 11  1  0  0  0  0\n  4 12  1  0  0  0  0\n  4 13  1  0  0  0  0\n  4 14  1  0  0  0  0\n  5 15  1  0  0  0  0\n  5 16  1  0  0  0  0\n  5 17  1  0  0  0  0\n  6  7  1  0  0  0  0\n  7  8  2  3  0  0  0\n  7 18  1  0  0  0  0\n  8  9  1  0  0  0  0\n  8 19  1  0  0  0  0\n  9 10  1  0  0  0  0\n 10 20  1  0  0  0  0\n 10 21  1  0  0  0  0\n 10 22  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n71435313\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.6\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n22\n19\n4\n5\n18\n12\n11\n3\n24\n8\n2\n14\n20\n10\n7\n13\n21\n9\n16\n6\n23\n17\n15\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n10\n1 -0.57\n10 0.06\n18 0.15\n19 0.15\n2 -0.57\n3 0.06\n6 0.49\n7 -0.14\n8 -0.14\n9 0.49\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n3\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n3\n1 1 acceptor\n1 2 acceptor\n3 3 4 5 hydrophobe\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n10\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n1\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n10\n\n> <PUBCHEM_CONFORMER_ID>\n0442043100000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n14.401\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n15.223\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n10130415 120 18410571747473613632\n10219947 1 12967128306980144400\n11062470 55 18408889524763666013\n12932764 1 18334008402298686085\n14144814 61 18342176648379897315\n14325111 11 18412544340290586669\n15310529 11 17822289063433654782\n15775835 57 18333735714666943895\n177051 138 17561080345376311207\n20279233 1 16773792588969129191\n20645477 70 17895186654359523971\n22485316 2 18407755932644255686\n23552423 10 18263924513221189933\n3248919 1 17346321505240564885\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n194.06\n6.64\n1.21\n0.82\n2.58\n0.06\n0.03\n0.34\n-0.33\n-0.21\n0.15\n-0.44\n0.07\n-0.59\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n366.483\n\n> <PUBCHEM_SHAPE_VOLUME>\n120.5\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/methyl_6_hepten_3_dione_2_5_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "methyl_6_hepten_3_dione_2_5_2D_Skeletal\n     RDKit          2D\n\n 10  9  0  0  0  0  0  0  0  0999 V2000\n    3.0397    0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0265   -0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0132    0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000   -0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0132    0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0265   -0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0397    0.2925    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0265   -1.4625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0265   -1.4625    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0132    1.4625    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  6  8  1  0\n  2  9  2  0\n  5 10  2  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "expanded": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "skeletal": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "threeD": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          3,
+          4
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:27.524Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:58.013Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C8H12O2",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "len": 7,
+            "fg": "ketone",
+            "fgCover": 2,
+            "anchors": 2,
+            "multi": 1,
+            "dbl": 1
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            "len": 7,
+            "fg": "ketone",
+            "fgCover": 2,
+            "anchors": 2,
+            "multi": 1,
+            "dbl": 1
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "len": 7,
+            "fg": "ketone",
+            "fgCover": 2,
+            "anchors": 2,
+            "multi": 1,
+            "dbl": 1
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            "len": 7,
+            "fg": "ketone",
+            "fgCover": 2,
+            "anchors": 2,
+            "multi": 1,
+            "dbl": 1
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "len": 7,
+            "fg": "ketone",
+            "fgCover": 2,
+            "anchors": 2,
+            "multi": 1,
+            "dbl": 1
+          },
+          {
+            "atoms": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            "len": 7,
+            "fg": "ketone",
+            "fgCover": 2,
+            "anchors": 2,
+            "multi": 1,
+            "dbl": 1
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "6-μεθυλο-3-επτεν-2,5-διόνη"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "6-methylhept-3-ene-2,5-dione"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Κετόνες",
+      "carbonCount": 8,
+      "principalFunctionalGroup": "ketone",
+      "bondSeries": "alkenes",
+      "seriesKey": "ketone",
+      "chemicalClass": "carbonylCompounds",
+      "functionalGroups": [
+        "ketone"
+      ]
+    },
+    "smiles": "CC(=O)C=CC(=O)C(C)C"
+  }
+}

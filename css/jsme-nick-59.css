@@ -889,6 +889,14 @@ footer span.molwaveLogoSub {
   fill: #000 !important;
 }
 
+/* v59.48: JSME emits font-family="Helvetica" on 2D atom labels. On Windows
+   Brave/Chrome alias Helvetica to Arial, Firefox falls back to Times; force
+   the intended Arial stack for every 2D SVG label. */
+#jsmeNomeclatureSVG text,
+#jsmeNomeclatureSVG text tspan {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
 /* Viewer hosts anchor the overlay tool clusters after the v59.11 bar removal.
    The 2D host clips to the column's rounded corners; the 3D wrapper stays
    overflow-visible so the style menu is never cut by .JmolContainer. */

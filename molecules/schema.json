@@ -16,11 +16,11 @@
     "representations": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["condensed", "expanded", "skeletal"],
+      "required": ["condensed", "expanded"],
       "properties": {
         "condensed": { "$ref": "#/$defs/molBlock" },
         "expanded": { "$ref": "#/$defs/molBlock" },
-        "skeletal": { "$ref": "#/$defs/molBlock" },
+        "skeletal": { "$ref": "#/$defs/molBlock", "description": "Optional: methane has no stored skeletal MOL (menu falls back to formula text)." },
         "threeD": { "$ref": "#/$defs/threeDBlock" }
       }
     },

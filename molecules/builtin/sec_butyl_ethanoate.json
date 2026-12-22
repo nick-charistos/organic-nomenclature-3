@@ -1,0 +1,203 @@
+{
+  "format": "mulermoc-molecule",
+  "schemaVersion": 3,
+  "key": "sec_butyl_ethanoate",
+  "formula": "CH3COOCH(CH3)CH2CH3",
+  "inchiKey": null,
+  "aliases": [],
+  "representations": {
+    "condensed": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "sec_butyl_ethanoate_2D_Condensed\n     RDKit          2D\n\n  8  7  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0000    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  1  7  2  0\n  1  8  1  0\n  8  3  1  0\n  3  4  1  0\n  3  5  1  0\n  5  6  1  0\nM  END\n",
+      "source": "namelecule"
+    },
+    "expanded": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "sec_butyl_ethanoate_2D_Condensed\n     RDKit          2D\n\n 20 19  0  0  0  0  0  0  0  0  0  0999 V2000\n   -0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400   -1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0000    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1700    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9500    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1700   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3400   -1.9500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1200   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5600   -1.1700    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5100   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4600    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800    0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6800   -0.7800    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  1  7  2  0\n  1  8  1  0\n  8  3  1  0\n  3  4  1  0\n  3  5  1  0\n  5  6  1  0\n  2  9  1  0  0  0\n  2 10  1  0  0  0\n  2 11  1  0  0  0\n  3 12  1  0  0  0\n  4 13  1  0  0  0\n  4 14  1  0  0  0\n  4 15  1  0  0  0\n  5 16  1  0  0  0\n  5 17  1  0  0  0\n  6 18  1  0  0  0\n  6 19  1  0  0  0\n  6 20  1  0  0  0\nM  END\n",
+      "source": "derived"
+    },
+    "threeD": {
+      "format": "sdf",
+      "mdl": "V2000",
+      "mol": "7758\n  -OEChem-10292602263D\n\n 20 19  0     1  0  0  0  0  0999 V2000\n   -0.1663   -0.4878   -0.1915 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8527    0.3994    1.1146 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7632    0.5292    0.1714 C   0  0  1  0  0  0  0  0  0  0  0  0\n    2.1660    0.1071   -0.2708 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3463    1.8357   -0.4905 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5914   -1.2184    0.3470 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.4670   -0.2514    0.1528 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3809   -0.9138   -0.8331 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7599    0.6468    1.2626 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1935   -0.0038   -1.3618 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8923    0.8821    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2080    1.7020   -1.5693 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5979    2.2218   -0.0950 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1031    2.6111   -0.3327 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9377   -2.0368    0.0296 H   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5712   -1.1647    1.4402 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.6119   -1.4667    0.0385 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2112   -1.9934   -0.8285 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2107   -0.5010   -1.8307 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.4200   -0.7231   -0.5495 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  3  1  0  0  0  0\n  1  7  1  0  0  0  0\n  2  7  2  0  0  0  0\n  3  4  1  0  0  0  0\n  3  5  1  0  0  0  0\n  3  9  1  0  0  0  0\n  4  6  1  0  0  0  0\n  4 10  1  0  0  0  0\n  4 11  1  0  0  0  0\n  5 12  1  0  0  0  0\n  5 13  1  0  0  0  0\n  5 14  1  0  0  0  0\n  6 15  1  0  0  0  0\n  6 16  1  0  0  0  0\n  6 17  1  0  0  0  0\n  7  8  1  0  0  0  0\n  8 18  1  0  0  0  0\n  8 19  1  0  0  0  0\n  8 20  1  0  0  0  0\nM  END\n> <PUBCHEM_COMPOUND_CID>\n7758\n\n> <PUBCHEM_CONFORMER_RMSD>\n0.6\n\n> <PUBCHEM_CONFORMER_DIVERSEORDER>\n1\n13\n8\n2\n7\n10\n9\n5\n4\n12\n6\n3\n11\n\n> <PUBCHEM_MMFF94_PARTIAL_CHARGES>\n5\n1 -0.43\n2 -0.57\n3 0.28\n7 0.66\n8 0.06\n\n> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>\n3\n\n> <PUBCHEM_PHARMACOPHORE_FEATURES>\n2\n1 2 acceptor\n1 6 hydrophobe\n\n> <PUBCHEM_HEAVY_ATOM_COUNT>\n8\n\n> <PUBCHEM_ATOM_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>\n1\n\n> <PUBCHEM_BOND_DEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_BOND_UDEF_STEREO_COUNT>\n0\n\n> <PUBCHEM_ISOTOPIC_ATOM_COUNT>\n0\n\n> <PUBCHEM_COMPONENT_COUNT>\n1\n\n> <PUBCHEM_CACTVS_TAUTO_COUNT>\n1\n\n> <PUBCHEM_CONFORMER_ID>\n00001E4E00000001\n\n> <PUBCHEM_MMFF94_ENERGY>\n9.4545\n\n> <PUBCHEM_FEATURE_SELFOVERLAP>\n10.148\n\n> <PUBCHEM_SHAPE_FINGERPRINT>\n10857977 72 15123505968983040727\n12932741 1 16878503565460008147\n18185500 45 18341896354350433390\n20653091 64 18268153234846580032\n20711985 344 17388803202885574308\n21040471 1 17129893563383155201\n23552423 10 18195526128192759695\n23552449 11 18130496548033928480\n24536 1 18191871347225978993\n29004967 10 18040442113455320920\n\n> <PUBCHEM_SHAPE_MULTIPOLES>\n152.9\n3.6\n1.44\n0.87\n0.24\n0.5\n0.07\n-1.64\n-0.09\n0.42\n-0.19\n-0.39\n0.02\n-0.43\n\n> <PUBCHEM_SHAPE_SELFOVERLAP>\n277.95\n\n> <PUBCHEM_SHAPE_VOLUME>\n98.5\n\n> <PUBCHEM_COORDINATE_TYPE>\n2\n5\n10\n\n$$$$\n",
+      "source": "builtin-sdf",
+      "file": "mols/nomeclature-moc2/sec_butyl_ethanoate_3D.sdf"
+    },
+    "skeletal": {
+      "format": "mol",
+      "mdl": "V2000",
+      "mol": "sec_butyl_ethanoate_2D_Skeletal\n     RDKit          2D\n\n  8  7  0  0  0  0  0  0  0  0999 V2000\n   -0.0000   -0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0133   -0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0264    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0396   -0.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0264    1.1700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0396    1.7549    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0000    1.1700    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0133   -0.5850    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  1  7  2  0\n  1  8  1  0\n  8  3  1  0\n  3  4  1  0\n  3  5  1  0\n  5  6  1  0\nM  END\n",
+      "source": "jsme"
+    }
+  },
+  "provenance": {
+    "author": "",
+    "proposedName": "",
+    "note": "Migrated from v59 bundled data (M6).",
+    "status": "verified",
+    "verdicts": {
+      "gr": "unconfirmed",
+      "en": "unconfirmed",
+      "enAutoValidated": false,
+      "enAutoSource": null
+    },
+    "history": []
+  },
+  "oracle": {
+    "pubchem": {
+      "cid": null,
+      "iupac": null,
+      "title": null,
+      "systematic": null
+    },
+    "openclatura": {
+      "name": null,
+      "opsin": null,
+      "done": false
+    },
+    "identity": {
+      "smiles": null,
+      "canonicalSmiles": null
+    }
+  },
+  "reference": {
+    "source": "v59 data (hand-verified)",
+    "verifiedAt": "2026-12-22",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          1,
+          2
+        ],
+        "expanded": [
+          1,
+          2
+        ],
+        "skeletal": [
+          1,
+          2
+        ],
+        "threeD": [
+          7,
+          8
+        ]
+      }
+    },
+    "history": [
+      {
+        "at": "2026-12-22T13:18:28.706Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": null,
+        "changedReps": [],
+        "previous": {}
+      },
+      {
+        "at": "2026-12-22T13:20:59.699Z",
+        "action": "bless",
+        "engine": "v59.42",
+        "fromEngine": "v59.42",
+        "changedReps": [],
+        "previous": {}
+      }
+    ]
+  },
+  "derived": {
+    "engine": "v59.42",
+    "molecularFormula": "C6H12O2",
+    "chains": {
+      "school-pre2013": {
+        "condensed": [
+          {
+            "atoms": [
+              1,
+              2
+            ],
+            "len": 2,
+            "fg": "ester",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "expanded": [
+          {
+            "atoms": [
+              1,
+              2
+            ],
+            "len": 2,
+            "fg": "ester",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ],
+        "skeletal": [
+          {
+            "atoms": [
+              1,
+              2
+            ],
+            "len": 2,
+            "fg": "ester",
+            "fgCover": 1,
+            "anchors": 1,
+            "multi": 0,
+            "dbl": 0
+          }
+        ]
+      }
+    },
+    "names": [
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "αιθανικός sec-βουτυλεστέρας"
+      },
+      {
+        "lang": "gr",
+        "rule": "school-pre2013",
+        "substStyle": "sys",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "αιθανικός βουταν-2-υλεστέρας"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "school",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "sec-butyl ethanoate"
+      },
+      {
+        "lang": "en",
+        "rule": "school-pre2013",
+        "substStyle": "sys",
+        "representation": "condensed",
+        "chain": 0,
+        "text": "butan-2-yl ethanoate"
+      }
+    ],
+    "classification": {
+      "taxonomy": "Εστέρες",
+      "carbonCount": 6,
+      "principalFunctionalGroup": "ester",
+      "bondSeries": "alkanes",
+      "seriesKey": "ester",
+      "chemicalClass": "esters",
+      "functionalGroups": [
+        "ester"
+      ]
+    },
+    "smiles": "CCC(C)OC(C)=O"
+  }
+}
