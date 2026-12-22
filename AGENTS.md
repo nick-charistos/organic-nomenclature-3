@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.41** (2026-12-22).
+`mulermoc-nom-59.html`. Current live version: **v59.42** (2026-12-22).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -43,7 +43,7 @@ reports.
 ## Live tree (v59)
 
 - Page: `mulermoc-nom-59.html`
-- Scripts: `js/mulermoc-nom-{tooltip,core,molview,teaching,note,scenario,iupac,lang,name-en}-59.js`
+- Scripts: `js/mulermoc-nom-{tooltip,core,record,molview,teaching,note,scenario,iupac,lang,name-en}-59.js`
 - Styles: `css/jsme-nick-59.css` (app/naming), `css/mulermoc-nom-scenario-59.css` (scenario UI)
 - Data: `js/jsme-nick-nomeclature-moc2-data_59.js` (154 molecules)
 - JSON contract: `molecules/schema.json` + `molecules/samples/`; validator: `tools/muler-harness/validate-molecule.js`; name regression: `probe-name-baseline.js` + `name-baseline.json`
@@ -173,9 +173,10 @@ Update docs in the same commit as the change:
   bond-off-chain); `group-off-chain` reports the **host carbon** of the group
   (a heteroatom is never a chain atom) and `group-principal` follows P-41
   seniority, not insertion order. Test molecules bypass the 3D gate and export
-  as JSON (`format: "mulermoc-molecule"`, `schemaVersion: 2` — a provisional
-  flat payload; the frozen corpus shape is **v3** in
-  `docs/MOLECULE-DATA-ROADMAP.md`); the legacy `MULERMOC_*.js` save remains.
+  as JSON (`format: "mulermoc-molecule"`, `schemaVersion: 3`; the frozen corpus
+  shape is **v3** in `docs/SCHEMA-V3-PLAN.md` / `molecules/schema.json`); the
+  legacy `MULERMOC_*.js` save/export was removed in v59.42 (Export JSON is the
+  only export).
   Rings, unparseable drawings and unexpected throws still block; the update
   path deletes `naming` once the engine names the case. Workflow and guard
   order: `docs/new-molecules-upgrade-naming-algorithm.md`.
@@ -219,15 +220,17 @@ Update docs in the same commit as the change:
   in `molview-59` is the single builder for single files and bundles; stored
   facts live outside `derived`, which is engine-stamped (`MULER_CORE_VERSION`)
   and never read at runtime. There is no v2 normalizer (fresh v3 start; v2 is
-  retired); the legacy `MULERMOC_*.js` save stays untouched. `molecules/schema.json`
-  is the contract; `node tools/muler-harness/validate-molecule.js <path>` must pass
-  on samples and exported records. Do not add fields to `derived` without updating
-  both the schema and the validator.
+  retired). The legacy `MULERMOC_*.js` export button/writers were removed in
+  v59.42; Export JSON is the only export. `molecules/schema.json` is the
+  contract; `js/mulermoc-nom-record-59.js` (`window.MulerRecord`) holds the
+  shared structural checks used by both `tools/muler-harness/validate-molecule.js`
+  and the dev JSON sandbox (`#loadJsonBtn` → `fMolJsonSandbox*`). The sandbox
+  loads into `window.MulerJsonSandbox` only, runs the engine for comparison and
+  restores the live selection; Promote adds a validated record to
+  `nameExamplesCustom` (marked new so Export JSON writes it). Do not add fields
+  to `derived` without updating schema, record module and validator.
 - CSS comments must be `/* ... */`. `//` is invalid and silently drops the
   following rule (this already happened to `body.scPinned #creditsUs`).
-- Generated draft files (`fMolDraftDownload*`) must pass user text through
-  `fMolDraftCommentSafe()` so `*/` cannot break the block header. Keep
-  `JSON.stringify` for the record body.
 - Keep the scenario probe contract stable: `data-sc-row` / `data-sc-role`
   hooks and settings-row order unless you deliberately update the probes.
 - Comp eyes are three-state: shown → veiled → removed (`nameHiddenComps`,

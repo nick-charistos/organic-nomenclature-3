@@ -1,13 +1,18 @@
 # Session notes — 2026-12-22 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-22 — **v59.41 committed**
-> (`?v=59.41`; tree clean). New: schema v3 JSON layer — `molecules/schema.json`
-> + two samples, v3 export (`fMolRecordV3`, single + bundle), pure-Node
-> `tools/muler-harness/validate-molecule.js`; no v2 normalizer (fresh v3
-> start; v2 retired). Also committed `6d72268` harness name baseline
-> (`probe-name-baseline.js` + `name-baseline.json`, names only). **Next:**
-> step M2b quiz multi-chain verification, then post-2013 / Playwright naming
-> audit / migration. **v59.40 committed** (`?v=59.40`): a solved
+> **Resume pointer (cross-machine):** 2026-12-22 — **v59.42** (`?v=59.42`).
+> New: JSON-only export + M3 dev JSON sandbox — legacy JS export button/writers
+> removed, Export JSON uses the save-molecule icon; `#loadJsonBtn` loads a v3
+> record/bundle into `window.MulerJsonSandbox`, validates via the shared
+> `js/mulermoc-nom-record-59.js` (`window.MulerRecord`, also used by
+> `validate-molecule.js`), compares engine vs stored names and promotes or
+> discards. **v59.41 committed** (`4356bab`): schema v3 JSON layer —
+> `molecules/schema.json` + two samples, v3 export (`fMolRecordV3`, single +
+> bundle), pure-Node validator; no v2 normalizer (fresh v3 start; v2 retired).
+> Also committed `6d72268` harness name baseline (`probe-name-baseline.js` +
+> `name-baseline.json`, names only). **Next:** step M2b quiz multi-chain
+> verification, then post-2013 / Playwright naming audit / migration.
+> **v59.40 committed** (`?v=59.40`): a solved
 > substituent keeps its 3D green in presentation quiz mode —
 > `fMulerSelectPushState` no longer erases the 3D paint on a target-less
 > classic/solved display, and `fMulerPresentSolved3DFlush` (called from the new
@@ -1216,3 +1221,12 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Added `tools/muler-harness/validate-molecule.js` (pure Node, no npm dependency): strict field whitelists, file/bundle duplicate keys, V2000 parse + valence, carbon chain/simple-path checks, condensed=expanded, Hill formula from explicit atoms + implicit H against every readable representation, ether attachLocant/parentChain checks + no label text, reference vs derived (same engine = error; older derived engine = warning report), naming unsupported contract. `--bless` remains M4.
 * Version: `?v=59.41` (14 HTML refs), `MULER_CORE_VERSION` v59.41; docs banners updated. Name baseline committed separately in `6d72268` (names only; chains removed by owner request).
 * Verified: `node --check` molview + validator; `validate-molecule.js molecules/samples` -> 2 passed; headless v3 export (single `custom_export_1.json` + bundle) validates; breakage tests fail with clear errors (wrong formula, out-of-range chain atom, ether label key, future derived.engine, schemaVersion 2; older engine mismatch only warns); `git diff --check`. No naming/core probes needed (naming untouched).
+
+## 2026-12-22 - JSON-only export + dev JSON sandbox (?v=59.42, owner request)
+* Owner: remove the JS export now, build M3 next; JSON button should use the old JS export icon.
+* Removed `#saveMolBtn`, `fMolDraftSaveAllCustom`, `fMolDraftDownloadBundle`, `fMolDraftDownloadSingle`, `fMolDraftFileSlug`, `fMolDraftCommentSafe` and their strings; boot loader for existing `MULERMOC_*.js` files unchanged. Export JSON uses `${svgSaveMol}` (`MuLERIcons.saveMolecule`). Accept toast now points to Export JSON.
+* Added `js/mulermoc-nom-record-59.js` (`window.MulerRecord` + `module.exports`): shared parse/valence/Hill/`checkRecord`/`inspectPayload`; `validate-molecule.js` is now a thin Node CLI over it. Samples' Greek names/taxonomy fixed (earlier shell-generated sample text had `?` placeholders; now UTF-8 Greek).
+* Added dev sandbox in `molview-59`: `#loadJsonBtn` (upload icon) → hidden file input → `fMolJsonSandboxFilePicked` accepts single record/bundle, validates via `MulerRecord.inspectPayload`, checks live/sandbox key collisions, stores in `window.MulerJsonSandbox`, runs `fMolDraftSandboxAnalyse` on the condensed mol (captures currentMolName, GR/EN sys variants, classification, Hill), restores the previous display, and renders a floating panel with errors/warnings, stored-vs-engine comparison, proposed/oracle names, decline diagnostics, Discard and Promote. Promote maps v3 → live custom record shape and marks it new so Export JSON writes it. CSS: `.jsonSandbox*` in `css/jsme-nick-59.css`.
+* Fixed `fMolRecordV3` honoring a systematic name identical to school (`engineEN_sys` set by `fSelectMol`): sys entries are now emitted only when different.
+* Version: `?v=59.42` (15 HTML refs incl. record script), `MULER_CORE_VERSION` v59.42; docs banners updated.
+* Verified headlessly: no `#saveMolBtn`; export JSON button innerHTML has the `saveMolecule` viewBox (94 -4 800 800); load button has upload viewBox; sample load → panel open, ok, engine names `2-αιθοξυπροπάνιο` / `2-ethoxypropane`, Hill `C5H12O`, live selection restored to ethane; duplicate load rejected (sandbox collision), live-key sample rejected (live collision), invalid JSON shown; synthetic sample promotes → live/custom registry + new key, Export JSON downloads v3 validating under `validate-molecule.js`; no page errors; `node --check`, `git diff --check`. No naming/core logic change (probe suite unchanged).

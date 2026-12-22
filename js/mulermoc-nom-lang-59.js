@@ -153,16 +153,32 @@ var MULER_STRINGS = {
   acceptNeedsSubmit: { gr: "Πάτα πρώτα Υποβολή για προεπισκόπηση.", en: "Press Submit for a preview first." },
   acceptDup: { gr: "Υπάρχει ήδη — επίλεξε το από το μενού.", en: "Already exists — pick it from the menu." },
   acceptSaved: { gr: "Το αρχείο κατέβηκε — βάλτο δίπλα στα δεδομένα.", en: "File downloaded — place it next to the data file." },
-  acceptKept: { gr: "Αποδεκτή στη συνεδρία — πάτα «Αποθήκευση νέων μορίων».", en: "Accepted into this session — press “Save new molecules”." },
-  saveNewMols: { gr: "Αποθήκευση νέων μορίων", en: "Save new molecules" },
+  acceptKept: { gr: "Αποδεκτή στη συνεδρία — πάτα «Εξαγωγή JSON».", en: "Accepted into this session — press “Export JSON”." },
   exportJson: { gr: "Εξαγωγή JSON", en: "Export JSON" },
   exportJsonDone: { gr: "μόρια εξήχθησαν ως JSON.", en: "molecules exported as JSON." },
-  pickCustomToSave: { gr: "Επίλεξε ένα προσαρμοσμένο μόριο.", en: "Pick a custom molecule." },
-  customSaveAllNone: { gr: "Τίποτα νέο για αποθήκευση — σχεδίασε και Αποδέξου ένα μόριο.", en: "Nothing new to save — draw and Accept a molecule first." },
-  customSaveAllDone: { gr: "αρχεία κατέβηκαν — βάλτα δίπλα στα δεδομένα.", en: "files downloaded — place them next to the data file." },
-  customSaveAllPartial: { gr: "Κάποια αρχεία απέτυχαν — δες την κονσόλα.", en: "Some files failed — see console." },
-  customSaveAllBundleDone: { gr: "μόρια αποθηκεύτηκαν σε ένα αρχείο — βάλτο δίπλα στα δεδομένα.", en: "molecules saved in one bundle file — place it next to the data file." },
-  customSaveAllFail: { gr: "Η αποθήκευση απέτυχε — δες την κονσόλα.", en: "Save failed — see console." },
+  customExportNone: { gr: "Τίποτα νέο για εξαγωγή — σχεδίασε και Αποδέξου ένα μόριο.", en: "Nothing new to export — draw and Accept a molecule first." },
+  customExportFail: { gr: "Η εξαγωγή απέτυχε — δες την κονσόλα.", en: "Export failed — see console." },
+  loadJson: { gr: "Φόρτωση μορίου JSON (sandbox)", en: "Load molecule JSON (sandbox)" },
+  jsonSandboxTitle: { gr: "JSON sandbox (dev)", en: "JSON sandbox (dev)" },
+  jsonSandboxHint: { gr: "Φόρτωσε ένα αρχείο μορίου ή bundle (.json) για έλεγχο.", en: "Load a molecule or bundle file (.json) to inspect." },
+  jsonSandboxClose: { gr: "Κλείσιμο", en: "Close" },
+  jsonSandboxDiscard: { gr: "Απόρριψη", en: "Discard" },
+  jsonSandboxPromote: { gr: "Προαγωγή στο live", en: "Promote to live" },
+  jsonSandboxPromoted: { gr: "Προήχθη στο live registry.", en: "Promoted to the live registry." },
+  jsonSandboxCollision: { gr: "Υπάρχει ήδη κλειδί", en: "Key already exists" },
+  jsonSandboxErrors: { gr: "Σφάλματα", en: "Errors" },
+  jsonSandboxWarnings: { gr: "Προειδοποιήσεις", en: "Warnings" },
+  jsonSandboxEngine: { gr: "Μηχανή", en: "Engine" },
+  jsonSandboxStored: { gr: "Αποθηκευμένα", en: "Stored" },
+  jsonSandboxFormula: { gr: "Τύπος", en: "Formula" },
+  jsonSandboxClassification: { gr: "Ταξινόμηση", en: "Classification" },
+  jsonSandboxDecline: { gr: "Μηχανή: εκτός κάλυψης", en: "Engine: unsupported" },
+  jsonSandboxNoFile: { gr: "Δεν επιλέχθηκε αρχείο.", en: "No file selected." },
+  jsonSandboxBadJson: { gr: "Μη έγκυρο JSON:", en: "Invalid JSON:" },
+  jsonSandboxLoaded: { gr: "Φορτώθηκε", en: "Loaded" },
+  jsonSandboxNone: { gr: "Δεν υπάρχουν φορτωμένα μόρια.", en: "No loaded molecules." },
+  jsonSandboxMatch: { gr: "ταιριάζει", en: "matches" },
+  jsonSandboxDiff: { gr: "διαφορετικό", en: "differs" },
   acceptStale: { gr: "Το σχέδιο άλλαξε — πάτα ξανά Υποβολή.", en: "Drawing changed — press Submit again." },
   acceptWaitFetch: { gr: "Ανάκτηση 3D σε εξέλιξη — περίμενε λίγο.", en: "Still fetching 3D — wait a moment." },
   acceptNeedsPubChem3D: { gr: "Αποδοχή μόνο με εγγραφή PubChem + 3D — θα επανέλθουμε με το RDKit.", en: "Acceptance requires a PubChem record with 3D — coming back with RDKit." },
@@ -600,7 +616,7 @@ function fMulerPaintStaticChrome() {
   setTip("#editMolBtn", fMulerT("editMol"));
   setTip("#selectAtomsBtn", fMulerT("selectAtoms"));
   setTip("#newMolBtn", fMulerT("newMol"));
-  setTip("#saveMolBtn", fMulerT("saveNewMols"));
+  setTip("#loadJsonBtn", fMulerT("loadJson"));
   setTip("#exportJsonBtn", fMulerT("exportJson"));
   setTip("#viewerSettingsBtn", fMulerT("settings"));
   setTip("#nameSettingsBtn", fMulerT("namingSettings"));

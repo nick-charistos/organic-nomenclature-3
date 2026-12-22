@@ -585,7 +585,7 @@ function fClassifyAllMolecules() {
 // gear into #viewerSettingsBtnDiv.
 // Uses existing `svgSettings` constant and the fToggleViewerSettings() handler.
 function fInitViewerSettingsBtn() {
-  const markup = `<button id='selectAtomsBtn' class='settingsBtn hide' onclick='fToggleAtomSelect()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("selectAtoms") : "Επιλογή ατόμων/δεσμών") + `'>${svgSelectAtoms}</button><button id='editMolBtn' class='settingsBtn hide' onclick='fEditMolDraft()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("editMol") : "Επεξεργασία μορίου") + `'>${svgEditMol}</button><button id='newMolBtn' class='settingsBtn hide' onclick='fNewMolDraft()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("newMol") : "Νέο μόριο") + `'>${svgNewMol}</button><button id='saveMolBtn' class='settingsBtn hide btnInactive' onclick='fMolDraftSaveAllCustom()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("saveNewMols") : "Save new molecules") + `'>${svgSaveMol}</button><button id='exportJsonBtn' class='settingsBtn hide btnInactive' onclick='fMolDraftExportJsonAll()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("exportJson") : "Export JSON") + `'>${(window.MuLERIcons && window.MuLERIcons.downloadList) || svgSaveMol}</button><button id='viewerSettingsBtn' class='settingsBtn' onclick='fToggleViewerSettings()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("settings") : "Ρυθμίσεις") + `'>${svgSettings}</button>`;
+  const markup = `<button id='selectAtomsBtn' class='settingsBtn hide' onclick='fToggleAtomSelect()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("selectAtoms") : "Επιλογή ατόμων/δεσμών") + `'>${svgSelectAtoms}</button><button id='editMolBtn' class='settingsBtn hide' onclick='fEditMolDraft()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("editMol") : "Επεξεργασία μορίου") + `'>${svgEditMol}</button><button id='newMolBtn' class='settingsBtn hide' onclick='fNewMolDraft()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("newMol") : "Νέο μόριο") + `'>${svgNewMol}</button><button id='loadJsonBtn' class='settingsBtn hide' onclick='fMolJsonSandboxPick()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("loadJson") : "Load molecule JSON") + `'>${(window.MuLERIcons && window.MuLERIcons.upload) || svgSaveMol}</button><button id='exportJsonBtn' class='settingsBtn hide btnInactive' onclick='fMolDraftExportJsonAll()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("exportJson") : "Export JSON") + `'>${svgSaveMol}</button><button id='viewerSettingsBtn' class='settingsBtn' onclick='fToggleViewerSettings()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("settings") : "Ρυθμίσεις") + `'>${svgSettings}</button>`;
   const visMarkup = `<button id='view2DBtn' class='settingsBtn visBtn active' onclick='fToggleViewer2D()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("show2D") : "Εμφάνιση 2D") + `'>2D</button><button id='view3DBtn' class='settingsBtn visBtn active' onclick='fToggleViewer3D()' data-tooltip='` + ((typeof fMulerT === "function") ? fMulerT("show3D") : "Εμφάνιση 3D") + `'>3D</button>`;
   function insert() {
     try {
@@ -1355,11 +1355,11 @@ function fMolDraftSyncEntryButtons() {
     try { on = !!document.getElementById("originalJSMECheck").classList.contains("selectedCheck"); } catch (eC) {}
     var eb = document.getElementById("editMolBtn");
     var nb = document.getElementById("newMolBtn");
-    var sb = document.getElementById("saveMolBtn");
+    var lb = document.getElementById("loadJsonBtn");
     var jb = document.getElementById("exportJsonBtn");
     if (eb) { if (on) eb.classList.remove("hide"); else eb.classList.add("hide"); }
     if (nb) { if (on) nb.classList.remove("hide"); else nb.classList.add("hide"); }
-    if (sb) { if (on) sb.classList.remove("hide"); else sb.classList.add("hide"); }
+    if (lb) { if (on) lb.classList.remove("hide"); else lb.classList.add("hide"); }
     if (jb) { if (on) jb.classList.remove("hide"); else jb.classList.add("hide"); }
   } catch (eS) {}
   try { if (typeof fMulerSelectSyncEntry === "function") fMulerSelectSyncEntry(); } catch (eSel) {}
@@ -9113,19 +9113,7 @@ function fMolDraftMakeKey(normSmi, nameSrc) {
   return key;
 }
 
-function fMolDraftFileSlug(rec) {
-  // Filename mirrors the key: MULERMOC_<stem>_data.js. Key always starts
-  // with "custom_"; legacy hash keys yield MULERMOC_a3f9c2_data.js the same way.
-  var stem = "";
-  try {
-    if (rec && rec.key && String(rec.key).indexOf("custom_") === 0) stem = String(rec.key).slice(7);
-    else stem = fMolDraftSlugBase(rec);
-  } catch (eR) { stem = ""; }
-  if (!stem) stem = "custom";
-  return "MULERMOC_" + stem + "_data.js";
-}
-
-// Session-new custom provenance (v54.25, save-all scope): keys Accept wrote
+// Session-new custom provenance (v54.25, export scope): keys Accept wrote
 // this session (forks + in-place slot updates). Boot-loaded file customs live
 // in the same registry but stay unmarked, so save-all skips files that
 // already exist on disk. Marks persist until reload — correct for the whole
@@ -9143,48 +9131,6 @@ function fMolDraftNewCustomKeys() {
     var marks = (typeof window._molDraftNewKeys !== "undefined" && window._molDraftNewKeys) ? window._molDraftNewKeys : {};
     return Object.keys(marks).filter(function (k) { return Object.prototype.hasOwnProperty.call(reg, k); });
   } catch (eK) { return []; }
-}
-
-// Comment-safe text for the generated file headers (they are block
-// comments): user-supplied fields must never terminate the comment with
-// `*/` — that would break the generated JS (and could inject code).
-function fMolDraftCommentSafe(s) {
-  try { return String(s == null ? "" : s).replace(/\*\//g, "* /"); } catch (e) { return ""; }
-}
-
-function fMolDraftDownloadSingle(rec) {  // One molecule per file (Accept auto-save). Merge-safe assignment so any
-  // number of collected files coexist regardless of load order — a plain
-  // `var nameExamplesCustom = ...` would let file #2 clobber file #1.
-  try {
-    if (!rec || !rec.key) return false;
-    var one = {};
-    one[rec.key] = rec;
-    var _nc = rec.nameCheck || { gr: "unconfirmed", en: "unconfirmed" };
-    var _cs = fMolDraftCommentSafe;
-    var header = "/* MuLER custom draft molecule (v55 tiered-3D, manual save from Ρυθμίσεις).\n" +
-      "   Molecule: " + _cs(rec.key) + (rec.grName ? " (" + _cs(rec.grName) + ")" : "") + "\n" +
-      "   Status: " + _cs(rec.status || "draft") + " | " + new Date().toISOString().slice(0, 10) + "\n" +
-      "   3D: " + _cs(rec.sdf3DSource || "none") + "\n" +
-      ((rec.naming && rec.naming.status === "unsupported")
-        ? "   Naming: UNSUPPORTED by the engine — " + _cs(rec.naming.reason || "declined") +
-          (rec.naming.callSite ? " (" + _cs(rec.naming.callSite) + ")" : "") + "\n" +
-          "           Stored as an engine test case; see the \"naming\" block in the record.\n"
-        : "") +
-      (rec.author ? "   Submitted by: " + _cs(String(rec.author).replace(/\r?\n/g, " ")) + "\n" : "") +
-      (rec.proposedName ? "   Proposed name: " + _cs(String(rec.proposedName).replace(/\r?\n/g, " ")) + "\n" : "") +
-      (rec.authorNote ? "   Comments: " + _cs(String(rec.authorNote)).replace(/\r?\n/g, "\n             ") + "\n" : "") +
-      "   Names: GR " + _cs(_nc.gr) + ", EN " + _cs(_nc.en) + (_nc.enAutoValidated ? " (EN auto: " + (_nc.enAutoSource === "openclatura" ? "OpenClatura" : (_nc.enAutoSource === "openclatura-sys" ? "OpenClatura-sys" : (_nc.enAutoSource === "pubchem-sys" ? "PubChem-sys" : "PubChem"))) + ")" : "") + "\n" +
-      "   Place next to the data file (js/) and register it:\n" +
-      "   <script src=\"js/" + fMolDraftFileSlug(rec) + "\"><\/script> */\n" +
-      "window.nameExamplesCustom = Object.assign(window.nameExamplesCustom || {}, " +
-      JSON.stringify(one, null, 2) + ");\n";
-    if (typeof fScenarioSaveBlobDownload === "function") {
-      return !!fScenarioSaveBlobDownload(fMolDraftFileSlug(rec), new Blob([header], { type: "text/javascript" }));
-    }
-  } catch (eD) {
-    try { /* console.warn("[draft] custom file download failed", eD); */ } catch (eL) {}
-  }
-  return false;
 }
 
 // Hill formula from a V2000 molfile (v59.41, schema v3): explicit atoms plus
@@ -9364,9 +9310,9 @@ function fMolRecordV3(rec) {
     names.push(e);
   };
   addName("gr", src.grName, "school", false);
-  addName("gr", src.engineName_sys, "sys", false);
+  if (src.engineName_sys && src.engineName_sys !== src.grName) addName("gr", src.engineName_sys, "sys", false);
   addName("en", src.engineEN, "school", !!src.engineDelegated);
-  addName("en", src.engineEN_sys, "sys", false);
+  if (src.engineEN_sys && src.engineEN_sys !== src.engineEN) addName("en", src.engineEN_sys, "sys", false);
   derived.names = names;
   derived.classification = (src.classification && typeof src.classification === "object") ? (clone(src.classification) || {}) : {};
   out.derived = derived;
@@ -9419,7 +9365,7 @@ function fMolDraftExportJsonAll() {
   var keys = [];
   try { keys = fMolDraftNewCustomKeys(); } catch (eK) { keys = []; }
   if (!keys.length) {
-    fMolDraftToast(fMolDraftT("customSaveAllNone", "Nothing new to save — draw and Accept a molecule first."));
+    fMolDraftToast(fMolDraftT("customExportNone", "Nothing new to export — draw and Accept a molecule first."));
     return;
   }
   var recs = [];
@@ -9432,95 +9378,389 @@ function fMolDraftExportJsonAll() {
     fMolDraftToast(recs.length + " " + fMolDraftT("exportJsonDone", "molecules exported as JSON."));
   } else {
     try { /* console.warn("[draft] JSON export failed for " + keys.length + " molecules"); */ } catch (eW) {}
-    fMolDraftToast(fMolDraftT("customSaveAllFail", "Save failed — see console."));
-  }
-}
-
-// Bundle download (v54.26): one file holding every given custom molecule as
-// its own merge-safe Object.assign statement (same JSON bytes as single
-// files, each under a section comment). One download = one Save dialog, so
-// "ask where to save" browsers reliably keep all molecules — the per-file
-// loop lost all but the last to stacked dialogs. Dropping the bundle into
-// js/ + registering works like single files (boot merge executes each
-// statement in order); statements stay human-splittable.
-function fMolDraftDownloadBundle(recs) {
-  try {
-    var list = Array.isArray(recs) ? recs.filter(function (r) { return r && r.key; }) : [];
-    if (!list.length) return false;
-    var date = "";
-    try { date = new Date().toISOString().slice(0, 10).replace(/-/g, ""); } catch (eD) { date = "nodate"; }
-    var filename = "MULERMOC_custom_" + date + "_" + list.length + "mols_data.js";
-    var _cs = fMolDraftCommentSafe;
-    var header = "/* MuLER custom draft molecules, session bundle (v55 tiered-3D).\n" +
-      "   Molecules (" + list.length + "): " + list.map(function (r) { return _cs(r.key) + (r.grName ? " (" + _cs(r.grName) + ")" : ""); }).join("; ") + "\n" +
-      "   Status/date: " + new Date().toISOString().slice(0, 10) + "\n" +
-      "   Place next to the data file (js/) and register it:\n" +
-      "   <script src=\"js/" + filename + "\"><\/script> */\n";
-    var body = "";
-    for (var i = 0; i < list.length; i++) {
-      var one = {};
-      one[list[i].key] = list[i];
-      var _nc = list[i].nameCheck || { gr: "unconfirmed", en: "unconfirmed" };
-      body += "\n/* " + _cs(list[i].key) + (list[i].grName ? " (" + _cs(list[i].grName) + ")" : "") +
-        ((list[i].naming && list[i].naming.status === "unsupported") ? " | NAMING UNSUPPORTED: " + _cs(list[i].naming.reason || "declined") : "") +
-        " | Names: GR " + _cs(_nc.gr) + ", EN " + _cs(_nc.en) + " */\n" +
-        "window.nameExamplesCustom = Object.assign(window.nameExamplesCustom || {}, " +
-        JSON.stringify(one, null, 2) + ");\n";
-    }
-    if (typeof fScenarioSaveBlobDownload === "function") {
-      return !!fScenarioSaveBlobDownload(filename, new Blob([header + body], { type: "text/javascript" }));
-    }
-  } catch (eB) {
-    try { /* console.warn("[draft] custom bundle download failed", eB); */ } catch (eL) {}
-  }
-  return false;
-}
-
-// Manual save-all (Ρυθμίσεις row, v54.25–26): downloads one bundle file for
-// all session-new custom molecules (drawn/updated this session; untouched
-// boot-loaded file customs are skipped — their files exist). Stored entries
-// excluded. v54.26: single bundle instead of a per-file loop (stacked Save
-// dialogs kept only the last file on ask-before-download browsers).
-function fMolDraftSaveAllCustom() {
-  if (fMolDraftPresenting()) return;
-  var keys = [];
-  try { keys = fMolDraftNewCustomKeys(); } catch (eK) { keys = []; }
-  if (!keys.length) {
-    fMolDraftToast(fMolDraftT("customSaveAllNone", "Nothing new to save — draw and Accept a molecule first."));
-    return;
-  }
-  var recs = [];
-  for (var i = 0; i < keys.length; i++) {
-    var rec = null;
-    try { rec = window.nameExamplesCustom[keys[i]] || null; } catch (eR) { rec = null; }
-    if (rec) recs.push(rec);
-  }
-  if (recs.length && fMolDraftDownloadBundle(recs)) {
-    fMolDraftToast(recs.length + " " + fMolDraftT("customSaveAllBundleDone", "molecules saved in one bundle file — place it next to the data file."));
-  } else {
-    try { /* console.warn("[draft] save-all bundle failed for " + keys.length + " molecules"); */ } catch (eW) {}
-    fMolDraftToast(fMolDraftT("customSaveAllFail", "Save failed — see console."));
+    fMolDraftToast(fMolDraftT("customExportFail", "Export failed — see console."));
   }
 }
 
 function fMolDraftSyncSaveBtn() {
   try {
-    // Single entry is the title-bar #saveMolBtn (settings row removed v55.x):
-    // same hasNew state, btnInactive only (title-bar buttons have no
-    // disabled contract).
+    // Export JSON is the only export entry (the legacy JS save was removed in
+    // v59.42): active when this session has new custom molecules.
     var hasNewT = false;
     try { hasNewT = fMolDraftNewCustomKeys().length > 0; } catch (eCT) { hasNewT = false; }
-    var tbtn = document.getElementById("saveMolBtn");
-    if (tbtn) {
-      if (hasNewT) tbtn.classList.remove("btnInactive");
-      else tbtn.classList.add("btnInactive");
-    }
     var jbtn = document.getElementById("exportJsonBtn");
     if (jbtn) {
       if (hasNewT) jbtn.classList.remove("btnInactive");
       else jbtn.classList.add("btnInactive");
     }
   } catch (eS) {}
+}
+
+// ── dev JSON sandbox (v59.42, M3) ───────────────────────────────────────────
+// Load a schema-v3 molecule file or bundle without touching live data; validate
+// with the shared MulerRecord module, run the engine on the condensed molfile
+// and compare stored vs engine names, then discard or promote to the live
+// (session) custom registry. Dev-only; the closed release removes this UI.
+window.MulerJsonSandbox = window.MulerJsonSandbox || null;
+
+function fMolJsonSandboxState() {
+  if (!window.MulerJsonSandbox || typeof window.MulerJsonSandbox !== "object") {
+    window.MulerJsonSandbox = { entries: [], selected: -1, errors: [] };
+  }
+  if (!Array.isArray(window.MulerJsonSandbox.entries)) window.MulerJsonSandbox.entries = [];
+  if (!Array.isArray(window.MulerJsonSandbox.errors)) window.MulerJsonSandbox.errors = [];
+  return window.MulerJsonSandbox;
+}
+
+function fMolJsonSandboxEsc(s) {
+  try { if (typeof fMolDraftEsc === "function") return fMolDraftEsc(String(s == null ? "" : s)); } catch (e) {}
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; });
+}
+
+function fMolJsonSandboxPick() {
+  if (fMolDraftPresenting()) return;
+  if (window.MulerDraft) { fMolDraftToast(fMolDraftT("draftLocked", "Finish the draft first (Submit/Cancel).")); return; }
+  try {
+    var old = document.getElementById("loadJsonInput");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var inp = document.createElement("input");
+    inp.type = "file"; inp.id = "loadJsonInput"; inp.accept = ".json,application/json"; inp.multiple = true;
+    inp.style.display = "none";
+    inp.onchange = function () { fMolJsonSandboxFilePicked(inp); };
+    document.body.appendChild(inp);
+    inp.click();
+  } catch (eP) {}
+}
+
+async function fMolJsonSandboxFilePicked(input) {
+  var st = fMolJsonSandboxState();
+  st.errors = [];
+  var files = [];
+  try { files = Array.prototype.slice.call((input && input.files) || []); } catch (eF) { files = []; }
+  if (!files.length) { fMolDraftToast(fMolDraftT("jsonSandboxNoFile", "No file selected.")); return; }
+  var anyOk = false;
+  for (var fi = 0; fi < files.length; fi++) {
+    var file = files[fi];
+    var txt = "";
+    try { txt = await file.text(); } catch (eR) { st.errors.push((file.name || "file") + ": read failed"); continue; }
+    var parsed = null;
+    try { parsed = JSON.parse(String(txt || "").replace(/^\uFEFF/, "")); }
+    catch (eJ) {
+      st.entries.push({ key: null, label: file.name || "file", record: null, errors: [fMolDraftT("jsonSandboxBadJson", "Invalid JSON:") + " " + String(eJ && eJ.message || eJ)], warnings: [], ok: false, analysis: null });
+      continue;
+    }
+    fMolJsonSandboxIngest(parsed, file.name || "file");
+    anyOk = anyOk || st.entries.some(function (e) { return e.ok; });
+  }
+  // Select the first valid unanalyzed entry (or the first entry) and analyze it.
+  var sel = -1;
+  for (var si = 0; si < st.entries.length; si++) if (st.entries[si].ok && !st.entries[si].analysis) { sel = si; break; }
+  if (sel < 0 && st.selected < 0 && st.entries.length) sel = 0;
+  if (sel >= 0) fMolJsonSandboxSelect(sel);
+  else fMolJsonSandboxRender();
+  try { if (input) input.value = ""; } catch (eV) {}
+  if (anyOk) fMolDraftToast(fMolDraftT("jsonSandboxLoaded", "Loaded") + " (" + st.entries.length + ")");
+}
+
+function fMolJsonSandboxIngest(parsed, label) {
+  var st = fMolJsonSandboxState();
+  var coreV = (typeof fMulerCoreVersion === "function") ? fMulerCoreVersion() : null;
+  var ins = null;
+  try {
+    if (window.MulerRecord && typeof window.MulerRecord.inspectPayload === "function") {
+      ins = window.MulerRecord.inspectPayload(parsed, { label: label, coreVersion: coreV, expectedKey: null });
+    }
+  } catch (eV) { ins = null; }
+  if (!ins) {
+    st.entries.push({ key: null, label: label, record: null, errors: [label + ": validation module unavailable"], warnings: [], ok: false, analysis: null });
+    return;
+  }
+  for (var ei = 0; ei < (ins.errors || []).length; ei++) st.errors.push(ins.errors[ei]);
+  var recs = ins.records || [];
+  if (!recs.length && !st.errors.length) st.errors.push(label + ": no molecule records");
+  for (var i = 0; i < recs.length; i++) {
+    var r = recs[i];
+    var errs = (r.errors || []).slice();
+    var key = r.key;
+    if (key) {
+      try { if (typeof nameExamples !== "undefined" && Object.prototype.hasOwnProperty.call(nameExamples, key)) errs.push("key collision: '" + key + "' " + fMolDraftT("jsonSandboxCollision", "Key already exists") + " (live data)"); } catch (eL) {}
+      for (var si = 0; si < st.entries.length; si++) {
+        if (st.entries[si] && st.entries[si].key === key) errs.push("key collision: '" + key + "' " + fMolDraftT("jsonSandboxCollision", "Key already exists") + " (sandbox)");
+      }
+    }
+    st.entries.push({
+      key: key, label: label, record: r.record,
+      errors: errs, warnings: (r.warnings || []).slice(),
+      ok: errs.length === 0, analysis: null,
+    });
+  }
+}
+
+function fMolJsonSandboxDerivedName(rec, lang, substStyle) {
+  try {
+    var arr = (rec && rec.derived && Array.isArray(rec.derived.names)) ? rec.derived.names : [];
+    for (var i = 0; i < arr.length; i++) {
+      var n = arr[i] || {};
+      if (n.lang !== lang) continue;
+      if ((n.substStyle || "school") !== (substStyle || "school")) continue;
+      if ((n.rule || "school-pre2013") !== "school-pre2013") continue;
+      if (n.etherStyle && n.etherStyle !== "iupac") continue;
+      if (typeof n.text === "string" && n.text.length) return n.text;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function fMolJsonSandboxAnalyze(idx) {
+  var st = fMolJsonSandboxState();
+  var e = st.entries[idx];
+  if (!e || !e.ok || !e.record) return;
+  var rec = e.record;
+  var mol = (rec.representations && rec.representations.condensed) ? rec.representations.condensed.mol : null;
+  if (!mol) { e.analysis = { ok: false, error: "no condensed molfile" }; return; }
+  var prevSel = (typeof selectedMol !== "undefined") ? selectedMol : null;
+  var prevMode = (typeof mode2D !== "undefined") ? mode2D : null;
+  var prevSuffix = (typeof modeSuffix !== "undefined") ? modeSuffix : null;
+  var a = { ok: false, ring: false, unsupported: false, decline: null };
+  try {
+    var res = (typeof fMolDraftSandboxAnalyse === "function") ? (fMolDraftSandboxAnalyse(mol) || {}) : {};
+    a.ok = !!res.ok; a.ring = !!res.ring; a.unsupported = !!res.unsupported; a.decline = res.decline || null;
+    if (a.ok && !a.unsupported) {
+      a.gr = String((typeof currentMolName !== "undefined" ? currentMolName : "") || "");
+      a.grSys = null;
+      try {
+        if (typeof fGreekSysSlots === "function" && typeof fJoinGreekSysName === "function") {
+          var slots = fGreekSysSlots();
+          if (slots) { var gs = fJoinGreekSysName(slots); if (gs && gs !== a.gr) a.grSys = gs; }
+        }
+      } catch (eGS) {}
+      a.en = null;
+      try { if (typeof fPopulateEngineENFromGreek === "function") a.en = fPopulateEngineENFromGreek("__draft__"); } catch (eEN) {}
+      a.enSys = null;
+      try {
+        if (typeof fPopulateEngineENFromGreek === "function") {
+          var es = fPopulateEngineENFromGreek("__draft__", "sys");
+          if (es && es !== a.en) a.enSys = es;
+        }
+      } catch (eENS) {}
+      try { a.classification = (typeof fGetMoleculeClassification === "function") ? fGetMoleculeClassification() : null; } catch (eCls) {}
+      try {
+        a.formulaHill = (window.MulerRecord && window.MulerRecord.parseMol && window.MulerRecord.hillFromMol)
+          ? window.MulerRecord.hillFromMol(window.MulerRecord.parseMol(mol))
+          : ((typeof fMolRecordHillFromMolText === "function") ? fMolRecordHillFromMolText(mol) : null);
+      } catch (eFH) {}
+    }
+  } catch (eAn) { a.ok = false; a.error = String((eAn && eAn.message) || eAn); }
+  // Restore the live display (the engine pass ran in the main 2D applet).
+  try {
+    if (typeof selectedMol !== "undefined") selectedMol = prevSel;
+    if (prevMode !== null && typeof mode2D !== "undefined") mode2D = prevMode;
+    if (prevSuffix !== null && typeof modeSuffix !== "undefined") modeSuffix = prevSuffix;
+    if (prevSel && typeof nameExamples !== "undefined" && nameExamples[prevSel] && typeof fSelectMol === "function") fSelectMol();
+    else if (typeof fDeselectMol === "function") fDeselectMol();
+  } catch (eRestore) {}
+  e.analysis = a;
+}
+
+function fMolJsonSandboxRecordToLive(rec, a) {
+  var clone = function (v) { try { return (v == null) ? v : JSON.parse(JSON.stringify(v)); } catch (e) { return null; } };
+  var p = rec.provenance || {}, o = rec.oracle || {}, id = o.identity || {}, pc = o.pubchem || {}, oc = o.openclatura || {};
+  var reps = rec.representations || {}, t3 = reps.threeD || null;
+  var an = (a && a.ok && !a.unsupported) ? a : null;
+  var unsupported = !!(rec.naming && rec.naming.status === "unsupported");
+  var grName = unsupported ? "" : (fMolJsonSandboxDerivedName(rec, "gr", "school") || (an ? an.gr : "") || "");
+  var enName = fMolJsonSandboxDerivedName(rec, "en", "school") || (an ? an.en : null) || null;
+  var cls = (rec.derived && rec.derived.classification) ? clone(rec.derived.classification) : ((an && an.classification) ? clone(an.classification) : {});
+  var out = {
+    key: rec.key,
+    formula: rec.formula,
+    smiles: id.smiles || (rec.derived && rec.derived.smiles) || "",
+    classification: cls || {},
+    grName: grName,
+    engineEN: enName,
+    engineDelegated: false,
+    nameCheck: clone(p.verdicts) || { gr: "unconfirmed", en: "unconfirmed", enAutoValidated: false, enAutoSource: null },
+    slots: [],
+    systematicEN: pc.systematic || null,
+    iupacPubchem: pc.iupac || null,
+    titlePubchem: pc.title || null,
+    openclaturaEN: oc.name || null,
+    openclaturaOpsin: oc.opsin || null,
+    openclaturaDone: !!oc.done,
+    pubchemCID: (pc.cid != null) ? pc.cid : null,
+    canonicalSmiles: id.canonicalSmiles || null,
+    sdf3D: t3 ? t3.mol : null,
+    sdf3DSource: t3 ? (t3.source || null) : null,
+    file3D: t3 && t3.file ? t3.file : null,
+    author: p.author || "",
+    proposedName: p.proposedName || "",
+    authorNote: p.note || "",
+    status: (p.status === "candidate" || p.status === "verified") ? p.status : "draft",
+    history: Array.isArray(p.history) ? clone(p.history) : [],
+  };
+  var grSys = fMolJsonSandboxDerivedName(rec, "gr", "sys") || (an && an.grSys && an.grSys !== out.grName ? an.grSys : null);
+  var enSys = fMolJsonSandboxDerivedName(rec, "en", "sys") || (an && an.enSys && an.enSys !== out.engineEN ? an.enSys : null);
+  if (grSys) out.engineName_sys = grSys;
+  if (enSys) out.engineEN_sys = enSys;
+  if (reps.condensed && reps.condensed.mol) out.structure2D_Condensed = reps.condensed.mol;
+  if (reps.expanded && reps.expanded.mol) out.structure2D_Expanded = reps.expanded.mol;
+  if (reps.skeletal && reps.skeletal.mol) out.structure2D_Skeletal = reps.skeletal.mol;
+  if (rec.naming) out.naming = clone(rec.naming);
+  return out;
+}
+
+function fMolJsonSandboxPromote(idx) {
+  var st = fMolJsonSandboxState();
+  var e = st.entries[idx];
+  if (!e || !e.ok || !e.record || !e.record.key) return;
+  var key = e.record.key;
+  if (typeof nameExamples !== "undefined" && Object.prototype.hasOwnProperty.call(nameExamples, key)) {
+    e.errors = e.errors || []; e.errors.push("key collision: '" + key + "' " + fMolDraftT("jsonSandboxCollision", "Key already exists") + " (live data)");
+    e.ok = false; fMolJsonSandboxRender(); return;
+  }
+  var live = null;
+  try { live = fMolJsonSandboxRecordToLive(e.record, e.analysis); } catch (eC) { live = null; }
+  if (!live) return;
+  try {
+    window.nameExamplesCustom = window.nameExamplesCustom || {};
+    window.nameExamplesCustom[key] = live;
+    nameExamples[key] = live;
+    if (typeof fMolDraftMarkNewCustom === "function") fMolDraftMarkNewCustom(key);
+    if (typeof fInitNomeclatureMenu === "function") fInitNomeclatureMenu();
+    st.entries.splice(idx, 1);
+    st.selected = st.entries.length ? 0 : -1;
+    try { selectedMol = key; if (typeof fSelectMol === "function") fSelectMol(); } catch (eS) {}
+    fMolDraftToast(fMolDraftT("jsonSandboxPromoted", "Promoted to the live registry."));
+  } catch (eP) {}
+  fMolJsonSandboxRender();
+}
+
+function fMolJsonSandboxDiscard(idx) {
+  var st = fMolJsonSandboxState();
+  if (idx < 0 || idx >= st.entries.length) return;
+  st.entries.splice(idx, 1);
+  if (st.selected >= st.entries.length) st.selected = st.entries.length - 1;
+  if (st.selected < 0 && st.entries.length) st.selected = 0;
+  fMolJsonSandboxRender();
+}
+
+function fMolJsonSandboxSelect(idx) {
+  var st = fMolJsonSandboxState();
+  var e = st.entries[idx];
+  if (!e) return;
+  st.selected = idx;
+  if (e.ok && e.record && !e.analysis) fMolJsonSandboxAnalyze(idx);
+  fMolJsonSandboxRender();
+}
+
+function fMolJsonSandboxClose() {
+  try { var p = document.getElementById("jsonSandboxPanel"); if (p) { p.classList.remove("open"); p.innerHTML = ""; } } catch (e) {}
+}
+
+function fMolJsonSandboxRender() {
+  var st = fMolJsonSandboxState();
+  var esc = fMolJsonSandboxEsc;
+  var L = function (k, fb) { return fMolDraftT(k, fb); };
+  var panel = null;
+  try { panel = document.getElementById("jsonSandboxPanel"); } catch (eG) {}
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "jsonSandboxPanel";
+    panel.className = "jsonSandboxPanel";
+    document.body.appendChild(panel);
+  }
+  var html = "<div class='jsonSandboxHead'><span>" + esc(L("jsonSandboxTitle", "JSON sandbox (dev)")) + "</span>" +
+    "<button type='button' class='jsonSandboxClose' onclick='fMolJsonSandboxClose()' title='" + esc(L("jsonSandboxClose", "Close")) + "'>×</button></div>";
+  if (st.errors.length) {
+    html += "<div class='jsonSandboxBlock err'><b>" + esc(L("jsonSandboxErrors", "Errors")) + "</b><ul>";
+    for (var xe = 0; xe < st.errors.length; xe++) html += "<li>" + esc(st.errors[xe]) + "</li>";
+    html += "</ul></div>";
+  }
+  if (!st.entries.length) {
+    html += "<div class='jsonSandboxHint'>" + esc(L("jsonSandboxHint", "Load a molecule or bundle file (.json) to inspect.")) + "</div>";
+    panel.innerHTML = html;
+    panel.classList.add("open");
+    return;
+  }
+  html += "<div class='jsonSandboxList'>";
+  for (var i = 0; i < st.entries.length; i++) {
+    var e = st.entries[i];
+    var cls = "jsonSandboxEntry" + (i === st.selected ? " selected" : "") + (e.ok ? "" : " bad");
+    var badge = e.errors.length
+      ? "<span class='jsonSandboxBadge bad'>" + e.errors.length + " " + esc(L("jsonSandboxErrors", "Errors")) + "</span>"
+      : (e.warnings.length ? "<span class='jsonSandboxBadge warn'>" + e.warnings.length + " " + esc(L("jsonSandboxWarnings", "Warnings")) + "</span>"
+        : "<span class='jsonSandboxBadge ok'>ok</span>");
+    html += "<div class='" + cls + "' onclick='fMolJsonSandboxSelect(" + i + ")'><span class='jsonSandboxKey'>" + esc(e.key || e.label || "?") + "</span>" + badge + "</div>";
+  }
+  html += "</div>";
+  var cur = st.entries[st.selected];
+  if (cur) {
+    var rec = cur.record || {};
+    html += "<div class='jsonSandboxDetail'>";
+    html += "<div class='jsonSandboxRow'><b>" + esc(cur.key || cur.label || "?") + "</b>" + (cur.label ? " <span class='jsonSandboxMuted'>" + esc(cur.label) + "</span>" : "") + "</div>";
+    if (cur.errors.length) {
+      html += "<div class='jsonSandboxBlock err'><b>" + esc(L("jsonSandboxErrors", "Errors")) + "</b><ul>";
+      for (var ie = 0; ie < cur.errors.length; ie++) html += "<li>" + esc(cur.errors[ie]) + "</li>";
+      html += "</ul></div>";
+    }
+    if (cur.warnings.length) {
+      html += "<div class='jsonSandboxBlock warn'><b>" + esc(L("jsonSandboxWarnings", "Warnings")) + "</b><ul>";
+      for (var iw = 0; iw < cur.warnings.length; iw++) html += "<li>" + esc(cur.warnings[iw]) + "</li>";
+      html += "</ul></div>";
+    }
+    if (cur.ok) {
+      var a = cur.analysis;
+      if (!a) {
+        html += "<div class='jsonSandboxHint'>…</div>";
+      } else if (a.unsupported) {
+        html += "<div class='jsonSandboxBlock warn'><b>" + esc(L("jsonSandboxDecline", "Engine: unsupported")) + "</b><div>" + esc((a.decline && a.decline.reason) || "—") + "</div>";
+        if (rec.naming && rec.naming.reason) html += "<div class='jsonSandboxMuted'>stored: " + esc(rec.naming.reason) + "</div>";
+        html += "</div>";
+      } else if (a.ok) {
+        var cmp = function (label, eng, stored) {
+          var engT = eng || "—", stT = stored || "—";
+          var eq = !!stored && (eng || "") === stored;
+          var mark = !stored ? "" : "<span class='" + (eq ? "jsonSandboxOk" : "jsonSandboxWarn") + "'>" + esc(L(eq ? "jsonSandboxMatch" : "jsonSandboxDiff", eq ? "matches" : "differs")) + "</span>";
+          return "<tr><td>" + esc(label) + "</td><td>" + esc(engT) + "</td><td>" + esc(stT) + "</td><td>" + mark + "</td></tr>";
+        };
+        var storedGr = fMolJsonSandboxDerivedName(rec, "gr", "school") || "";
+        var storedGrSys = fMolJsonSandboxDerivedName(rec, "gr", "sys") || "";
+        var storedEn = fMolJsonSandboxDerivedName(rec, "en", "school") || "";
+        var storedEnSys = fMolJsonSandboxDerivedName(rec, "en", "sys") || "";
+        html += "<table class='jsonSandboxTable'><thead><tr><th>" + esc(L("jsonSandboxEngine", "Engine")) + "</th><th>" + esc(L("jsonSandboxEngine", "Engine")) + "</th><th>" + esc(L("jsonSandboxStored", "Stored")) + "</th><th></th></tr></thead><tbody>";
+        html += cmp("GR", a.gr, storedGr) + cmp("GR sys", a.grSys, storedGrSys) + cmp("EN", a.en, storedEn) + cmp("EN sys", a.enSys, storedEnSys);
+        html += "</tbody></table>";
+        // formula + classification
+        var storedHill = (rec.derived && rec.derived.molecularFormula) || "";
+        html += "<div class='jsonSandboxRow'><b>" + esc(L("jsonSandboxFormula", "Formula")) + ":</b> " + esc(rec.formula || "—") + " / Hill " + esc(a.formulaHill || "—") +
+          (storedHill ? " / stored " + esc(storedHill) : "") + "</div>";
+        var storedCls = (rec.derived && rec.derived.classification) ? rec.derived.classification : {};
+        var engCls = a.classification || {};
+        html += "<div class='jsonSandboxRow'><b>" + esc(L("jsonSandboxClassification", "Classification")) + ":</b> engine " + esc(engCls.seriesKey || engCls.chemicalClass || "—") + " / stored " + esc(storedCls.seriesKey || storedCls.chemicalClass || "—") + "</div>";
+      } else {
+        html += "<div class='jsonSandboxBlock err'>engine failed" + (a.error ? ": " + esc(a.error) : "") + "</div>";
+      }
+      // proposed / oracle names
+      var p = rec.provenance || {}, o = rec.oracle || {}, pc = o.pubchem || {}, oc = o.openclatura || {};
+      if (p.proposedName || (pc.iupac || pc.title || pc.systematic) || (oc.name || oc.opsin)) {
+        html += "<div class='jsonSandboxBlock'><b>proposed / oracle</b><ul>";
+        if (p.proposedName) html += "<li>proposed: " + esc(p.proposedName) + "</li>";
+        if (pc.iupac) html += "<li>PubChem IUPAC: " + esc(pc.iupac) + "</li>";
+        if (pc.systematic) html += "<li>PubChem systematic: " + esc(pc.systematic) + "</li>";
+        if (pc.title) html += "<li>PubChem title: " + esc(pc.title) + "</li>";
+        if (oc.name) html += "<li>OpenClatura: " + esc(oc.name) + "</li>";
+        if (oc.opsin) html += "<li>OPSIN: " + esc(oc.opsin) + "</li>";
+        html += "</ul></div>";
+      }
+      html += "<div class='jsonSandboxActions'><button type='button' class='settingsBtn' onclick='fMolJsonSandboxPromote(" + st.selected + ")'>" + esc(L("jsonSandboxPromote", "Promote to live")) + "</button>" +
+        "<button type='button' class='settingsBtn' onclick='fMolJsonSandboxDiscard(" + st.selected + ")'>" + esc(L("jsonSandboxDiscard", "Discard")) + "</button></div>";
+    } else {
+      html += "<div class='jsonSandboxActions'><button type='button' class='settingsBtn' onclick='fMolJsonSandboxDiscard(" + st.selected + ")'>" + esc(L("jsonSandboxDiscard", "Discard")) + "</button></div>";
+    }
+    html += "</div>";
+  }
+  panel.innerHTML = html;
+  panel.classList.add("open");
 }
 
 async function fMolDraftAccept() {
@@ -10092,9 +10332,9 @@ async function fMolDraftAccept() {
       var _whyA = _unsupA.reason ? String(_unsupA.reason) : "";
       fMolDraftToast(fMolDraftT("acceptUnsupported", "Stored as a test molecule — the engine cannot name it yet.") + (_whyA ? " (" + _whyA + ")" : ""));
     }
-    else if (_vc.gr === "correct" && _vc.en === "correct") fMolDraftToast(fMolDraftT("acceptKept", "Accepted into this session — save it from Settings."));
+    else if (_vc.gr === "correct" && _vc.en === "correct") fMolDraftToast(fMolDraftT("acceptKept", "Accepted into this session — press Export JSON."));
     else fMolDraftToast(fMolDraftT("draftSavedUnconfirmed", "Accepted — with unconfirmed names."));
-  } catch (eTk) { try { fMolDraftToast(fMolDraftT("acceptKept", "Accepted into this session — save it from Settings.")); } catch (eT2) {} }
+  } catch (eTk) { try { fMolDraftToast(fMolDraftT("acceptKept", "Accepted into this session — press Export JSON.")); } catch (eT2) {} }
 }
 
 // Edit-entry visual state: inactive when no molecule is selected (menu-only

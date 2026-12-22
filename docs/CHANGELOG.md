@@ -8,12 +8,39 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.41`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.42`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.41 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.42 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
 
+- **JSON-only export + dev JSON sandbox (v59.42).** Removed the legacy JS
+  export: the “Save new molecules” button (`#saveMolBtn`), its bundle/single
+  writers (`fMolDraftSaveAllCustom`, `fMolDraftDownloadBundle`,
+  `fMolDraftDownloadSingle`, `fMolDraftFileSlug`, `fMolDraftCommentSafe`) and
+  their strings are gone; the boot loader still merges existing
+  `MULERMOC_*.js` files. **Export JSON** now carries the old JS button's icon
+  (`MuLERIcons.saveMolecule`); the “accepted” toast tells the author to press
+  Export JSON. Added the dev **Load molecule JSON** title-bar picker
+  (`#loadJsonBtn`, upload icon) and floating JSON sandbox panel: accepts a
+  single v3 record or a bundle, validates with the shared
+  `js/mulermoc-nom-record-59.js` module (extracted from the Node validator, so
+  browser and CLI use one rule set), rejects key collisions (live data or
+  already loaded), loads into `window.MulerJsonSandbox` (live data untouched),
+  runs the naming engine on the condensed molfile, restores the live display,
+  and compares engine vs stored GR/EN names (school + systematic), formula,
+  classification, proposed/oracle names and decline diagnostics; **Discard**
+  removes the entry, **Promote** adds a valid record to the live session custom
+  registry (marked new so Export JSON writes it). Unsupported test molecules
+  show their decline reason. Custom v3 export also no longer duplicates a
+  systematic name identical to the school one (`engineEN_sys` written by
+  `fSelectMol`). `?v=59.42`; `MULER_CORE_VERSION` v59.42; new script
+  `js/mulermoc-nom-record-59.js`. Verified headlessly: JS button absent, JSON
+  button uses the save-molecule icon, load icon is upload; sample load analyses
+  (`2-αιθοξυπροπάνιο`, `2-ethoxypropane`, Hill `C5H12O`, live selection
+  restored); duplicate load and live-key collision rejected; invalid JSON
+  reported; synthetic sample promotes, Export JSON downloads valid v3, and the
+  validator passes both samples; `node --check`, `git diff --check`.
 - **Schema v3 JSON layer (v59.41).** Fresh-start molecule data contract: added
   `molecules/schema.json` (JSON Schema draft 2020-12) and two samples —
   `molecules/samples/ethyl_isopropyl_ether.json` (structure, ether
@@ -118,7 +145,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.41`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.42`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`

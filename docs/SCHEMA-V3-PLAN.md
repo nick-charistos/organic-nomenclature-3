@@ -1,8 +1,11 @@
-# Schema v3 freeze — implementation plan (v59.41)
+# Schema v3 freeze — implementation plan (v59.42)
 
-Status: **M1 + M2 implemented** (v59.41, 2026-12-22): `molecules/schema.json`,
-both samples, the v3 export builder (`fMolRecordV3` in `molview-59`) and the
-Node validator skeleton (`tools/muler-harness/validate-molecule.js`). Owner
+Status: **M1 + M2 implemented** (v59.41, 2026-12-22); **v59.42** removes the
+legacy JS export (Export JSON only), moves the validator rules to the shared
+`js/mulermoc-nom-record-59.js` (`window.MulerRecord`, used by both the Node
+CLI and the dev JSON sandbox) and ships the M3 sandbox import. Files:
+`molecules/schema.json`, both samples, the v3 export builder (`fMolRecordV3`
+in `molview-59`) and `tools/muler-harness/validate-molecule.js` (thin CLI). Owner
 decision (2026-12-22): **no v2 → v3 normalizer** — there are no stored v2 JSON
 molecules and the JSON layer is a fresh v3 start; the v2 flat export is replaced
 outright. Runtime naming does not change in this batch. Next: M2b multi-chain
@@ -231,11 +234,15 @@ rule-agnostic.
 Files:
 - `js/mulermoc-nom-molview-59.js` — `fMolRecordV3(rec)` builds the v3 record
   (replaces the v2 payload; `fMolDraftJsonRecord` now delegates to it); the
-  legacy `.js` save is untouched.
+  legacy `.js` export was removed in v59.42 (existing `MULERMOC_*.js` files
+  still load).
 - `js/mulermoc-nom-molview-59.js` — `fMolRecordHillFromMolText()` computes the
   derived Hill formula from a V2000 molfile (explicit atoms + implicit H).
-- `tools/muler-harness/validate-molecule.js` — pure-Node structural validator
-  for one file or a folder (no npm dependency; later shared by the dev loader).
+- `js/mulermoc-nom-record-59.js` — shared pure-JS structural rules
+  (`window.MulerRecord` + `module.exports`; v59.42).
+- `tools/muler-harness/validate-molecule.js` — pure-Node CLI over the shared
+  module for one file or a folder (no npm dependency; later shared by the dev
+  loader); the browser JSON sandbox uses the same module.
 
 **No v2 → v3 normalizer (owner 2026-12-22).** There are no stored v2 JSON
 molecules; the JSON layer is a fresh v3 start and the v2 export is replaced

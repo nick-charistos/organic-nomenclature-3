@@ -1,6 +1,6 @@
 # MolWave molecule-data roadmap
 
-Status: planning — development mode is v59.41 (`?v=59.41`; committed 2026-12-22)
+Status: planning — development mode is v59.42 (`?v=59.42`; committed 2026-12-22)
 
 Progress: v59.23 exports engine-test molecules as JSON (`schemaVersion: 2`,
 flat legacy record + stamp — a **stopgap**) and stores the `unsupported` naming
@@ -14,10 +14,13 @@ C9 stem's final alpha before a vowel (`εννεάνιο`); v59.29 adds the ε+ι
 diaeresis (`εννεϊνόλη`, `εννεΐνιο`); v59.30 keeps the locant tasks required
 after the main chain is solved (chain→locants stay open); v59.41 ships schema v3
 (`molecules/schema.json`), two samples, the v3 JSON export (`fMolRecordV3`,
-single + bundle) and the pure-Node validator (`tools/muler-harness/validate-molecule.js`).
-The record **shape** is frozen at v3 (2026-11-26, below); the JSON layer is a
-fresh v3 start (no v2 normalizer; v59.23 `schemaVersion: 2` is retired). The
-per-file dev loader and the generated release bundle are not built yet.
+single + bundle) and the pure-Node validator (`tools/muler-harness/validate-molecule.js`);
+v59.42 removes the legacy JS export (Export JSON is the only export) and ships
+the dev JSON sandbox (M3: `#loadJsonBtn`, shared `MulerRecord` validation,
+engine comparison, discarding/promote to the session registry). The record
+**shape** is frozen at v3 (2026-11-26, below); the JSON layer is a fresh v3
+start (no v2 normalizer; v59.23 `schemaVersion: 2` is retired). The per-file
+dev loader and the generated release bundle are not built yet.
 
 Batch order (owner, 2026-11-26): **v59.24 ether naming (done) → v59.25 di/bis
 prefixes (done) → v59.26 audit + v3 decisions (done) → schema files + export +
@@ -470,7 +473,9 @@ the synthetic record validates without the post-2013 algorithm existing.
       stored v2 JSON; JSON is a fresh v3 start).
 - [x] Stamp `derived.engine` from `MULER_CORE_VERSION` and bundle metadata
       (`engine`, `generatedAt`, `count`) — v59.41.
-- [x] Keep legacy `.js` export temporarily for compatibility.
+- [x] ~~Keep legacy `.js` export temporarily for compatibility~~ — removed in
+      v59.42 (owner request: JSON is the only export; existing
+      `MULERMOC_*.js` files still load).
 - [x] Add “Export all” JSON bundle for corpus work (new session customs as a v3
       bundle; the 154 built-ins are M6).
 - [x] Use `<key>.json` filenames.
@@ -499,16 +504,25 @@ Already in the tree before v59.24: `mainChainPool` / `mainChainPool3D` with
 Acceptance: the engine's primary chain and a mirrored equivalent chain both
 solve the step, with consistent numbering; no probe assertion is weakened.
 
-### M3 — Sandbox JSON import (dev app)
+### M3 — Sandbox JSON import (dev app) — DONE (v59.42)
 
-- [ ] Dev-only “Load molecule JSON” picker.
-- [ ] Parse + schema validate + key-collision check.
-- [ ] Load into a temporary sandbox registry, not live data.
-- [ ] Run classification and naming; show formula, derived GR/EN names,
-      oracle/proposed comparison and errors.
-- [ ] Discard or promote to the live/incoming set.
+- [x] Dev-only “Load molecule JSON” picker (`#loadJsonBtn`, upload icon;
+  `fMolJsonSandboxPick` / `fMolJsonSandboxFilePicked`).
+- [x] Parse + schema validate + key-collision check (shared
+  `js/mulermoc-nom-record-59.js` `MulerRecord.inspectPayload`; collisions
+  against live `nameExamples` and the sandbox are rejected).
+- [x] Load into a temporary sandbox registry (`window.MulerJsonSandbox`), not
+  live data.
+- [x] Run classification and naming; show formula, derived GR/EN names,
+  oracle/proposed comparison and errors (engine pass on the condensed molfile
+  then restore the live selection; floating panel).
+- [x] Discard or promote to the live/incoming set (Promote adds a validated
+  record to `nameExamplesCustom`, marked new so Export JSON writes it; the
+  filesystem `incoming/` set remains a manual owner step).
 
-Acceptance: student JSON can be loaded without a reload and debugged immediately.
+Acceptance: a v3 record/bundle can be loaded without a reload and debugged
+immediately; verified headlessly (sample load, duplicate/live-key collision,
+invalid JSON, synthetic promote → Export JSON → validator).
 
 ### M4 — Shared validator
 
@@ -516,7 +530,9 @@ Acceptance: student JSON can be loaded without a reload and debugged immediately
       duplicate keys, molfile parse, atom/bond/valence, chains, formula,
       ethers, `reference` vs `derived.chains[0]` at the same engine stamp) —
       v59.41, `tools/muler-harness/validate-molecule.js` (skeleton landed with
-      M2; no npm dependency).
+      M2; no npm dependency); v59.42 moved the rule set to the shared
+      `js/mulermoc-nom-record-59.js` used by both the CLI and the browser
+      sandbox.
 - [ ] Playwright naming audit that regenerates `derived` and reports diffs;
       `--bless` updates `reference` with a history entry. This is separate
       because naming needs the JSME applet.
@@ -646,8 +662,9 @@ Drupal build; no runtime corpus network dependency.
    carbons and P-41 seniority, `naming.rule`/`naming.engine` are written, and
    the decisions above are recorded in `docs/SCHEMA-V3-PLAN.md`.
 4. v59.41 — schema files + v3 export + structural validator (M1/M2/M4
-   skeleton) — **done**; normalizer dropped (fresh v3 start).
+   skeleton) — **done**; normalizer dropped (fresh v3 start). v59.42 — JSON-only
+   export + M3 sandbox JSON import — **done**.
 5. Quiz multi-chain (M2b) — verification only (pool matching already shipped),
    then the post-2013 algorithm as population.
-6. Only then the Playwright naming audit, the 154-molecule migration and the
-   release generator.
+6. Only then the Playwright naming audit, the per-file dev loader (M5), the
+   154-molecule migration (M6) and the release generator (M7).

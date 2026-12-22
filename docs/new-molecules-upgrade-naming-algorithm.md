@@ -1,6 +1,6 @@
 # New molecules → upgrading the naming algorithm
 
-> **Current tree:** v59.41 (`mulermoc-nom-59.html`, `?v=59.41`). This plan covers
+> **Current tree:** v59.42 (`mulermoc-nom-59.html`, `?v=59.42`). This plan covers
 > the authoring→engine feedback loop introduced in v59.23 and the order in which
 > the remaining naming-scope gaps should be closed.
 
@@ -26,10 +26,12 @@ The accepted record is the test fixture: draw → Submit → Accept → save/exp
 `derived` block; see `molecules/schema.json`, `docs/SCHEMA-V3-PLAN.md` and
 `docs/MOLECULE-DATA-ROADMAP.md`; validate with
 `node tools/muler-harness/validate-molecule.js <file>`); v2 is retired (no
-v2 normalizer), and the legacy `MULERMOC_*.js` save still works with the
-current script loader. Either way the molecule sits in the menu with its
-formula, and its record says exactly which guard rejected it and which
-atoms/groups triggered it.
+v2 normalizer). The legacy JS export was removed in v59.42 — Export JSON is
+the only export (existing `MULERMOC_*.js` files still load); the dev
+**Load molecule JSON** sandbox (`#loadJsonBtn`) validates and inspects a v3
+file, and can Promote it to the session custom registry. Either way the
+molecule sits in the menu with its formula, and its record says exactly which
+guard rejected it and which atoms/groups triggered it.
 
 ## 2. What used to block (the 18 decline guards)
 
@@ -158,11 +160,12 @@ guard line numbers. `frame` keeps the full stack line (with the asset version).
    the reason, the guard line and the offending atoms/bonds.
 3. **Accept** — stored in the session with `naming` populated. Test molecules
    do not need a 3D model; the 3D gate is bypassed for them.
-4. **Export JSON** for handoff/archival (`<key>.json`, or a JSON bundle for
-   several). The legacy **Save new molecules** action still writes
-   `MULERMOC_*.js` for the current script loader.
-5. For the legacy JS path: drop the file next to the data file and register
-   `<script src="js/MULERMOC_<name>_data.js?v=59.NN"></script>`.
+4. **Export JSON** for handoff/archival (schema v3 `<key>.json`, or a JSON
+   bundle for several). This is the only export since v59.42.
+5. To debug an incoming JSON in the dev app, press **Load molecule JSON**
+   (`#loadJsonBtn`): it validates, runs the engine, shows stored-vs-engine
+   names, and can Promote to the session registry or Discard. Old
+   `MULERMOC_*.js` files still load if already registered.
 6. The molecule appears in the menu (formula label) and can be re-selected
    while the engine is being extended.
 7. When the engine learns the case, re-open **Edit** → Submit → Update. A named
