@@ -1,69 +1,34 @@
-# Session notes — 2026-12-22 (resume point for next session, other machine)
+# Session notes — 2026-12-26 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-22 — **v59.48 committed &
-> pushed** (`d57924a`, `origin/main` matches; `?v=59.48`). Done in the batch:
-> title-bar Load/Export JSON icons (up-arrow `loadMolecule` + 20px molecule
-> buttons); M2b mirrored-chain probe; M4 naming audit (`audit-naming.js --bless`,
-> `reference.history`); M5 dev per-file loader (`js/mulermoc-nom-loader-59.js`,
-> `/api/molecules`, `MulerDataReady`, `menuIndex`, bundled fallback); M6 154
-> built-ins migrated to `molecules/builtin/*.json` (audit + validator 154/154,
-> menu/probe parity); v59.47 inline-3D custom JSON fix (`fInitData` respects
-> `sdf3D`); v59.48 Arial override for 2D SVG labels in Firefox. **Next:** M7
-> release generator (generated bundles/menu index/thumbs); post-2013 later.
-> **From home:** `git pull`; `node tools\muler-harness\server.js 8901`;
-> `http://localhost:8901/mulermoc-nom-59.html?lang=gr` (dev loader mode
-> `files` with `/api/molecules`, bundled fallback otherwise). Local-only note:
-> two user custom JSONs (`custom_3_4_dimethylnonane`,
-> `custom_3_5_7_trimethylundecane`) are staged in the work index but **not**
-> committed/pushed; re-add or drop them on the other machine. **v59.42
-> committed** (`b22dfeb`): JSON-only export + M3 dev JSON sandbox, shared
-> `MulerRecord`; **v59.41** (`4356bab`) schema v3 + samples + validator;
-> baseline commit `6d72268` (`probe-name-baseline.js` + `name-baseline.json`).
-> **v59.40 committed** (`?v=59.40`): a solved
-> substituent keeps its 3D green in presentation quiz mode —
-> `fMulerSelectPushState` no longer erases the 3D paint on a target-less
-> classic/solved display, and `fMulerPresentSolved3DFlush` (called from the new
-> `javascript "fMulerAfter3DLoad()"` tail of the load script) re-asserts the
-> component after the SDF load clears. **v59.39 committed** skeletal-with-CHn
-> labels keep the C glyph on the atom, terminal `H₃C` flip; **v59.38**
-> condensed vertical CHn alignment; **v59.37** present pick
-> mode only with a live quiz target (no crosshair/picks on solved views);
-> **v59.36** new default scenario (old stored scenarios removed);
-> **v59.33–35** quiz tag alignment + locant companions.
-> Earlier:
-> **v59.33** aligns the drawer's main-chain and locant quiz tags into one
-> chain-driven block (`fScenarioQuizAlignChainLocants`) — the chain tag requires
-> every capable locant, deselecting it frees them all, and locant tags are
-> mirrors that never toggle on their own; stored locant-only sets are repaired
-> upward in the drawer render and at runtime. **v59.34** stops a saturated
-> bond-type label (“-αν-”) from linking to a locant. **v59.35** resolves a
-> bond-type companion from the rendered name by the bond's chain locants
-> (`fBondLocantCompanion`), so “-ιν-” links to “4-” in both the Greek
-> (`compNumber1`) and English (`compBondPos`) layouts.
-> Earlier in the same working history: **v59.30** solving
-> the main chain auto-solves the locants
-> (`fMulerQuizSyncChainLocants`; white, interactive); **v59.31** locant
-> selection UX — a locant click shows numbers only (no atom/bond paint, also
-> in authoring), a name component with a locant adds the numbering + a green
-> companion outline on the locant box (free authoring always; selection/Present
-> only when the component and its locant are solved/open), and solving a
-> component shows numbering only when the chain/locants are open; **v59.32**
-> fixes the companion mapping for split branches and second multiple-bond
-> labels (`compBranchSub1` → `compNumber2`, `compBondType2` → `compEndNumber`),
-> colours the numbering with the locant emphasis (dark `#193F8F` for the
-> companion locant, light `#9ac1ed` for the rest), keeps it across selection
-> repaints, clears it on deselect under an armed viewer, and links the FG
-> suffix to its per-molecule locant (`fSuffixCompanionMode`).
-> **Next: schema v3 freeze** — `molecules/schema.json` + samples (incl. the
-> synthetic `iupac-2013` record), v3 export, v2→v3 normalizer, Node structural
-> validator; then quiz multi-chain verification. Plan:
-> `docs/SCHEMA-V3-PLAN.md`.
-> **Open for the owner:** confirm the C9 alkene form (`εννεένιο` vs
-> `εννεαένιο`); C9+ branch naming gaps (`EN_SUB_GR` has no nonyl,
-> `fDescribeCarbonBranches` caps branches at C8). See the dated entries below.
-> **Schema freeze plan (resume from home):** `docs/SCHEMA-V3-PLAN.md` — record
-> shape, schema.json/samples, v3 export, v2 → v3 normalizer, validator checks,
-> open questions.
+> **Resume pointer (cross-machine):** 2026-12-26 — **M7 committed** (live app
+> v59.48 `d57924a`; closed static build added on top). New:
+> `tools/muler-harness/build-release.js` generates the closed static build for
+> the current 154-molecule corpus — `js/molecules-60.js`, `js/menu-index-60.js`,
+> `js/menu-thumbs-60.js`, `molecules/index.json`, `mulermoc-nom-60.html` (closed
+> entry: no dev loader/record script, no molecule JSON fetch; GitHub Pages
+> static target, Drupal later). Release stamp `60-59.42-66f3f4b6`; `--check`
+> guards stale/missing outputs. The two draft customs moved from `builtin/` to
+> `molecules/incoming/` (not live; name baseline back to 154 / 0 diffs).
+> **Next:** M8 corpus loop (incoming → validate → promote → naming regression),
+> M9 closed menu (formula/name/skeletal display modes, search UI, grouping,
+> remove dev UI from the closed build), then v60 freeze. Regenerate with
+> `node tools\muler-harness\build-release.js` after every corpus/naming change.
+> **Commands:** `node tools\muler-harness\server.js 8901`;
+> `http://localhost:8901/mulermoc-nom-60.html?lang=gr` (closed build) or
+> `mulermoc-nom-59.html?lang=gr` (dev, files mode via `/api/molecules`).
+> **M7 checks:** validator 154/154; `build-release.js --check` OK;
+> `probe-name-baseline` 154 / 0 diffs (1 pre-existing enCommon warning);
+> `probe-final` green; closed page headless — 154 records/MOL2D/menuIndex/menu
+> rows, loader/record absent, 153 thumbs (methane formula-only), `?mol=butane`
+> → βουτάνιο with 3D atoms 14, no page errors.
+> **Committed earlier:** v59.48 `d57924a` (loader, 154 built-ins, Arial, inline
+> 3D), v59.42 `b22dfeb` (JSON-only export + sandbox), v59.41 `4356bab` (schema
+> v3 + samples + validator), baseline `6d72268`, v59.40 `3f023d6` (Present 3D
+> green), v59.36–39 (default scenario, pick gate, CHn labels).
+> **Open for the owner:** C9 alkene form (`εννεένιο` vs `εννεαένιο`); C9+
+> branch naming gaps (`EN_SUB_GR` has no nonyl, `fDescribeCarbonBranches` caps
+> branches at C8). See the dated entries below.
+>
 > **154 molecules** (141 + 6 branched alkanes + 7 Anastasia student molecules, v59.17); every stored form uses one
 > frame (heavy 1.17, H 0.78). **Design rule: expanded = condensed + H** — the
 > expanded form is derived from the condensed molfile and keeps its heavy atom
@@ -1265,3 +1230,16 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Bug report: two custom v3 JSON files placed in `molecules/builtin/` loaded with the dev loader, but JSmol showed `unrecognized file format for .../mols/nomeclature-moc2/custom_3_4_dimethylnonane_3D.sdf`. Cause: `fInitData()` unconditionally set `file3D = "mols/nomeclature-moc2/<key>_3D.sdf"` for every `nameExamples` key, overriding custom records' inline `sdf3D` (their `threeD.mol` holds the full SDF text and no `file` path); `fLoadMol3D()` prefers `file3D` over inline. Fix: only set the legacy default path when both `file3D` and `sdf3D` are absent. `?v=59.47` (16 refs). Verified headlessly: both custom JSONs load files mode (`loaded: 156` incl. the two customs), `file3D: null`, inline SDF used, 3D analysis fresh (35 and 44 atoms), no page/console errors; migrated `ethyl_isopropyl_ether` + `methane` keep `file3D` paths and load.
 * Bug report: 2D labels render Times New Roman in Firefox locally while Brave shows Arial. Cause: JSME SVG `<text>` carries `font-family="Helvetica"`; Windows Brave/Chrome alias Helvetica→Arial, Firefox falls back to serif. Fix: CSS override in `css/jsme-nick-59.css` for `#jsmeNomeclatureSVG text` and `tspan` → `Arial, Helvetica, sans-serif !important`. `?v=59.48` (16 refs). Verified computed style in headless Chrome: Arial stack on both text and tspan (attribute remains Helvetica).
 * Docs sync: AGENTS invariants (inline 3D vs path; 2D fonts), CHANGELOG v59.47/v59.48 bullets + ?v=59.48, SESSION-NOTES pointer + this entry, roadmap status/README/harness banners to v59.48. Uncommitted tree still contains the full v59.44–v59.48 batch (loader, 154 builtin JSONs, migrate/audit tools, schema/samples, docs).
+
+## 2026-12-26 - M7 release generator + closed static build
+* Owner: Drupal is far off; add a closed static GitHub Pages build now. Roadmap closed-release wording updated: near-term target is the standalone static closed page in this repo (relative URLs, synchronous script globals, no molecule fetch); Drupal embedding stays the later host.
+* Moved the two untracked draft customs (custom_3_4_dimethylnonane, custom_3_5_7_trimethylundecane) from `molecules/builtin/` to `molecules/incoming/` (not live; draft status, author empty); `probe-name-baseline` is back to 154 compared / 0 diffs.
+* Added `tools/muler-harness/build-release.js` (headless Chrome): validates `molecules/builtin/` (154/154 with `MulerRecord`), runs the real engine on condensed for menu names/classification, renders the stored skeletal MOL with JSME/MuSVG into tight 80px-high SVG thumbs, writes:
+  - `js/molecules-60.js` — live-shape records (`fV3ToLive`), no `derived`, 3D lazily via `file3D` paths (inline sdf3D kept only if no path), `window.MOL2D`; 1068 KB / 66 KB gz;
+  - `js/menu-index-60.js` — 154 menu entries (gr/en school+systematic, PIN when oracle has it, classification, carbonCount, formula, Hill, aliases, normalized search + Greek→Latin transliteration, thumbRef); 127 KB / 14 KB gz;
+  - `js/menu-thumbs-60.js` — 153 skeletal SVG thumbnails (methane formula-only), lazy chunk; 207 KB / 19 KB gz;
+  - `molecules/index.json` — manifest (static dev/M5 fallback; 7 KB / 1 KB gz);
+  - `mulermoc-nom-60.html` — closed entry generated from the v59 page: data/record/loader script tags replaced by the generated bundle + menu index, lazy thumbs loader after `load`, generated refs `?v=60-59.42-66f3f4b6`; 18 KB / 5 KB gz.
+* Build stamp `MULER_RELEASE`/`MULER_RELEASE_THUMBS` = {format, schemaVersion:3, dataVersion:"60-59.42-66f3f4b6", engine:"v59.42", generatedAt, count:154}. `build-release.js --check` fails when outputs are missing or stamped by an older core.
+* Verified headlessly: closed page loads with 154 records/MOL2D/menuIndex/menu rows, loader+record absent, 153 thumbs, 0 page errors; only JSON request is the default scenario preload; `?mol=butane` selects and names βουτάνιο (`file3D` path, 3D atoms 14). v59 dev page unaffected: `probe-name-baseline` 154/0 diffs, `probe-final` green, validator 154/154, `node --check` generator + generated scripts (index.json also enables the M5 loader on a static host).
+* Docs: roadmap status/closed-release/source layout/M7 ticks + M4 tick, CHANGELOG new [v60] M7 bullet, SESSION-NOTES pointer + this entry, AGENTS closed-build note, harness README tool entry, README closed-build note. Live version stays v59.48 (v59 page untouched); M8/M9 remain.

@@ -133,6 +133,19 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   `molecules/samples/` and on exported v3 JSON. Since v59.42 the rule set lives
   in `js/mulermoc-nom-record-59.js` (`window.MulerRecord`), shared with the dev
   JSON sandbox in the app.
+- `build-release.js [--check]` — M7 release generator (closed static build):
+  needs the harness server on `MULER_BASE`; validates `molecules/builtin/` with
+  `MulerRecord`, runs the engine in headless Chrome for menu names/
+  classification, renders stored skeletal MOLs with JSME/MuSVG into SVG thumbs
+  and writes `js/molecules-60.js` (live-shape records, no `derived`, lazy 3D
+  via `file3D`), `js/menu-index-60.js`, `js/menu-thumbs-60.js`,
+  `molecules/index.json` and the closed page `mulermoc-nom-60.html` (generated
+  from `mulermoc-nom-59.html`; no dev loader/record script). Prints raw + gzip
+  sizes and the thumbnail count (formula-only when no skeletal MOL). Every
+  generated script carries `MULER_RELEASE`/`MULER_RELEASE_THUMBS` with
+  `dataVersion: "60-<core>-<hash>"`; `--check` fails when outputs are missing or
+  stamped by an older core (run it before shipping/freezing).
+
 - `audit.js <port> <query|- > <width> <out>` — tooltip clip audit:
   measures every `[data-tooltip]` bubble against overflow ancestors and the
   viewport; prints TOTAL / SPILL count + offending entries.

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="el">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1V8NWYY46Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    gtag("config", "G-1V8NWYY46Y");
+  </script>
+
+<title>MolWave: Ονοματολογία Οργανικών Ενώσεων</title>
+
+  <link rel="stylesheet" href="css/jsme-nick-59.css?v=59.48" />
+  <link rel="stylesheet" href="css/mulermoc-nom-scenario-59.css?v=59.48" />
+
+  <script src="jsme/jsme.nocache.js"></script>
+  <script src="js/vendor/jquery/jquery-4.0.0.min.js"></script>
+  <script>
+    // JSmol library loads synchronously at parse time: Jmol.getApplet writes
+    // the applet HTML via document.write, which is only safe during parsing
+    // (a post-parse call wipes the page to just the applet table). The
+    // document.write warning in the console stays a warning; actual CDN
+    // failures are handled gracefully by the fail-closed JSmol wrappers.
+    (function () {
+      var mode = "cdn";
+      try {
+        var m = /[?&]libs=(local|cdn)\b/.exec(location.search);
+        if (m) mode = m[1];
+      } catch (e) { /* no location */ }
+      window.MULER_LIBS_MODE = mode;
+      var src = mode === "local"
+        ? "JSmol.min.js"
+        : "https://chemapps.stolaf.edu/jmol/jsmol/JSmol.min.js";
+      document.write('<script src="' + src + '"><\/script>');
+    })();
+  </script>
+  <script src="js/vendor/dompurify/dompurify-3.4.17.min.js"></script>
+
+  <script>
+    // S3: JSmol readiness flag for scenario deep links (?scenario&present).
+    // fScenarioBoot waits for this before applying the first step so the
+    // per-step camera is not lost on a cold applet; author mode is unaffected.
+    jmol_isReady = function (applet) {
+      try {
+        window.JSmolReadyFlag = true;
+      } catch (e) {
+        /* no window */
+      }
+    };
+    var JSmol_Applet = {
+      width: "100%",
+      height: "100%",
+      debug: false,
+      color: "#FFFFFF",
+      use: "HTML5",
+      j2sPath: window.MULER_LIBS_MODE === "local"
+        ? "j2s"
+        : "https://chemapps.stolaf.edu/jmol/jsmol/j2s",
+      serverURL: window.MULER_LIBS_MODE === "local"
+        ? ""
+        : "https://chemapps.stolaf.edu/jmol/jsmol/php/jsmol.php",
+      readyFunction: jmol_isReady,
+      disableJ2SLoadMonitor: true,
+      disableInitialConsole: true,
+    };
+  </script>
+</head>
+
+<body>
+
+  <header><div class="molwaveLogo" role="heading" aria-level="1"><a href="index.html" title="Αρχική σελίδα" aria-label="Αρχική σελίδα"><span class="molwaveLogoMain"><span>Mol</span><span>Wave</span></span> <span class="molwaveLogoSeparator"> &bull; </span> <span class="molwaveLogoSub">Organic Nomenclature</span></a></div><div  class="langSwitchContainer" ><div id="langSwitch" role="group" aria-label="Γλώσσα / Language"><button type="button" class="langButtonClass" data-lang="gr" aria-pressed="false" data-tooltip="Ελληνικά" aria-label="Ελληνικά">GR</button><button type="button" class="langButtonClass" data-lang="en" aria-pressed="false" data-tooltip="English" aria-label="English">EN</button></div></div></header>
+
+  <div id="pageContainer">
+    <div id="devNotice" role="note"><span id="devNoticeText">Υπό ανάπτυξη — πιθανά λάθη στην ονοματολογία.</span><button id="devNoticeClose" type="button" aria-label="Απόκρυψη ειδοποίησης" data-tooltip="Απόκρυψη ειδοποίησης">✕</button></div>
+    <h1 id="pageTitle"></h1>
+    <div id="authorLayout">
+      <div id="mainAppContainer">
+        <div class="mainApp3Columns">
+          <!-- left column: MENU -->
+          <div id="menuCol" class="VFlex">
+            <div id="menuDrawer" class="menu-open">
+              <div id="nomeclature2Menu"></div>
+            </div>
+          </div>
+
+          <!-- middle column -->
+          <div id="viewerCol" class="VFlex">
+            <div class="panelTitle">
+              <div id="viewerVisBtns"></div>
+              <span>Μόριο</span>
+              <div id="viewerSettingsBtnDiv"></div>
+
+              <div id="viewerSettingsPanel">
+                <div class="settingTitle">Ρυθμίσεις</div>
+                <!-- radioChainMode retired 2026-11-11 (v55): chain-mode row hidden from settings;
+                     engine still honors mainChainMode ('data' path intact), steps still capture/apply it,
+                     default stays algorithmic. Restore this block to bring the UI back. -->
+                <!--
+                <div id="radioChainMode" class="settingRow">
+                  <div class="settingLabel" data-lang="chainCalc">Υπολογισμός κύριας αλυσίδας:</div>
+                  <div class="radioGroupContainer HFlex" style="align-items: center; gap: 0">
+                    <div class="radioCheckContainer unselectedRadio">
+                      Από δεδομένα<span class="radioCheck"></span>
+                    </div>
+                    <div class="radioCheckContainer selectedRadio">
+                      Αλγοριθμικά<span class="radioCheck"></span>
+                    </div>
+                  </div>
+                </div>
+                -->
+                <div id="originalJSME" class="settingRow">
+                  <div class="settingLabel" data-lang="showOrig2D">
+                    Σχεδίαση και προσθήκη μορίων:
+                  </div>
+                  <div id="originalJSMECheck" class="checkBoxContainer selectedCheck">
+                    &nbsp;<span class="checkBox"></span>
+                  </div>
+                </div>
+                <div id="allowSelectSetting" class="settingRow">
+                  <div class="settingLabel" data-lang="allowSelect">
+                    Επιλογή ατόμων και δεσμών:
+                  </div>
+                  <div id="allowSelectCheck" class="checkBoxContainer selectedCheck">
+                    &nbsp;<span class="checkBox"></span>
+                  </div>
+                </div>
+
+                <div id="autoLinearize" class="settingRow">
+                  <div class="settingLabel" id="autoLinearizeLabel" data-lang="autoLinearize">
+                    Αυτόματη γραμμικοποίηση νέων μορίων:
+                  </div>
+                  <div id="autoLinearizeCheck" class="checkBoxContainer selectedCheck">
+                    &nbsp;<span class="checkBox"></span>
+                  </div>
+                </div>
+
+                <div id="highlightNumberingSetting" class="settingRow">
+                  <div class="settingLabel" data-lang="hlAtoms">
+                    Επισήμανση ατόμων κατά την αρίθμηση:
+                  </div>
+                  <div id="highlightNumberingCheck" class="checkBoxContainer selectedCheck">
+                    &nbsp;<span class="checkBox"></span>
+                  </div>
+                </div>
+                <div id="highlightNumberingBondsSetting" class="settingRow">
+                  <div class="settingLabel" data-lang="hlBonds">
+                    Επισήμανση δεσμών κατά την αρίθμηση:
+                  </div>
+                  <div id="highlightNumberingBondsCheck" class="checkBoxContainer selectedCheck">
+                    &nbsp;<span class="checkBox"></span>
+                  </div>
+                </div>
+                <div id="bondAtomsSetting" class="settingRow">
+                  <div class="settingLabel" data-lang="hlBondAtoms">
+                    Επισήμανση ατόμων δεσμών:
+                  </div>
+                  <div id="bondAtomsCheck" class="checkBoxContainer selectedCheck">
+                    &nbsp;<span class="checkBox"></span>
+                  </div>
+                </div>
+                <div id="atomColorModeRow" class="settingRow">
+                  <div class="settingLabel" data-lang="atomColor2D">Χρωματισμός ατόμων 2D:</div>
+                  <div id="svgAtomColorCheck" class="checkBoxContainer selectedCheck">
+                    &nbsp;<span class="checkBox"></span>
+                  </div>
+                  <div id="atomColorMode" class="HFlex" style="align-items: center">
+                    <div class="radioCheckContainer atomColorModeRadio selectedRadio" data-color-mode="atom">
+                      Κατά άτομο<span class="radioCheck"></span>
+                    </div>
+                    <div class="radioCheckContainer atomColorModeRadio unselectedRadio" data-color-mode="group">
+                      Κατά ομάδα<span class="radioCheck"></span>
+                    </div>
+                  </div>
+                </div>
+                <div id="viewerMaxHeightSetting" class="settingRow">
+                  <div class="settingLabel" data-lang="maxHeight1">Όριο ύψους μεμονωμένου viewer:</div>
+                  <input id="viewerMaxHeightRange" class="viewerHeightRange" type="range" min="150" max="1000" step="10"
+                    value="150" />
+                  <span id="viewerMaxHeightVal" class="viewerHeightVal"></span>
+                </div>
+                <div id="viewerBothHeightSetting" class="settingRow">
+                  <div class="settingLabel" data-lang="bothHeight">Ύψος δύο viewers (σύνολο):</div>
+                  <input id="viewerBothHeightRange" class="viewerHeightRange" type="range" min="300" max="1000"
+                    step="10" value="300" />
+                  <span id="viewerBothHeightVal" class="viewerHeightVal"></span>
+                </div>
+              </div>
+            </div>
+
+            <!--JSME 2D -->
+            <div id="jsmeNomeclatureDIV">
+              <!-- ORGNL retired 2026-11-02 (v54 Stage 1): single-applet depict+toggle covers edit/draw; restore if needed.
+              <div id="jsmeNomeclatureORGNL" class="hide"></div>
+              -->
+              <div id="jsmeNomeclature" class="hide"></div>
+              <div id="jsmeEditDraft" class="hide"></div>
+              <div id="jsmeNomeclatureSVG"></div>
+              <div id="view2DTools" class="HFlex">
+                <label id="zigzagCheck" class="viewerToolBtn toolToggle hide" data-tooltip="Σύμβολα CHn" aria-label="Σύμβολα CHn">
+                  <input type="checkbox" autocomplete="off" aria-label="Σύμβολα CHn" />
+                  <span data-icon="viewCondensed" aria-hidden="true"></span>
+                </label>
+                <div id="mode2DControl" class="iconSelectControl">
+                  <button type="button" id="mode2DButton" class="viewerToolBtn iconSelectButton" data-tooltip="Αναπαράσταση 2D" aria-label="Αναπαράσταση 2D" aria-expanded="false" aria-controls="mode2DMenu">
+                    <span id="mode2DIcon" class="mode2DIcon" aria-hidden="true"></span>
+                    <span class="iconSelectCaret" aria-hidden="true"></span>
+                  </button>
+                  <div id="mode2DMenu" class="iconSelectMenu hide" role="group" aria-label="Αναπαράσταση 2D">
+                    <label class="mode2DOption iconSelectOption">
+                      <input type="radio" name="mode2D" value="condensed" checked />
+                      <span class="iconSelectOptionIcon" aria-hidden="true"></span>
+                      <span class="iconSelectOptionLabel">Συνεπτυγμένος</span>
+                    </label>
+                    <label class="mode2DOption iconSelectOption">
+                      <input type="radio" name="mode2D" value="expanded" />
+                      <span class="iconSelectOptionIcon" aria-hidden="true"></span>
+                      <span class="iconSelectOptionLabel">Ανεπτυγμένος</span>
+                    </label>
+                    <label class="mode2DOption iconSelectOption">
+                      <input type="radio" name="mode2D" value="skeletal" />
+                      <span class="iconSelectOptionIcon" aria-hidden="true"></span>
+                      <span class="iconSelectOptionLabel">Σκελετικός</span>
+                    </label>
+                  </div>
+                </div>
+                <button id="zoomOutBtn" class="viewerToolBtn" onclick="fZoom2D(-1)" data-tooltip="Σμίκρυνση 2D">
+                  <span class="zoomIcon" data-icon="zoomOut"></span>
+                </button>
+                <button id="zoomInBtn" class="viewerToolBtn" onclick="fZoom2D(1)" data-tooltip="Μεγέθυνση 2D">
+                  <span class="zoomIcon" data-icon="zoomIn"></span>
+                </button>
+                <div id="save2DBtn" class="viewerToolBtn" onclick="fSave2DPng()" data-tooltip="Αποθήκευση εικόνας 2D">
+                  <span class="saveImgIcon" data-icon="saveImage"></span>
+                </div>
+              </div>
+            </div>
+            <div id="viewerSplit" class="viewerSplit hide" role="separator" aria-orientation="horizontal" aria-label="Αλλαγή ύψους viewers" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50" tabindex="0"></div>
+
+            <div id="view3DHost" class="viewerHost">
+              <div id="nomeclature3D" class="JmolContainer">
+                <script>
+                  jmolAppletNomeclature = Jmol.getApplet(
+                    "jmolAppletNomeclature",
+                    JSmol_Applet,
+                  );
+                  Jmol.script(jmolAppletNomeclature, "frank off");
+                </script>
+              </div>
+              <div id="view3DTools" class="HFlex">
+                <div id="style3DControl" class="iconSelectControl">
+                  <button type="button" id="style3DButton" class="viewerToolBtn iconSelectButton" data-tooltip="Στυλ 3D" aria-label="Στυλ 3D" aria-expanded="false" aria-controls="style3DMenu">
+                    <span id="style3DIcon" class="style3DIcon" aria-hidden="true"></span>
+                    <span class="iconSelectCaret" aria-hidden="true"></span>
+                  </button>
+                  <div id="style3DMenu" class="iconSelectMenu hide" role="group" aria-label="Στυλ 3D">
+                    <!-- three radio rows (icon + label) injected by fStyle3DInit -->
+                  </div>
+                </div>
+                <label id="hydrogensCheck" class="viewerToolBtn toolToggle" data-tooltip="Υδρογόνα C-H" aria-label="Υδρογόνα C-H">
+                  <input type="checkbox" checked autocomplete="off" aria-label="Υδρογόνα C-H" />
+                  <span data-icon="hydrogens3D" aria-hidden="true"></span>
+                </label>
+                <label id="atomSymbolsCheck" class="viewerToolBtn toolToggle" data-tooltip="Σύμβολα ατόμων" aria-label="Σύμβολα ατόμων">
+                  <input type="checkbox" checked autocomplete="off" aria-label="Σύμβολα ατόμων" />
+                  <span data-icon="atomSymbols" aria-hidden="true"></span>
+                </label>
+                <button id="rotate3DBtn" class="viewerToolBtn" onclick="fToggleRotate3D()" data-tooltip="Περιστροφή 3D" aria-label="Περιστροφή 3D" aria-pressed="false">
+                  <span class="rotateIcon" data-icon="rotate3D"></span>
+                </button>
+                <button id="zoomOut3DBtn" class="viewerToolBtn" onclick="fZoom3D(-1)" data-tooltip="Σμίκρυνση 3D">
+                  <span class="zoomIcon" data-icon="zoomOut"></span>
+                </button>
+                <button id="zoomIn3DBtn" class="viewerToolBtn" onclick="fZoom3D(1)" data-tooltip="Μεγέθυνση 3D">
+                  <span class="zoomIcon" data-icon="zoomIn"></span>
+                </button>
+                <div id="save3DBtn" class="viewerToolBtn" onclick="fSaveJmolPng()" data-tooltip="Αποθήκευση εικόνας 3D">
+                  <span class="saveImgIcon" data-icon="saveImage"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- right column -->
+          <div id="analysisCol" class="VFlex">
+            <div>
+              <div id="nameAnalysisContainer">
+                <div id="ruleTheory"></div>
+                <div id="nameAnalysis"></div>
+              </div>
+              <div id="nameAnalysisExplain"></div>
+              <div id="ruleTheoryContainer"></div>
+            </div>
+          </div>
+
+          <!-- debug -->
+          <!-- <div id="debug" style="max-height: 600px; overflow: auto;"></div> -->
+        </div>
+      </div>
+      <button id="scScrollLeft" data-tooltip="Κύλιση αριστερά">‹</button>
+      <button id="scScrollRight" data-tooltip="Κύλιση δεξιά">›</button>
+    </div>
+
+   <footer>
+    <div id="creditsUs"></div>
+    </footer>
+  </div>
+
+  <script src="js/molecules-60.js?v=60-59.42-66f3f4b6"></script>
+<script src="js/menu-index-60.js?v=60-59.42-66f3f4b6"></script>
+  <!-- Accepted custom molecules (v54 Stage 2): save one MULERMOC_<name>_data.js
+       per molecule from Ρυθμίσεις → Προσαρμοσμένα μόρια. Drop collected
+       files next to the data file and register each one, e.g.:
+       <script src="js/MULERMOC_dimethyl_ether_data.js?v=59.48"></script> -->
+  <script src="js/ui-icons.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-tooltip-59.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-core-59.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-molview-59.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-teaching-59.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-note-59.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-scenario-59.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-iupac-59.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-lang-59.js?v=59.48"></script>
+  <script src="js/mulermoc-nom-name-en-59.js?v=59.48"></script>
+  <script>
+    window.JSApplet = window.JSApplet || {};
+  </script>
+  <script src="jsme/96E40B969193BD74B8A621486920E79C.cache.js"></script>
+
+  <script>
+    function fDismissRotatePrompt() {
+      var el = document.getElementById("rotatePrompt");
+      if (el) el.style.display = "none";
+    }
+  </script>
+<script>
+  // M7 closed build: thumbnails are a lazy chunk (not part of boot).
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'js/menu-thumbs-60.js?v=60-59.42-66f3f4b6';
+    s.async = true;
+    document.body.appendChild(s);
+  });
+</script>
+
+</body>
+
+</html>

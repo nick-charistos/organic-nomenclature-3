@@ -4,6 +4,39 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 ---
 
+## [v60] (closed static release; in progress — M7 generated, M8/M9 pending)
+
+- **M7 release generator + closed static build (2026-12-26).** Added
+  `tools/muler-harness/build-release.js`: reads and validates
+  `molecules/builtin/*.json` (154) with `MulerRecord`, runs the naming engine
+  in headless Chrome for menu names/classification, renders the skeletal
+  thumbnails with JSME/MuSVG and writes the closed static release:
+  - `js/molecules-60.js` — 154 live-shape records, no `derived` block, chains
+    hydrated, 3D lazily from `file3D` paths (1068 KB raw / 66 KB gz);
+  - `js/menu-index-60.js` — one precomputed entry per molecule: GR school/
+    systematic, EN school/systematic/PIN (when known), classification, carbon
+    count, formula, Hill, aliases, normalized `search` with Greek→Latin
+    transliteration, `thumbRef` (127 KB / 14 KB gz);
+  - `js/menu-thumbs-60.js` — 153 skeletal SVG thumbnails (methane formula-only),
+    lazy chunk loaded after `load` (207 KB / 19 KB gz);
+  - `molecules/index.json` — manifest for static dev / M5 fallback (7 KB / 1 KB);
+  - `mulermoc-nom-60.html` — closed entry generated from the v59 page: the
+    bundled data file, `record` and `loader` script tags are replaced by the
+    generated bundle + menu index; generated URLs carry the data version
+    (`?v=60-59.42-66f3f4b6`). Relative paths so it works on GitHub Pages under
+    a repo subpath.
+  `MULER_RELEASE` stamp `{format, schemaVersion:3, dataVersion, engine,
+  generatedAt, count}` is in all three generated scripts; `--check` fails if
+  outputs are missing or stamped by an older core. Closed page verification:
+  154 records / `MOL2D` / `menuIndex` / menu rows, no dev loader (`MulerDataReady`
+  absent, boot direct), no JSON molecule requests (only the default scenario
+  preload), `?mol=butane` selects and names βουτάνιο with 3D atoms 14, no page
+  errors. The two draft customs moved from `molecules/builtin/` to
+  `molecules/incoming/` (drafts, not live; name baseline stays 154/0 diffs).
+  Roadmap M7 ticked + closed-release wording now targets GitHub Pages first
+  with Drupal later. `node --check` build-release + generated scripts,
+  `probe-name-baseline` 154/0 diffs, `probe-final` green.
+
 ## [v59] (2D data upgrade + UI polish; LIVE, `index.html` → v59)
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +

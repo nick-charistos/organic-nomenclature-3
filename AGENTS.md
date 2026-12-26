@@ -51,6 +51,29 @@ reports.
 - Shared (not forked): `js/ui-icons.js`, `js/vendor/`, `jsme/`; JSmol is CDN-loaded
 - Verification: `tools/muler-harness/`
 
+## Closed static build (M7; v60 pre-release)
+
+- Page: `mulermoc-nom-60.html` (generated from the v59 page; **do not hand-edit**
+  — regenerate). Loads only the generated data and index (no loader/record
+  script, no molecule JSON fetch; the default scenario preload is still fetched).
+- Generated files (all stamped `MULER_RELEASE`/`MULER_RELEASE_THUMBS` with
+  `dataVersion: "60-<core>-<hash>"`): `js/molecules-60.js` (live-shape records,
+  no `derived`, 3D lazy via `file3D`; `window.MOL2D` + `window.nameExamples`),
+  `js/menu-index-60.js` (`window.menuIndex`: names/classification/search/
+  thumbRef), `js/menu-thumbs-60.js` (`window.MenuThumbs60`, lazy chunk loaded
+  after `load`), `molecules/index.json` (manifest; also enables the M5 dev
+  loader on a static host).
+- Generator: `node tools/muler-harness/build-release.js` (headless Chrome +
+  server on 8901; validates `molecules/builtin/` with `MulerRecord`, engine
+  names via the real app, thumbs via JSME/MuSVG, prints raw+gzip sizes).
+  `--check` fails when outputs are missing or stamped by an older core. Re-run
+  after every corpus/naming change (M8) and before the v60 freeze.
+- Target: standalone static GitHub Pages build in this repo (relative URLs so
+  it works under `/organic-nomenclature-3/`); Drupal embedding is the later
+  host and the artifacts stay delivery-neutral. Draft/unevaluated molecules
+  live in `molecules/incoming/` (never served by the dev server, never read by
+  the generator).
+
 ## Versioning and forks
 
 - Bump `?v=59.NN` on every CSS/JS `<link>`/`<script>` reference in
