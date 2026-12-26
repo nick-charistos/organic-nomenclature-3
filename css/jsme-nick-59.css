@@ -3620,6 +3620,9 @@ color: var(--veryLightEarth);
 }
 
 #menuCol.collapsed #nomeclature2Menu .groupingMode,
+#menuCol.collapsed #nomeclature2Menu .menuDisplayMode,
+#menuCol.collapsed #nomeclature2Menu .menuSearchWrap,
+#menuCol.collapsed #nomeclature2Menu #menuNoResults,
 #menuCol.collapsed #nomeclature2Menu .menuNomeclature2Container,
 #menuCol.collapsed #nomeclature2Menu .panelTitle #scPickToggle {
   display: none;

@@ -66,7 +66,9 @@ and the MOL pipeline.
   Selected skeletal rows use a light-blue tint + 2px inset dark-blue border
   (dark text, dark counter) instead of the dark-blue fill, so bonds stay
   readable; switching display modes preserves the marked row and scroll
-  position (`fRestoreMenuSelection`). Search filters
+  position (`fRestoreMenuSelection`). Collapsing the menu hides the new
+  display-mode fieldset, search box and no-results line too (with the
+  grouping radios and list), keeping only the title rail. Search filters
   rows in place (accent-insensitive Greek, transliterated Latin queries,
   formula), hides empty groups, opens matching groups while typing, shows a
   no-results line and collapses groups again on clear; grouping radios and row
