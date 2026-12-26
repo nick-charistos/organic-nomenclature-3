@@ -1,22 +1,27 @@
 # Session notes — 2026-12-26 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-26 — **v59.49 + M9 menu work
-> committed** (M7 `5ab017a`; live app now v59.49). New in
-> this batch: closed-build menu — display modes (formula default / name /
-> skeletal thumbnails), in-place search (GR accent-insensitive, transliterated
-> Latin, formula), groups auto-open on search, dev UI hidden when
-> `MULER_RELEASE` is present (`body.mulerClosed`); `?v=59.49`; closed page
-> regenerated. **M7 (committed `5ab017a`):**
+> **Resume pointer (cross-machine):** 2026-12-26 — **v59.50 committed**
+> (C9 alkene `εννεαένιο` fix; M7 `5ab017a`; M9 menu
+> v59.49). New in
+> v59.50: core `v59.50` keeps the C9 stem alpha before the alkene `εν` part
+> (`1-εννεαένιο`); alkane `εννεάνιο`, alkyne `εννεΐνιο`, diene
+> `εννεαδιένιο` unchanged. Release regenerated as `60-59.50-e3f5da1c`
+> (engine v59.50). **M9 menu (v59.49):** closed-build menu — display modes
+> (formula default / name / skeletal thumbnails), in-place search (GR
+> accent-insensitive, transliterated Latin, formula), groups auto-open on
+> search, dev UI hidden when `MULER_RELEASE` is present (`body.mulerClosed`);
+> `?v=59.50`; closed page regenerated. **M7 (committed `5ab017a`):**
 > `tools/muler-harness/build-release.js` generates the closed static build for
 > the current 154-molecule corpus — `js/molecules-60.js`, `js/menu-index-60.js`,
 > `js/menu-thumbs-60.js`, `molecules/index.json`, `mulermoc-nom-60.html` (closed
 > entry: no dev loader/record script, no molecule JSON fetch; GitHub Pages
-> static target, Drupal later). Release stamp `60-59.42-66f3f4b6`; `--check`
-> guards stale/missing outputs. The two draft customs moved from `builtin/` to
+> static target, Drupal later). The two draft customs moved from `builtin/` to
 > `molecules/incoming/` (not live; name baseline back to 154 / 0 diffs).
-> **Next:** M8 corpus loop (incoming → validate → promote → naming regression),
-> M9 remainder (virtualized rows for ~1000, owner school-hardware timing),
-> then v60 freeze. Regenerate with
+> **Next:** **M8 is deferred (owner, 2026-12-26)** pending coordination with
+> students — do not start corpus batches; **cyclic/aromatic molecule support**
+> is a later owner discussion. Open options: M9 remainder (owner school-
+> hardware timing; virtualization only if the corpus grows) or a v60 freeze
+> with the current 154-molecule corpus as the owner directs. Regenerate with
 > `node tools\muler-harness\build-release.js` after every corpus/naming change.
 > **Commands:** `node tools\muler-harness\server.js 8901`;
 > `http://localhost:8901/mulermoc-nom-60.html?lang=gr` (closed build) or
@@ -30,10 +35,10 @@
 > 3D), v59.42 `b22dfeb` (JSON-only export + sandbox), v59.41 `4356bab` (schema
 > v3 + samples + validator), baseline `6d72268`, v59.40 `3f023d6` (Present 3D
 > green), v59.36–39 (default scenario, pick gate, CHn labels).
-> **Decided (2026-12-26):** C9 alkene form is `εννεαένιο` (owner; the engine
-> still emits `εννεένιο` — patch in the C9 naming batch). **Open for the
-> owner:** C9+ branch naming gaps (`EN_SUB_GR` has no nonyl,
-> `fDescribeCarbonBranches` caps branches at C8). See the dated entries below.
+> **Decided & implemented (v59.50):** C9 alkene form is `εννεαένιο`.
+> **Open for the owner:** C9+ branch naming gaps (`EN_SUB_GR` has no nonyl,
+> `fDescribeCarbonBranches` caps branches at C8); cyclic/aromatic molecule
+> scope (later discussion). See the dated entries below.
 >
 > **154 molecules** (141 + 6 branched alkanes + 7 Anastasia student molecules, v59.17); every stored form uses one
 > frame (heavy 1.17, H 0.78). **Design rule: expanded = condensed + H** — the
@@ -1261,5 +1266,15 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Follow-up tuning (same batch): name rows use the formula row CSS (1rem, #333 via inherit) and capitalize the leading letter unless the name starts with a locant digit (`fMenuCapName`). Skeletal thumbs were rebalanced: `build-release.js` now renders every thumb at a constant 0.5 px/viewBox-unit scale (previously each tight viewBox was normalized to 80px height, which blew small molecules up and shrank large ones), capped at 180x84; the menu's skeletal rows follow the intrinsic SVG size with auto rows (min-height 32px, max 92px with padding, 4px vertical padding), keeping the 56px->84px cap on `.menuLiThumb svg` and `menuSkeletal` on the container. Regenerated release (stamp still 60-59.42-66f3f4b6, 153/154 thumbs). Headless closed-page check: 154 rows, 153 SVGs 29-163px wide / 6-84px high, rows 32-92px, total list 9121px, 0 page errors. Thumbnails now have transparent backgrounds: `build-release.js` no longer emits the wrapper `<rect fill="#fff">` (inner JSME label masks inside `g` remain), plus `background: transparent` on `.menuLiThumb svg`; regenerated (menu-thumbs 195 KB / 18 KB gz). Verified hover row shows the row background behind the SVG (`rowBg` from CSS, `svgBg` transparent, root child is `g`), label masks intact, 0 page errors. Selected skeletal rows now override the dark-blue fill with `--veryLightBlue` + `box-shadow: inset 0 0 0 2px var(--darkBlue)`, `#333` text and dark-blue counter (hover keeps the same selected look); formula/name selected rows stay dark blue. Display-mode changes now capture/restore the selected row, group header and scroll via `fRestoreMenuSelection` so the highlight survives the rebuild. Headless check: pentane selected in formula (darkBlue) -> skeletal (lightBlue + inset border, scroll 2345 preserved) -> formula/name (darkBlue, selectedLi kept), 0 page errors. Collapsed menu (`#menuCol.collapsed`) now also hides `.menuDisplayMode`, `.menuSearchWrap` and `#menuNoResults`; closed-page check: expanded 10 visible controls, collapsed 0 visible controls in 40px rail, expand restores name mode + search query, 0 page errors.
 
 ## 2026-12-26 - owner decision: C9 alkene form = εννεαένιο
-* Owner chose εννεαένιο (over εννεένιο) for the Greek C9 alkene. Current engine (_joinEuphony in js/mulermoc-nom-core-59.js) still elides the C9 stem alpha before the εν part and emits εννεένιο; leave unchanged until the C9 naming batch (with MULER_CORE_VERSION bump + release regeneration), or patch separately. Alkane εννεάνιο, alkyne εννεΐνιο and diene εννεαδιένιο decisions unchanged.
-* No code change in this commit; recorded for M8.
+* Owner chose `εννεαένιο` (over `εννεένιο`) for the Greek C9 alkene. Implemented in v59.50 below; alkane `εννεάνιο`, alkyne `εννεΐνιο` and diene `εννεαδιένιο` stay unchanged.
+
+## 2026-12-26 - v59.50: C9 alkene form εννεαένιο (owner decision)
+* `_joinEuphony()` in `js/mulermoc-nom-core-59.js`: the Greek C9 elision (v59.28) now skips ε-initial parts, so the alkene keeps the alpha (`1-εννεαένιο`) while alkane (`εννεάνιο`), alkyne (`εννεΐνιο`) and diene (`εννεαδιένιο`) stay unchanged. `MULER_CORE_VERSION` bumped `v59.42` -> `v59.50`; `?v=59.50` on all 16 `mulermoc-nom-59.html` refs.
+* Release regenerated by `build-release.js`: `60-59.50-e3f5da1c` (154 molecules, engine v59.50); closed page refs updated; sizes unchanged (molecules 1068/66 KB, index 127/14 KB, thumbs 195/18 KB, index.json 7/1 KB, page 18/5 KB; 153/154 thumbs). Built-in records keep their stored `derived.engine: v59.42` (same output for the 154 corpus; no re-bless noise).
+* Verified: headless engine `fLoadMol2D` on generated chain molfiles -> non-1-ene `1-εννεαένιο` (EN non-1-ene), non-1-yne `1-εννεΐνιο`, nonane `εννεάνιο`, nona-1,3-diene `1,3-εννεαδιένιο`, octene `1-οκτένιο`; core reports v59.50. Validator 154/154 PASS (core v59.50); `build-release.js --check` OK (core v59.50); `probe-name-baseline` 154 compared / 0 diffs (1 pre-existing enCommon warning). node --check core. Committed.
+
+## 2026-12-26 - owner: M8 deferred for student coordination; cyclic/aromatic later
+* Owner: do not start M8 now — corpus batches and coverage-matrix freeze will be coordinated with students. Cyclic/aromatic molecule scope is a separate later discussion (current corpus/engine scope stays acyclic).
+* Docs updated: SESSION-NOTES pointer + this note + open-questions line; roadmap M8 deferred note + scope line; AGENTS guardrail; CHANGELOG [v60] heading. No code change in this docs step. v59.50 batch committed.
+atch still uncommitted.
+ommitted.

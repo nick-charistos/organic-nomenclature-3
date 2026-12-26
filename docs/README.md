@@ -1,6 +1,6 @@
 # Docs index
 
-Current tree is **v59** (`mulermoc-nom-59.html`, `?v=59.48`). This page separates
+Current tree is **v59** (`mulermoc-nom-59.html`, `?v=59.50`). This page separates
 current guidance from historical records.
 
 ## Current / source of truth
@@ -29,7 +29,8 @@ current guidance from historical records.
   `tools/muler-harness/build-release.js` and the generated closed static build
   (`mulermoc-nom-60.html` + `js/*-60.js`, `molecules/index.json`); v59.49 adds
   the menu display modes (formula/name/skeletal), in-place search and
-  closed-build dev-UI hiding (M9).
+  closed-build dev-UI hiding (M9); v59.50 changes the Greek C9 alkene to
+  `εννεαένιο` (`MULER_CORE_VERSION` v59.50, release `60-59.50-e3f5da1c`).
 - [SCHEMA-V3-PLAN.md](SCHEMA-V3-PLAN.md) — the v3 record contract (decisions
   locked in v59.26; M1+M2 implemented in v59.41): schema files, v3 export,
   validator checks, samples and open questions (no v2 normalizer).

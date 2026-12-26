@@ -95,7 +95,7 @@ let molTaxonomy = ""
 // Engine version stamp (v59.42). Written into decline diagnostics and the v3
 // record's `derived`/`naming` stamps so an audit knows which naming rules
 // produced the data. Keep in sync with the `?v=` refs in mulermoc-nom-59.html.
-var MULER_CORE_VERSION = "v59.42"
+var MULER_CORE_VERSION = "v59.50"
 function fMulerCoreVersion() { return MULER_CORE_VERSION }
 
 function fGetMoleculeClassification() {
@@ -4003,9 +4003,11 @@ function fGuessName(skipChainRecalc) {
         const lastCh = acc[acc.length - 1];
         const firstCh = part[0];
         // Greek elision (v59.28): the C9 stem εννεα drops its final alpha before
-        // a vowel-initial part (εννεάνιο, εννεένιο). When the join lands on the
-        // yne iota, Greek takes a diaeresis (v59.29): εννεϊνόλη, εννεΐνιο.
-        if (/εννε[αά]$/.test(acc) && _gkVowels.has(firstCh)) {
+        // a vowel-initial part (εννεάνιο). Owner decision 2026-12-26: the C9
+        // alkene keeps the alpha (εννεαένιο), so ε-initial parts are exempt.
+        // When the join lands on the yne iota, Greek takes a diaeresis (v59.29):
+        // εννεϊνόλη, εννεΐνιο.
+        if (/εννε[αά]$/.test(acc) && _gkVowels.has(firstCh) && !/[εέ]/.test(firstCh)) {
             var _tail = /^[ιί]/.test(part)
                 ? part.replace(/^ι/, "\u03ca").replace(/^ί/, "\u0390")
                 : part;

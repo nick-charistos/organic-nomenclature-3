@@ -4,7 +4,7 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 ---
 
-## [v60] (closed static release; in progress — M7 generated, M8/M9 pending)
+## [v60] (closed static release; in progress — M7/M9 done, M8 deferred for student coordination; cyclic/aromatic later)
 
 - **M7 release generator + closed static build (2026-12-26).** Added
   `tools/muler-harness/build-release.js`: reads and validates
@@ -35,17 +35,29 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
   `molecules/incoming/` (drafts, not live; name baseline stays 154/0 diffs).
   Roadmap M7 ticked + closed-release wording now targets GitHub Pages first
   with Drupal later. `node --check` build-release + generated scripts,
-  `probe-name-baseline` 154/0 diffs, `probe-final` green.
+  `probe-name-baseline` 154/0 diffs, `probe-final` green. Current generated
+  release after the v59.50 core bump: data version `60-59.50-e3f5da1c`
+  (engine `v59.50`).
 
 ## [v59] (2D data upgrade + UI polish; LIVE, `index.html` → v59)
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.49`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.50`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.49 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.50 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
+
+- **C9 alkene form `εννεαένιο` (v59.50, owner decision).** `_joinEuphony()`
+  in `js/mulermoc-nom-core-59.js` no longer elides the C9 stem's final alpha
+  before an ε-initial part, so non-1-ene is `1-εννεαένιο` (was `εννεένιο`);
+  alkane `εννεάνιο`, alkyne `εννεΐνιο`, diene `εννεαδιένιο` unchanged.
+  `MULER_CORE_VERSION` bumped to `v59.50`; `?v=59.50` on the v59 page and the
+  closed release regenerated as `60-59.50-e3f5da1c` (154 molecules, 153/154
+  thumbs). Verified with a headless engine run (`1-εννεαένιο`, `1-εννεΐνιο`,
+  `εννεάνιο`, `1,3-εννεαδιένιο`, `1-οκτένιο`), validator 154/154,
+  `build-release.js --check` OK, `probe-name-baseline` 154/0 diffs.
 
 - **Closed-build menu: display modes, search, dev-UI hiding (v59.49, M9).**
   `fInitNomeclatureMenu` now provides a display-mode fieldset (Τύπος / Όνομα /
@@ -269,7 +281,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.49`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.50`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`

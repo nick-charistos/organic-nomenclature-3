@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.49** (2026-12-26).
+`mulermoc-nom-59.html`. Current live version: **v59.50** (2026-12-26).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -73,6 +73,10 @@ reports.
   host and the artifacts stay delivery-neutral. Draft/unevaluated molecules
   live in `molecules/incoming/` (never served by the dev server, never read by
   the generator).
+- **M8 corpus expansion is deferred (owner, 2026-12-26)** pending coordination
+  with students; cyclic/aromatic molecule support is a later owner discussion
+  (current corpus/engine scope stays acyclic). Do not start M8 batches or
+  ring/aromatic work without an owner request.
 - Closed-build UI (M9, v59.49): when `MULER_RELEASE.format ===
   "mulermoc-release"` the body gets `mulerClosed`; CSS hides the dev controls
   (`#editMolBtn`, `#newMolBtn`, `#loadJsonBtn`, `#exportJsonBtn`,
