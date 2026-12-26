@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.48** (2026-12-22).
+`mulermoc-nom-59.html`. Current live version: **v59.49** (2026-12-26).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -73,6 +73,26 @@ reports.
   host and the artifacts stay delivery-neutral. Draft/unevaluated molecules
   live in `molecules/incoming/` (never served by the dev server, never read by
   the generator).
+- Closed-build UI (M9, v59.49): when `MULER_RELEASE.format ===
+  "mulermoc-release"` the body gets `mulerClosed`; CSS hides the dev controls
+  (`#editMolBtn`, `#newMolBtn`, `#loadJsonBtn`, `#exportJsonBtn`,
+  `#jsonSandboxPanel`, `#devNotice`). Do not re-show them in the closed page.
+- Menu (M9, v59.49, shared dev/closed): `moleculeMenuDisplay` = formula
+  (default) | name | skeletal and `moleculeMenuSearch` live in teaching-59
+  (`fInitNomeclatureMenu` + `fMenuApplySearch`). Rows carry `data-search` from
+  `menuIndex.search` (fallback from names/formula); name rows read
+  `menuIndex.names`; skeletal rows embed `MenuThumbs60` SVGs (lazy-loaded via
+  `fMenuEnsureThumbs`, formula fallback when a molecule has no skeletal form).
+  Menu name display capitalizes the first letter unless it starts with a locant
+  digit (`fMenuCapName`). Thumbnails are generated at a constant 0.5
+  px/viewBox-unit scale capped at 180×84 (`build-release.js`) so bond lengths
+  stay comparable across molecules; skeletal rows follow the intrinsic SVG size
+  (`menuSkeletal`, auto row 32–92px) — do not normalize each thumb to a fixed
+  height again.
+  Search filters in place, hides empty groups and opens matching groups while
+  typing; clearing collapses groups. Keep row ids/classes (`.menuLi`,
+  `#<key>`) and the grouping radios unchanged — probes and the scenario pick
+  UI depend on them.
 
 ## Versioning and forks
 

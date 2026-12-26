@@ -1666,6 +1666,105 @@ body.viewerSplitDrag * {
   gap: 4px 10px;
 }
 
+/* M9 menu display modes + search (shared by the dev app and the closed build). */
+.menuDisplayMode {
+  background: var(--veryLightBlue);
+  border: 0;
+  border-bottom: 1px solid var(--lightBlue);
+  border-top: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 4px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.8rem;
+}
+.menuSearchWrap {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--lightBlue);
+  background: #fff;
+}
+.menuSearchInput {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 3px 6px;
+  border: 1px solid var(--lightBlue);
+  border-radius: 3px;
+  color: var(--darkBlue);
+}
+.menuNoResults {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  color: #666;
+  font-style: italic;
+}
+.menuLiHidden {
+  display: none !important;
+}
+.menuLiName {
+  /* Same look as the formula rows (1rem, #333 via .menuLi; inherits white on
+     the selected row). */
+  font-size: 1rem;
+  color: inherit;
+}
+.menuLiThumb {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+}
+.menuLiThumb svg {
+  height: 26px;
+  width: auto;
+  max-width: 180px;
+  display: block;
+  background: transparent;
+}
+/* Skeletal display mode: rows follow the thumbnail's generated intrinsic size
+   (constant scale across molecules, capped 180x84; see build-release.js), so
+   small structures stay compact and large ones keep readable bond lengths.
+   Formula and name rows keep the compact 30px density. */
+.menuNomeclature2Container.menuSkeletal .menuLi {
+  height: auto;
+  min-height: 32px;
+  align-items: center;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.menuNomeclature2Container.menuSkeletal .menuLiThumb {
+  height: auto;
+  max-height: none;
+}
+.menuNomeclature2Container.menuSkeletal .menuLiThumb svg {
+  height: auto;
+  max-height: 84px;
+  width: auto;
+  max-width: 180px;
+}
+/* Skeletal selected rows: the dark-blue fill would hide black bonds and the
+   white label masks, so mark selection with a light tint + inset border. */
+.menuNomeclature2Container.menuSkeletal .menuLi.selectedLi,
+.menuNomeclature2Container.menuSkeletal .menuLi.selectedLi:hover {
+  background-color: var(--veryLightBlue) !important;
+  color: #333;
+  box-shadow: inset 0 0 0 2px var(--darkBlue);
+}
+.menuNomeclature2Container.menuSkeletal .menuLi.selectedLi .menuLiCounter {
+  color: var(--darkBlue);
+}
+/* Closed build (M7/M9): no new-molecule/draft/import/dev tools. */
+body.mulerClosed #editMolBtn,
+body.mulerClosed #newMolBtn,
+body.mulerClosed #loadJsonBtn,
+body.mulerClosed #exportJsonBtn,
+body.mulerClosed #jsonSandboxPanel,
+body.mulerClosed #devNotice {
+  display: none !important;
+}
+
 .menuContainer {
   border-bottom: 1px solid var(--darkBlue);
   height: 530px;

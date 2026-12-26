@@ -41,11 +41,44 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.48`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.49`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.48 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.49 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
+
+- **Closed-build menu: display modes, search, dev-UI hiding (v59.49, M9).**
+  `fInitNomeclatureMenu` now provides a display-mode fieldset (Τύπος / Όνομα /
+  Σκελετική; formula stays the default) and a search box above the molecule
+  list; new lang keys `menuDisplayLabel`, `menuDisplayFormula`,
+  `menuDisplayName`, `menuDisplaySkeletal`, `menuSearchPlaceholder`,
+  `menuSearchLabel`, `menuNoResults`. Rows carry `data-search` from the
+  precomputed `menuIndex.search` (fallback: normalized names/formula) and
+  render formula, GR/EN school name from `menuIndex.names`, or the precomputed
+  SVG thumbnail from `window.MenuThumbs60` (lazy-loaded on demand; formula
+  fallback when the skeletal form is absent, e.g. methane). Skeletal rows use
+  the thumbnails' generated intrinsic size and grow with them (32–92px rows):
+  `build-release.js` renders all thumbs at a constant 0.5 px/viewBox-unit
+  scale, capped at 180×84, instead of normalizing each molecule to the same
+  height — small structures stay compact and large ones keep readable bonds.
+  Thumbs have a transparent background (the wrapper white rect is gone; inner
+  JSME label masks stay) so row hover/selected backgrounds show through.
+  Selected skeletal rows use a light-blue tint + 2px inset dark-blue border
+  (dark text, dark counter) instead of the dark-blue fill, so bonds stay
+  readable; switching display modes preserves the marked row and scroll
+  position (`fRestoreMenuSelection`). Search filters
+  rows in place (accent-insensitive Greek, transliterated Latin queries,
+  formula), hides empty groups, opens matching groups while typing, shows a
+  no-results line and collapses groups again on clear; grouping radios and row
+  ids/classes are unchanged (probe/scenario hooks intact). When
+  `MULER_RELEASE.format === "mulermoc-release"` the body gets `mulerClosed`,
+  hiding Edit/New/Load JSON/Export JSON, the JSON sandbox and the dev notice
+  in the closed build; the dev v59 page keeps every tool. Closed page headless
+  verification: 154 rows, name/skeletal modes (153 thumbs + methane fallback),
+  search GR `αιθανιο` / Latin `aithanio` / formula `ch3ch3` / no-results and
+  clear, series grouping search (18 groups, matching group auto-opened),
+  0 page errors; `probe-name-baseline` 154/0 diffs, `probe-final` green,
+  `probe-scenario-quiz` green (one flaky rerun). `?v=59.49`.
 
 - **Custom JSON inline 3D fixed (v59.47).** `fInitData()` no longer overwrites
   `file3D` with `mols/nomeclature-moc2/<key>_3D.sdf` for records that already
@@ -234,7 +267,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.48`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.49`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`

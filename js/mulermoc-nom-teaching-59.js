@@ -18,6 +18,9 @@ let ruleExamples = {
 };
 
 let moleculeGroupingMode = "all"; // "chemclass", "series", "rule", or "all"
+// M9 menu display modes + search (closed build and dev app share the menu).
+let moleculeMenuDisplay = "formula"; // "formula" | "name" | "skeletal"
+let moleculeMenuSearch = "";
 
 const homologousSeriesLabels = {
   alkanes: "Αλκάνια",
@@ -489,6 +492,137 @@ function fMenuMeta(key) {
   return null;
 }
 
+function fMenuEsc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+// Normalized search text: same folding as the generated menu index (accents
+// stripped, final sigma folded, punctuation -> space).
+function fMenuNormSearch(s) {
+  try {
+    var t = String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return t.replace(/ς/g, "σ").replace(/[^a-z0-9\u0370-\u03ff]+/g, " ").replace(/\s+/g, " ").trim();
+  } catch (e) {
+    return String(s == null ? "" : s).toLowerCase();
+  }
+}
+function fMenuFormulaHtml(raw) {
+  var h = String(raw == null ? "" : raw).replace(/(\d+)/g, "<sub>$1</sub>");
+  h = h.replace(/(['=])/g, '<span class="bondSymbol large">&#9552;</span>');
+  return h.replace(/(['_'])/g, '<span class="bondSymbol">&#9776;</span>');
+}
+// Capitalize the leading letter of a displayed name, but leave locant-led
+// names alone ("2-μεθυλο…", "3,5,7-…").
+function fMenuCapName(s) {
+  s = String(s == null ? "" : s);
+  if (!s) return s;
+  var ch = s.charAt(0);
+  if (ch >= "0" && ch <= "9") return s;
+  return ch.toUpperCase() + s.slice(1);
+}
+function fMenuDisplayName(key, mi) {
+  var en = false;
+  try { en = (typeof fMulerIsEN === "function") ? fMulerIsEN() : false; } catch (e) {}
+  var n = (mi && mi.names) || {};
+  var grS = (n.gr && (n.gr.school || n.gr.systematic)) || "";
+  var enS = (n.en && (n.en.school || n.en.systematic || n.en.pin)) || "";
+  if (en && enS) return fMenuCapName(enS);
+  if (!en && grS) return fMenuCapName(grS);
+  var rec = (typeof nameExamples !== "undefined" && nameExamples) ? nameExamples[key] : null;
+  if (rec) {
+    if (en && (rec.engineEN || rec.grName)) return fMenuCapName(rec.engineEN || rec.grName);
+    if (rec.grName) return fMenuCapName(rec.grName);
+  }
+  return (mi && mi.formula) || (rec && rec.formula) || key;
+}
+function fMenuSearchText(key, mi, rec) {
+  if (mi && mi.search) return String(mi.search);
+  var parts = [(mi && mi.formula) || (rec && rec.formula) || "", key, fMenuDisplayName(key, mi)];
+  var n = (mi && mi.names) || {};
+  if (n.gr) { parts.push(n.gr.school || ""); parts.push(n.gr.systematic || ""); }
+  if (n.en) { parts.push(n.en.school || ""); parts.push(n.en.systematic || ""); parts.push(n.en.pin || ""); }
+  if (rec) { parts.push(rec.grName || ""); parts.push(rec.engineEN || ""); }
+  return fMenuNormSearch(parts.join(" "));
+}
+function fMenuRowInner(prop, counter) {
+  var mi = fMenuMeta(prop);
+  var rec = (typeof nameExamples !== "undefined" && nameExamples) ? nameExamples[prop] : null;
+  var mode = moleculeMenuDisplay || "formula";
+  var out = "";
+  if (counter != null) out += "<span class='menuLiCounter' >" + counter + ".</span>";
+  if (mode === "name") {
+    out += "<span class='menuLiName'>" + fMenuEsc(fMenuDisplayName(prop, mi)) + "</span>";
+  } else if (mode === "skeletal") {
+    var th = (typeof window !== "undefined" && window.MenuThumbs60) ? window.MenuThumbs60[prop] : null;
+    if (th) out += "<span class='menuLiThumb'>" + th + "</span>";
+    else out += "<span class='menuLiFormula'> " + fMenuFormulaHtml((mi && mi.formula) || (rec && rec.formula) || prop) + "</span>";
+  } else {
+    out += "<span class='menuLiFormula'> " + fMenuFormulaHtml((mi && mi.formula) || (rec && rec.formula) || prop) + "</span>";
+  }
+  return out;
+}
+// Lazy-load the generated thumbnail chunk (closed build normally preloads it
+// after window load; dev mode loads on first skeletal request).
+function fMenuEnsureThumbs(cb) {
+  try {
+    if (typeof window !== "undefined" && window.MenuThumbs60) { if (cb) cb(); return; }
+    window.__mulerThumbsCbs = window.__mulerThumbsCbs || [];
+    if (cb) window.__mulerThumbsCbs.push(cb);
+    if (window.__mulerThumbsLoading) return;
+    window.__mulerThumbsLoading = true;
+    var s = document.createElement("script");
+    var ver = (window.MULER_RELEASE && window.MULER_RELEASE.dataVersion) ? window.MULER_RELEASE.dataVersion : "60";
+    s.src = "js/menu-thumbs-60.js?v=" + ver;
+    s.onload = function () {
+      window.__mulerThumbsLoading = false;
+      var cbs = window.__mulerThumbsCbs || [];
+      window.__mulerThumbsCbs = [];
+      for (var i = 0; i < cbs.length; i++) { try { cbs[i](); } catch (e) {} }
+    };
+    s.onerror = function () { window.__mulerThumbsLoading = false; window.__mulerThumbsCbs = []; };
+    document.body.appendChild(s);
+  } catch (e) { if (cb) try { cb(); } catch (e2) {} }
+}
+// In-place search filter over the rendered menu: hides non-matching rows,
+// hides empty groups and opens matching groups while a query is active;
+// clearing the query restores the default collapsed groups.
+function fMenuApplySearch() {
+  try {
+    var cont = document.querySelector("#nomeclature2Menu .menuNomeclature2Container");
+    if (!cont) return;
+    var q = fMenuNormSearch(moleculeMenuSearch);
+    var rows = cont.querySelectorAll(".menuLi");
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var hay = r.getAttribute("data-search") || "";
+      var show = !q || hay.indexOf(q) >= 0;
+      if (show) r.classList.remove("menuLiHidden"); else r.classList.add("menuLiHidden");
+    }
+    var empty = document.getElementById("menuNoResults");
+    if (empty) {
+      var anyRow = !!cont.querySelector(".menuLi:not(.menuLiHidden)");
+      if (q && !anyRow) empty.classList.remove("hide"); else empty.classList.add("hide");
+    }
+    var hdrs = cont.querySelectorAll(".crossMenuLi");
+    for (var h = 0; h < hdrs.length; h++) {
+      var hdr = hdrs[h];
+      if (!hdr.getAttribute("data-group-key")) continue;
+      var box = hdr.nextElementSibling;
+      if (!box || !box.classList || !box.classList.contains("exmplContainer")) continue;
+      var rowsIn = box.querySelectorAll(".menuLi");
+      var any = false;
+      for (var k = 0; k < rowsIn.length; k++) if (!rowsIn[k].classList.contains("menuLiHidden")) { any = true; break; }
+      var showG = !q || any;
+      if (showG) hdr.classList.remove("menuLiHidden"); else hdr.classList.add("menuLiHidden");
+      if (q) {
+        if (any) { box.classList.remove("closed"); box.classList.add("open"); try { box.style.display = ""; } catch (e1) {} }
+        else { box.classList.remove("open"); box.classList.add("closed"); try { box.style.display = ""; } catch (e2) {} }
+      } else {
+        box.classList.remove("open"); box.classList.add("closed"); try { box.style.display = ""; } catch (e3) {}
+      }
+    }
+  } catch (e) {}
+}
+
 function fSortPropsByCarbonCount(props) {
   return props
     .map((prop, originalIndex) => {
@@ -515,6 +649,9 @@ function fSortPropsByCarbonCount(props) {
 // ── fInitNomeclatureMenu ──────────────────────────────────────────────────
 
 function fInitNomeclatureMenu() {
+  try {
+    if (window.MULER_RELEASE && window.MULER_RELEASE.format === "mulermoc-release") document.body.classList.add("mulerClosed");
+  } catch (eClosed) {}
   // One-time grouping restore from ?grouping= (set by the header language
   // toggle, which reloads the page). Later in-place switches own the global.
   try {
@@ -584,26 +721,23 @@ function fInitNomeclatureMenu() {
     <label class='nativeOption'><input type='radio' name='groupingMode' value='all' data-grouping-mode='all'${moleculeGroupingMode === "all" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("allMolecules") : "Όλα τα μόρια"}</label>
     <label class='nativeOption'><input type='radio' name='groupingMode' value='chemclass' data-grouping-mode='chemclass'${moleculeGroupingMode === "chemclass" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("chemClasses") : "Χημικές Τάξεις"}</label>
     <label class='nativeOption'><input type='radio' name='groupingMode' value='series' data-grouping-mode='series'${moleculeGroupingMode === "series" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("homolSeries") : "Ομόλογες Σειρές"}</label>
-    </fieldset><div class='menuNomeclature2Container'>`;
+    </fieldset>
+    <fieldset class='menuDisplayMode' aria-label='${(typeof fMulerT === "function") ? fMulerT("menuDisplayLabel") : "Εμφάνιση μενού"}'>
+    <label class='nativeOption'><input type='radio' name='menuDisplay' value='formula' data-menu-display='formula'${moleculeMenuDisplay === "formula" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("menuDisplayFormula") : "Τύπος"}</label>
+    <label class='nativeOption'><input type='radio' name='menuDisplay' value='name' data-menu-display='name'${moleculeMenuDisplay === "name" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("menuDisplayName") : "Όνομα"}</label>
+    <label class='nativeOption'><input type='radio' name='menuDisplay' value='skeletal' data-menu-display='skeletal'${moleculeMenuDisplay === "skeletal" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("menuDisplaySkeletal") : "Σκελετική"}</label>
+    </fieldset>
+    <div class='menuSearchWrap'><input id='menuSearchInput' class='menuSearchInput' type='search' autocomplete='off' spellcheck='false' aria-label='${(typeof fMulerT === "function") ? fMulerT("menuSearchLabel") : "Αναζήτηση μορίων"}' placeholder='${(typeof fMulerT === "function") ? fMulerT("menuSearchPlaceholder") : "Αναζήτηση ονόματος / τύπου…"}' value='${fMenuEsc(moleculeMenuSearch)}'></div>
+    <div id='menuNoResults' class='menuNoResults hide'>${(typeof fMulerT === "function") ? fMulerT("menuNoResults") : "Κανένα μόριο δεν ταιριάζει."}</div>
+    <div class='menuNomeclature2Container${moleculeMenuDisplay === "skeletal" ? " menuSkeletal" : ""}'>`;
 
   if (moleculeGroupingMode === "all") {
     let counter = 0;
     fSortPropsByCarbonCount(names).forEach((prop) => {
       const _mi2 = fMenuMeta(prop);
-      let myMolFormula = (((_mi2 && _mi2.formula) || nameExamples[prop].formula) || prop).replace(
-        /(\d+)/g,
-        "<sub>$1</sub>",
-      );
-      myMolFormula = myMolFormula.replace(
-        /(['='])/g,
-        '<span class="bondSymbol large">&#9552;</span>',
-      );
-      myMolFormula = myMolFormula.replace(
-        /(['_'])/g,
-        '<span class="bondSymbol">&#9776;</span>',
-      );
+      const _rec2 = nameExamples[prop];
       counter++;
-      myHTML += `<div id='${prop}' class='menuLi'><span class='menuLiCounter' >${counter}.</span><span class='menuLiFormula'> ${myMolFormula}</span></div>`;
+      myHTML += `<div id='${prop}' class='menuLi' data-search='${fMenuEsc(fMenuSearchText(prop, _mi2, _rec2))}'>${fMenuRowInner(prop, counter)}</div>`;
     });
   }
 
@@ -619,25 +753,51 @@ function fInitNomeclatureMenu() {
     myHTML += `<div class='crossMenuLi' data-group-key='${groupKey}'> ${groupLabels[groupKey]}</div>
       <div class='exmplContainer closed'><div class='menuListContainer'>`;
     groups[groupKey].forEach((prop) => {
-      let myMolFormula = (nameExamples[prop].formula || prop).replace(
-        /(\d+)/g,
-        "<sub>$1</sub>",
-      );
-      myMolFormula = myMolFormula.replace(
-        /(['='])/g,
-        '<span class="bondSymbol large">&#9552;</span>',
-      );
-      myMolFormula = myMolFormula.replace(
-        /(['_'])/g,
-        '<span class="bondSymbol">&#9776;</span>',
-      );
-      myHTML += `<div id='${prop}' class='menuLi'> ${myMolFormula}</div>`;
+      const _mi3 = fMenuMeta(prop);
+      const _rec3 = nameExamples[prop];
+      myHTML += `<div id='${prop}' class='menuLi' data-search='${fMenuEsc(fMenuSearchText(prop, _mi3, _rec3))}'>${fMenuRowInner(prop, null)}</div>`;
     });
     myHTML += `</div></div>`;
   });
 
   myHTML += `</div>`;
   $("#nomeclature2Menu").html(myHTML);
+  // M9: bind search + display-mode controls, then apply any active query.
+  try {
+    var _si = document.getElementById("menuSearchInput");
+    if (_si) _si.addEventListener("input", function () { moleculeMenuSearch = this.value || ""; fMenuApplySearch(); });
+    var _dRadios = document.querySelectorAll("#nomeclature2Menu .menuDisplayMode input[name='menuDisplay']");
+    for (var _di = 0; _di < _dRadios.length; _di++) {
+      _dRadios[_di].addEventListener("change", function () {
+        if (!this.checked) return;
+        var v = String(this.value || "formula");
+        if (v !== "formula" && v !== "name" && v !== "skeletal") v = "formula";
+        moleculeMenuDisplay = v;
+        // A display-mode rebuild must keep the selected row marked and the
+        // list scroll position (same contract as grouping/language rebuilds).
+        var _prevScroll = null;
+        try {
+          var _sc = document.querySelector("#nomeclature2Menu .menuNomeclature2Container");
+          if (_sc) _prevScroll = _sc.scrollTop;
+        } catch (eSc) {}
+        var _hadRowSel = !!document.querySelector("#nomeclature2Menu .menuLi.selectedLi");
+        var _hadHdrSel = !!document.querySelector("#nomeclature2Menu .crossMenuLi.selectedLi");
+        var _restore = function () {
+          try { fRestoreMenuSelection(_prevScroll, _hadRowSel, _hadHdrSel); } catch (eRst) {}
+        };
+        if (v === "skeletal" && !(typeof window !== "undefined" && window.MenuThumbs60)) {
+          fMenuEnsureThumbs(function () { try { fInitNomeclatureMenu(); } catch (eR) {} _restore(); });
+          return;
+        }
+        try { fInitNomeclatureMenu(); } catch (eR2) {}
+        _restore();
+      });
+    }
+  } catch (eEv) {}
+  fMenuApplySearch();
+  if (moleculeMenuDisplay === "skeletal" && !(typeof window !== "undefined" && window.MenuThumbs60)) {
+    fMenuEnsureThumbs(function () { if (moleculeMenuDisplay === "skeletal") { try { fInitNomeclatureMenu(); } catch (eR3) {} } });
+  }
   fUpdateRuleTheoryVisibility();
   // Scenario subset hook (additive, guarded): repaints pick checkboxes after
   // every menu rebuild (init, grouping switch). No-op without the module.

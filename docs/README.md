@@ -27,7 +27,9 @@ current guidance from historical records.
   `molecules/builtin/*.json`, v59.47 fixes inline-3D custom JSON loading and
   v59.48 forces Arial on 2D SVG labels in Firefox. **M7** (v60 pre-release) adds
   `tools/muler-harness/build-release.js` and the generated closed static build
-  (`mulermoc-nom-60.html` + `js/*-60.js`, `molecules/index.json`).
+  (`mulermoc-nom-60.html` + `js/*-60.js`, `molecules/index.json`); v59.49 adds
+  the menu display modes (formula/name/skeletal), in-place search and
+  closed-build dev-UI hiding (M9).
 - [SCHEMA-V3-PLAN.md](SCHEMA-V3-PLAN.md) — the v3 record contract (decisions
   locked in v59.26; M1+M2 implemented in v59.41): schema files, v3 export,
   validator checks, samples and open questions (no v2 normalizer).

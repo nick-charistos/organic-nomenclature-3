@@ -1,4 +1,4 @@
-# Schema v3 freeze — implementation plan (v59.48)
+# Schema v3 freeze — implementation plan (v59.49)
 
 Status: **M1 + M2 implemented** (v59.41, 2026-12-22); **v59.42** removes the
 legacy JS export (Export JSON only), moves the validator rules to the shared

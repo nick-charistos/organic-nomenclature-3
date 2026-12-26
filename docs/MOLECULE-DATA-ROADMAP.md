@@ -713,17 +713,32 @@ generator after every corpus/naming change (M8) and before the v60 freeze.
 Acceptance: ~1000 verified molecules, no schema/chemistry errors, naming
 failures triaged, no regression on the existing suite.
 
-### M9 — Closed release and menu
+### M9 — Closed release and menu (menu work started, v59.49)
 
-- [ ] Implement formula/name/skeletal display modes.
-- [ ] Add search, grouping, collapsed groups and/or virtualized rows.
-- [ ] Remove new-molecule/draft/import UI from the closed build; keep dev tools
-      separate.
-- [ ] Run full regression + load-size/performance checks on school hardware.
-- [ ] Freeze v60 and update docs.
+- [x] Implement formula/name/skeletal display modes (`menuDisplayMode` radios in
+      the menu panel; name = GR/EN school name from `menuIndex`, skeletal =
+      precomputed `MenuThumbs60` SVG or formula fallback; formula remains the
+      default).
+- [x] Add search, grouping, collapsed groups and/or virtualized rows: search
+      input filters rows in place by the precomputed normalized `search`
+      string (accent-insensitive GR, Greek→Latin transliterated queries, formula
+      like `ch3ch3`, names), hides empty groups, opens matching groups while
+      typing, shows a no-results line, restores collapsed groups on clear.
+      Grouping radios unchanged. Virtualized rows deferred (154 rows today; a
+      full 1000-row corpus should re-check before M8 grows).
+- [x] Remove new-molecule/draft/import UI from the closed build: `body.mulerClosed`
+      (set when `MULER_RELEASE.format === "mulermoc-release"`) hides Edit/New/
+      Load JSON/Export JSON, the JSON sandbox panel and the dev notice via CSS;
+      the closed page also omits the dev loader and record script. Dev v59 page
+      keeps all tools.
+- [ ] Run full regression + load-size/performance checks on school hardware
+      (probes run; owner-side school-hardware timing pending).
+- [ ] Freeze v60 and update docs (M8 corpus not grown yet).
 
-Acceptance: all molecules available on load; menu opens fast; stable static/
-Drupal build; no runtime corpus network dependency.
+Acceptance (current 154 corpus): closed page loads synchronously from the
+generated files with no molecule JSON fetch, 154 menu rows, display modes and
+search work with 0 page errors (`probe-name-baseline` 154/0, `probe-final`,
+`probe-scenario-quiz` green).
 
 ## Student → core workflow
 

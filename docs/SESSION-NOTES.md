@@ -1,7 +1,12 @@
 # Session notes — 2026-12-26 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-26 — **M7 committed** (live app
-> v59.48 `d57924a`; closed static build added on top). New:
+> **Resume pointer (cross-machine):** 2026-12-26 — **v59.49 + M9 menu work
+> committed** (M7 `5ab017a`; live app now v59.49). New in
+> this batch: closed-build menu — display modes (formula default / name /
+> skeletal thumbnails), in-place search (GR accent-insensitive, transliterated
+> Latin, formula), groups auto-open on search, dev UI hidden when
+> `MULER_RELEASE` is present (`body.mulerClosed`); `?v=59.49`; closed page
+> regenerated. **M7 (committed `5ab017a`):**
 > `tools/muler-harness/build-release.js` generates the closed static build for
 > the current 154-molecule corpus — `js/molecules-60.js`, `js/menu-index-60.js`,
 > `js/menu-thumbs-60.js`, `molecules/index.json`, `mulermoc-nom-60.html` (closed
@@ -10,8 +15,8 @@
 > guards stale/missing outputs. The two draft customs moved from `builtin/` to
 > `molecules/incoming/` (not live; name baseline back to 154 / 0 diffs).
 > **Next:** M8 corpus loop (incoming → validate → promote → naming regression),
-> M9 closed menu (formula/name/skeletal display modes, search UI, grouping,
-> remove dev UI from the closed build), then v60 freeze. Regenerate with
+> M9 remainder (virtualized rows for ~1000, owner school-hardware timing),
+> then v60 freeze. Regenerate with
 > `node tools\muler-harness\build-release.js` after every corpus/naming change.
 > **Commands:** `node tools\muler-harness\server.js 8901`;
 > `http://localhost:8901/mulermoc-nom-60.html?lang=gr` (closed build) or
@@ -1243,3 +1248,13 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Build stamp `MULER_RELEASE`/`MULER_RELEASE_THUMBS` = {format, schemaVersion:3, dataVersion:"60-59.42-66f3f4b6", engine:"v59.42", generatedAt, count:154}. `build-release.js --check` fails when outputs are missing or stamped by an older core.
 * Verified headlessly: closed page loads with 154 records/MOL2D/menuIndex/menu rows, loader+record absent, 153 thumbs, 0 page errors; only JSON request is the default scenario preload; `?mol=butane` selects and names βουτάνιο (`file3D` path, 3D atoms 14). v59 dev page unaffected: `probe-name-baseline` 154/0 diffs, `probe-final` green, validator 154/154, `node --check` generator + generated scripts (index.json also enables the M5 loader on a static host).
 * Docs: roadmap status/closed-release/source layout/M7 ticks + M4 tick, CHANGELOG new [v60] M7 bullet, SESSION-NOTES pointer + this entry, AGENTS closed-build note, harness README tool entry, README closed-build note. Live version stays v59.48 (v59 page untouched); M8/M9 remain.
+
+## 2026-12-26 - M9 closed menu: display modes, search, dev-UI hiding (?v=59.49)
+* Owner: continue (M9). Implemented in the shared menu builder (teaching-59) so both the dev v59 page and the closed v60 page get it:
+  - display-mode fieldset (Τύπος default / Όνομα / Σκελετική) before the molecule list; name rows use `menuIndex.names` (GR/EN school name, fallback engine record name); skeletal rows embed the precomputed `MenuThumbs60` SVG (lazy chunk loaded on demand, formula fallback for methane);
+  - search input filters rows in place on `data-search` (from `menuIndex.search`, fallback normalized names/formula): accent-folded Greek, transliterated Latin (`aithanio`), formula (`ch3ch3`); empty groups hidden, matching groups auto-open while typing, no-results line, groups collapse again on clear; grouping radios + row ids/classes unchanged (probe/scenario hooks intact);
+  - closed build hides dev UI: body gets `mulerClosed` when `MULER_RELEASE.format === "mulermoc-release"`; CSS hides Edit/New/Load JSON/Export JSON buttons, `#jsonSandboxPanel` and `#devNotice`. Dev v59 page unchanged.
+* New lang keys menuDisplayLabel/menuDisplayFormula/menuDisplayName/menuDisplaySkeletal/menuSearchPlaceholder/menuSearchLabel/menuNoResults (GR/EN). CSS in `css/jsme-nick-59.css` (`.menuDisplayMode`, `.menuSearchWrap`, `.menuSearchInput`, `.menuNoResults`, `.menuLiHidden`, `.menuLiName`, `.menuLiThumb`, `body.mulerClosed` hides). `?v=59.49` (16 refs) and closed page regenerated (build-release.js; same release stamp 60-59.42-66f3f4b6).
+* Verified headlessly on the closed page: 154 rows, name mode (μεθανάλη/μεθάνιο/μεθανικό οξύ), skeletal mode 153 thumbs + methane formula fallback, search Greek/Latin/formula/no-result/clear, series grouping 18 groups + auto-open on search, dev buttons display:none, 0 page errors. Dev app: probe-name-baseline 154/0 diffs, probe-final green, probe-scenario-quiz green (two earlier runs hit the known flaky JSME/JSmol applet-null page errors; clean rerun after server restart). node --check touched scripts + `--check` OK, git diff --check.
+* Docs: roadmap M9 ticks (virtualized rows, school-hardware timing and v60 freeze still open), CHANGELOG v59.49 bullet, SESSION-NOTES pointer + this entry, AGENTS version/invariant, banners to v59.49. Committed.
+* Follow-up tuning (same batch): name rows use the formula row CSS (1rem, #333 via inherit) and capitalize the leading letter unless the name starts with a locant digit (`fMenuCapName`). Skeletal thumbs were rebalanced: `build-release.js` now renders every thumb at a constant 0.5 px/viewBox-unit scale (previously each tight viewBox was normalized to 80px height, which blew small molecules up and shrank large ones), capped at 180x84; the menu's skeletal rows follow the intrinsic SVG size with auto rows (min-height 32px, max 92px with padding, 4px vertical padding), keeping the 56px->84px cap on `.menuLiThumb svg` and `menuSkeletal` on the container. Regenerated release (stamp still 60-59.42-66f3f4b6, 153/154 thumbs). Headless closed-page check: 154 rows, 153 SVGs 29-163px wide / 6-84px high, rows 32-92px, total list 9121px, 0 page errors. Thumbnails now have transparent backgrounds: `build-release.js` no longer emits the wrapper `<rect fill="#fff">` (inner JSME label masks inside `g` remain), plus `background: transparent` on `.menuLiThumb svg`; regenerated (menu-thumbs 195 KB / 18 KB gz). Verified hover row shows the row background behind the SVG (`rowBg` from CSS, `svgBg` transparent, root child is `g`), label masks intact, 0 page errors. Selected skeletal rows now override the dark-blue fill with `--veryLightBlue` + `box-shadow: inset 0 0 0 2px var(--darkBlue)`, `#333` text and dark-blue counter (hover keeps the same selected look); formula/name selected rows stay dark blue. Display-mode changes now capture/restore the selected row, group header and scroll via `fRestoreMenuSelection` so the highlight survives the rebuild. Headless check: pentane selected in formula (darkBlue) -> skeletal (lightBlue + inset border, scroll 2345 preserved) -> formula/name (darkBlue, selectedLi kept), 0 page errors.

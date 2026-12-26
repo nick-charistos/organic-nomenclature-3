@@ -163,11 +163,19 @@ async function pageBuildRecord(arg) {
             // horizontal line has height 0; a vertical one width 0)
             if (vw < 16) { vx -= (16 - vw) / 2; vw = 16; }
             if (vh < 12) { vy -= (12 - vh) / 2; vh = 12; }
-            const H = 80, W = Math.max(24, Math.round(H * vw / vh));
+            // Constant display scale across molecules (viewBox units are at the
+            // applet's shared scale k), capped to fit the menu row box. Avoids
+            // per-molecule tight-viewBox normalization: small structures stay
+            // compact and large ones are not over-shrunk relative to them.
+            const THUMB_SCALE = 0.5, THUMB_MAX_W = 180, THUMB_MAX_H = 84;
+            const sc = Math.min(THUMB_SCALE, THUMB_MAX_W / vw, THUMB_MAX_H / vh);
+            const W = Math.max(1, Math.round(vw * sc));
+            const H = Math.max(1, Math.round(vh * sc));
             const f = (n) => (Math.round(n * 100) / 100);
+            // Transparent background: the menu row's hover/selected background
+            // must show through (inner white label masks inside g stay).
             thumb = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + f(vx) + " " + f(vy) + " " + f(vw) + " " + f(vh) +
               '" width="' + W + '" height="' + H + '" preserveAspectRatio="xMidYMid meet">' +
-              '<rect x="' + f(vx) + '" y="' + f(vy) + '" width="' + f(vw) + '" height="' + f(vh) + '" fill="#fff"/>' +
               '<g transform="scale(' + k + ')">' + g.innerHTML + "</g></svg>";
           }
         }
