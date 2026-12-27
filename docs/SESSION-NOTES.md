@@ -1,17 +1,20 @@
 # Session notes — 2026-12-27 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-27 — **v60.01 in the working
-> tree (uncommitted)** — two-slot 2D/3D viewer: linked dual-2D (per-slot mode,
+> **Resume pointer (cross-machine):** 2026-12-27 — **v60.02 committed on
+> `main`** — two-slot 2D/3D viewer: linked dual-2D (per-slot mode,
 > second JSME/SVG, mapped highlights/numbers, hover/picks, mapped numbering)
 > and linked dual-3D (second JSmol, independent styles, mirrored
 > camera/highlights/picks/overlays, per-pane saves; secondary defaults to
 > `spacefill`); per-slot 2D/3D type buttons + single `#secondViewerBtn`
 > second-viewer on/off toggle (square two-row icon, top row always filled,
-> bottom row filled when active); additive scenario `viewerSlots`/
-> `slotVisible`; source forked to `*-60.*` + `?v=60.01`; generated closed
-> build moved to **v61** (`mulermoc-nom-61.html` + `js/*-61.js`,
-> dataVersion `61-59.50-e3f5da1c`, engine v59.50). v59.51 stays frozen
-> (circled 2D/3D badges, 3D SVG overlay + high-res PNG export, menu CSS).
+> bottom row filled when active) + `#viewerLayoutControl` vertical/horizontal
+> layout icon dropdown (always available in scenario authoring, side-by-side
+> panes on wide screens, axis-aware split drag, responsive vertical fallback,
+> scenario `viewerLayout`); additive scenario
+> `viewerSlots`/`slotVisible`; source forked to `*-60.*` + `?v=60.02`;
+> generated closed build moved to **v61** (`mulermoc-nom-61.html` +
+> `js/*-61.js`, dataVersion `61-59.50-e3f5da1c`, engine v59.50). v59.51 stays
+> frozen (circled 2D/3D badges, 3D SVG overlay + high-res PNG export, menu CSS).
 > **M9 menu (v59.49)** and M7 generator are inherited; **M8 is deferred
 > (owner, 2026-12-26)** pending student coordination — do not start corpus
 > batches; **cyclic/aromatic support** is a later owner discussion.
@@ -20,12 +23,13 @@
 > **Commands:** `node tools\muler-harness\server.js 8901`;
 > `http://localhost:8901/mulermoc-nom-61.html?lang=gr` (closed build) or
 > `mulermoc-nom-60.html?lang=gr` (dev, files mode via `/api/molecules`).
-> **v60.01 checks:** dual-2D/3D layout switches, mode/style switches, linked
+> **v60.02 checks:** dual-2D/3D layout switches, mode/style switches, linked
 > highlights/overlays, saves, scenario apply/update, closed v61 boot;
 > secondary 2D bond-map/hover/pick checks, secondary numbering sync (incl.
 > compacted labels/ester override), secondary 3D spacefill defaults, single
-> second-viewer toggle; `node --check`, `build-release.js --check`,
-> `probe-final` green, `probe-scenario-quiz` green.
+> second-viewer toggle; horizontal layout geometry/split drag/fallbacks,
+> scenario layout capture/apply/restore; `node --check`,
+> `build-release.js --check`, `probe-final` green, `probe-scenario-quiz` green.
 > **Committed earlier:** v59.48 `d57924a` (loader, 154 built-ins, Arial, inline
 > 3D), v59.42 `b22dfeb` (JSON-only export + sandbox), v59.41 `4356bab` (schema
 > v3 + samples + validator), baseline `6d72268`, v59.40 `3f023d6` (Present 3D
@@ -1294,4 +1298,11 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * **Secondary 2D numbering:** `fMulerNumberingChainForMode()` + `fMulerMapChainAtomsToSecondary()` map the primary numbering chain into secondary atom indices for all modes (including condensed compacted-label map cached on the secondary context and active `numberingAtomOverride`); `fMulerRenderSecondary2D()` passes the mapped override to its `fShowNumbering()` call; primary `fShowNumbering()` calls `fMulerSyncSecondary2DNumbering()` immediately when not already rendering secondary (covers direct `fShowAnalysisNumbering` calls); `fMulerRemoveNumberBadges()` clears both panes. Fixes skeletal secondary numbering showing only 1–2 on terminal carbons (`dihydroxybutanedioic_acid_2_3` now 1–4 with 2,3 emphasized; ester acid override 1–2 in both panes).
 * **Secondary 3D default:** `mulerSecondary3DStyle` initial/default/reset/fallback = `spacefill` in `mulermoc-nom-molview-60.js` (`fMuler3DAppStyle`, `fMulerSetSecondary3DStyle`), `mulermoc-nom-scenario-60.js` (`fScenarioNormViewerSlots` slot 1, capture, apply non-dual-3D/legacy resets, stash/restore, UI sync) and `mulermoc-nom-teaching-60.js` (`fStyle3DSetUI2`/`fSyncStyle3DUI2`); primary 3D remains `ballnstick`; explicit stored styles preserved.
 * **Title-bar viewer toggle:** removed `#view2DBtn`/`#view3DBtn` and added `#secondViewerBtn` (`fToggleSecondViewer()`, active = slot 1 visible, keeps slot 0 visible; legacy `fToggleViewer2D/3D` wrappers kept). Square SVG two-row icon (`stroke-linejoin=miter`, no `rx`): top row filled always, bottom row `.secondViewerPane` filled only when active. Draft edit/preview/restore migrated from button `.active` checks to `fMulerSlotVisible(1)` + `fToggleSecondViewer`; scenario `fScenarioViewerOn` fallback uses pane visibility; scenario drawer viewer-control tooltips updated; lang key `secondViewer` (`Δεύτερος viewer`/`Second viewer`) + `#secondViewerBtn` tooltip/aria-label sync; CSS drafting/tooltip selectors moved to `#secondViewerBtn` with pane fill rules.
-* **Release/docs:** bumped all v60 asset refs to `?v=60.01`; regenerated closed v61 (`mulermoc-nom-61.html`, dataVersion `61-59.50-e3f5da1c`, engine v59.50) and ran `build-release.js --check`; updated `AGENTS.md`, `README.md`, `docs/README.md`, `docs/CHANGELOG.md`, `docs/SESSION-NOTES.md`, roadmap/plan banners, harness README. Verified `node --check` all `js/*-60.js`, `probe-final` green, `probe-scenario-quiz` green on rerun (one earlier run had a transient M2b chain-state failure, not reproduced on immediate rerun), closed v61 boot, headless secondary 2D/numbering/defaults/toggle checks. Not committed yet.
+* **Release/docs:** bumped all v60 asset refs to `?v=60.01`; regenerated closed v61 (`mulermoc-nom-61.html`, dataVersion `61-59.50-e3f5da1c`, engine v59.50) and ran `build-release.js --check`; updated `AGENTS.md`, `README.md`, `docs/README.md`, `docs/CHANGELOG.md`, `docs/SESSION-NOTES.md`, roadmap/plan banners, harness README. Verified `node --check` all `js/*-60.js`, `probe-final` green, `probe-scenario-quiz` green on rerun (one earlier run had a transient M2b chain-state failure, not reproduced on immediate rerun), closed v61 boot, headless secondary 2D/numbering/defaults/toggle checks. Committed in `ce1f7d2`.
+
+## 2026-12-27 - v60.02: horizontal viewer layout
+* **State/UI:** new globals `mulerViewerLayout` (`vertical` default / `horizontal`), effective `mulerViewerLayoutEff`, `MULER_VIEWER_H_MIN_COL = 560`, separate `viewerSplitRatio` (vertical) / `viewerSplitRatioH` (horizontal). Added `#viewerLayoutControl` next to `#secondViewerBtn`: icon dropdown `#viewerLayoutBtn` (current layout icon + caret, tooltip `Διάταξη viewers: …`) + `#viewerLayoutMenu` with vertical/horizontal icon options (`fMulerSetViewerLayout`, legacy `fToggleViewerLayout` wrapper); click/keyboard/Escape/outside handling; hidden+disabled below 560px in Present/explore, but always visible/enabled during scenario authoring (`MuLERMoCScenario.authoring && !present`) where horizontal applies even in pinned/narrow authoring. `fScenarioSetAuthoring` re-syncs orientation and applies layout/resize only when the effective orientation changes. New helpers `fMulerViewerLayoutPref`, `fMulerViewerLayoutIsHorizontal`, `fMulerViewerLayoutIconHTML`, `fMulerScenarioAuthoringActive`, `fMulerViewerCanHorizontal`, `fMulerSyncViewerOrientation`, `fMulerInitLayoutControl`; lang keys `viewerLayout`, `layoutHorizontal`, `layoutVertical`, `viewerSplitHeight`, `viewerSplitWidth`.
+* **Layout/CSS:** wrapped viewer slots + split in `#viewerStack` (HTML changed; regenerated closed v61). `#viewerCol[data-viewer-layout="horizontal"]`: max-width 860px, stack row, slot widths split by `--mulerViewerSplit` when `.bothVisible`, vertical 1px split with `col-resize` grab lane, inner left/right corner radii, `#viewerBothHeightSetting` hidden. Removed obsolete v59 `:has(#viewerSplit)` top/bottom radius rules. Split drag/keyboard axis-aware (`fInitViewerSplitDrag`: clientX/clientY, vertical ghost, `viewerSplitDragH`, Left/Right arrows, Home reset); `fSyncViewerSplit` sets `aria-orientation`/localized label/`bothVisible`/custom property.
+* **Sizing:** `fViewerHeights2D3D` uses single-viewer height for both horizontal panes (clamped by `viewerMaxH` + phone cap + per-pane width), ignores `viewerBothH` in horizontal, clamps heights per slot width; `fResizeViewers` sizes primary/secondary JSME SVG/applets and draft editor by slot width via `slotWidthFor`; 3D containers already 100% of slot width.
+* **Scenario/docs:** additive top-level `viewerLayout` captured from preference, normalized in `fScenarioDefaults` (default vertical), applied in `fScenarioApplyViewerSlotsStep` before slots/layout, stashed/restored in author settings; legacy steps vertical. Docs updated (`AGENTS.md`, `README.md`, `docs/README.md`, `docs/CHANGELOG.md`, `docs/SESSION-NOTES.md`, roadmap/plan banners, harness README, didactic-scenario-plan sample/notes). Asset refs bumped `?v=60.02`; closed v61 regenerated (`61-59.50-e3f5da1c`).
+* **Verified:** headless at 1500px: dropdown open/close (click/keyboard/Escape/outside), option selection vertical↔horizontal (icon/checked/tooltip sync, vcW 618→858, panes 429×429), split drag 50→62% (widths 429→528/329), Home reset, dual-2D/dual-3D/2D+3D sizing (both applets 429×429), single-viewer full width, Present/explore narrow 1000px fallback vertical + control hidden, 1000px + 1500px pinned scenario authoring control visible and horizontal applies (panes 189px / 203px each), authoring-off restores responsive fallback, widen restores horizontal, scenario capture horizontal/apply/stash/restore, GR/EN labels; no page errors; `node --check`, `probe-final` green, `probe-scenario-quiz` failures/warnings empty (occasional pre-existing JSmol `updateJS` pageerror in some runs). Committed.

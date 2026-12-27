@@ -6,6 +6,40 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 ## [v60] (two-slot 2D/3D viewer; LIVE, `index.html` → v60)
 
+- **Horizontal viewer layout (v60.02).** Added `#viewerLayoutControl` in
+  `#viewerVisBtns`: an icon dropdown with `#viewerLayoutBtn` (current layout
+  icon + caret, tooltip `Διάταξη viewers: Κάθετη/Οριζόντια διάταξη` /
+  `Viewer layout: Vertical/Horizontal layout`) and `#viewerLayoutMenu` with
+  vertical/horizontal icon options (`fMulerSetViewerLayout`, legacy
+  `fToggleViewerLayout` wrapper), selecting `mulerViewerLayout` (`vertical`
+  default / `horizontal`). `#viewerStack` now
+  wraps the slots + split: column in vertical, row in horizontal; effective
+  orientation (`mulerViewerLayoutEff`) applies horizontal when `#viewerCol`
+  width ≥ 560px (`MULER_VIEWER_H_MIN_COL`) **or during scenario authoring**
+  (`MuLERMoCScenario.authoring && !present`), where the control stays
+  visible/enabled even when the pinned author bar narrows the column;
+  otherwise (Present/explore) CSS/JS fall
+  back to vertical and the control hides (preference kept). Horizontal
+  widens the viewer column max-width to 860px, squares only the inner
+  left/right corners, constrains pane widths by `viewerSplitRatioH` (vertical
+  keeps `viewerSplitRatio`), uses single-viewer height for both panes (clamped
+  by max-height and height ≤ width), hides `#viewerBothHeightSetting`, and
+  resizes 2D/3D applets per slot (`fViewerHeights2D3D`/`fResizeViewers`).
+  Divider drag/keyboard is axis-aware (`col-resize`, vertical ghost line,
+  Left/Right arrows, `aria-orientation="vertical"`, localized width/height
+  label). Scenario additive `viewerLayout` (`"vertical"` default) is captured,
+  normalized, applied before viewer layout, stashed/restored for authoring and
+  preserved across Present/Exit; legacy steps default vertical. Asset refs
+  bumped to `?v=60.02`; closed v61 regenerated (dataVersion unchanged
+  `61-59.50-e3f5da1c`, engine v59.50). Verified headless: dropdown open/close
+  (click, keyboard, Escape, outside), option selection/icon sync, layout
+  geometry, split drag/reset, dual-2D/dual-3D/mixed sizing, narrow/pinned
+  Present/explore fallback and restore, scenario authoring/pinned override
+  (control visible/disabled off, horizontal applies), scenario
+  capture/apply/stash/restore, GR/EN labels; `node --check`,
+  `probe-final` green and `probe-scenario-quiz` failures/warnings empty
+  (occasional pre-existing JSmol `updateJS` pageerror in some runs).
+
 - **Follow-up fixes (v60.01).** Asset query strings bumped to `?v=60.01` and
   the closed v61 page regenerated from the updated v60 page (dataVersion
   unchanged `61-59.50-e3f5da1c`, engine v59.50).
@@ -88,7 +122,7 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
     bundled data file, `record` and `loader` script tags are replaced by the
     generated bundle + menu index; generated bundle/index URLs carry the data
     version (`?v=61-59.50-e3f5da1c` current) and shared source assets carry the
-    v60 asset version (`?v=60.01` current). Relative paths so it works on
+    v60 asset version (`?v=60.02` current). Relative paths so it works on
     GitHub Pages under a repo subpath.
   `MULER_RELEASE` stamp `{format, schemaVersion:3, dataVersion, engine,
   generatedAt, count}` is in all three generated scripts; `--check` fails if

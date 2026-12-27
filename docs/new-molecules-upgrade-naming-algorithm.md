@@ -1,6 +1,6 @@
 # New molecules → upgrading the naming algorithm
 
-> **Current tree:** v60.01 (`mulermoc-nom-60.html`, `?v=60.01`). This plan covers
+> **Current tree:** v60.02 (`mulermoc-nom-60.html`, `?v=60.02`). This plan covers
 > the authoring→engine feedback loop introduced in v59.23 and the order in which
 > the remaining naming-scope gaps should be closed.
 

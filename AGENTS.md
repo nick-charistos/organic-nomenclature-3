@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-60.html`. Current live version: **v60.01** (2026-12-27).
+`mulermoc-nom-60.html`. Current live version: **v60.02** (2026-12-27).
 Older versions v42-v59 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -598,6 +598,24 @@ Update docs in the same commit as the change:
     via `fMulerSyncSecondary2DNumbering`; both panes cleared by
     `fMulerRemoveNumberBadges`). Secondary 3D defaults to `spacefill` (primary
     stays `ballnstick`), including scenario normalize/capture/apply fallbacks.
+  - Horizontal viewer layout (v60.02): `#viewerLayoutControl` in
+    `#viewerVisBtns` is an icon dropdown (`#viewerLayoutBtn` current-layout
+    icon + caret, `#viewerLayoutMenu` with vertical/horizontal icon options;
+    `fMulerSetViewerLayout`, legacy `fToggleViewerLayout` wrapper) selecting
+    `mulerViewerLayout` (`vertical` default / `horizontal`). Effective
+    `mulerViewerLayoutEff` applies horizontal only when `#viewerCol` width ≥
+    `MULER_VIEWER_H_MIN_COL` (560px) or during scenario authoring
+    (`MuLERMoCScenario.authoring && !present`), where the control stays
+    visible/enabled even when the pinned author bar narrows the column;
+    Present/explore below 560px fall back to vertical CSS/JS (preference kept)
+    and hide the control. `#viewerStack` wraps the slots/split (`row` in
+    horizontal; viewer column max-width widens to 860px); `#viewerSplit` drag
+    is axis-aware with separate `viewerSplitRatio` (vertical) /
+    `viewerSplitRatioH` (horizontal) and `aria-orientation`; horizontal uses
+    single-viewer height for both panes and hides `#viewerBothHeightSetting`
+    (`viewerBothH` vertical-only); `fViewerHeights2D3D`/`fResizeViewers` size
+    each pane to its slot width. Scenario additive `viewerLayout` (`"vertical"`
+    default, captured/applied/stashed/restored); legacy steps stay vertical.
 
 ## Commits and handoff
 

@@ -60,8 +60,18 @@ let viewerMaxH = "full";
 let viewerBothH = "full";
 // Live split ratio for the two visible viewers (v59.13): 0.5 = equal.
 // Session-only, never stored in a scenario step; default behavior is exactly
-// the old 50/50 split until the author drags the separator.
+// the old 50/50 split until the author drags the separator. viewerSplitRatio is
+// the vertical (top/bottom) ratio; viewerSplitRatioH the horizontal (left/right)
+// ratio for the v60.02 horizontal viewer layout.
 let viewerSplitRatio = 0.5;
+let viewerSplitRatioH = 0.5;
+// Viewer layout (v60.02): preference vs responsive-effective orientation.
+// "vertical" = top/bottom (default); "horizontal" = left/right when the viewer
+// column is wide enough (MULER_VIEWER_H_MIN_COL), otherwise CSS/JS fall back to
+// vertical without losing the preference.
+let mulerViewerLayout = "vertical";
+let mulerViewerLayoutEff = "vertical";
+const MULER_VIEWER_H_MIN_COL = 560;
 const VIEWER_SPLIT_MIN = 0.2;
 const VIEWER_SPLIT_MAX = 0.8;
 // Manual double-viewer slider bounds (v48): the combined 2D+3D height is a
@@ -675,6 +685,24 @@ function fInitViewerSettingsBtn() {
   })() : "Δεύτερος viewer");
   const secondViewerIcon = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='miter' aria-hidden='true'><rect x='3' y='3' width='18' height='7' fill='currentColor' stroke='none'/><rect class='secondViewerPane' x='3' y='14' width='18' height='7' fill='none' stroke='currentColor'/></svg>";
   const visMarkup = `<button id='secondViewerBtn' class='settingsBtn visBtn active' onclick='fToggleSecondViewer()' data-tooltip='` + secondViewerTip + `' aria-label='` + secondViewerTip + `' aria-pressed='true'>` + secondViewerIcon + `</button>`;
+  const layoutTxt = ((typeof fMulerT === "function") ? (function () {
+    var s = fMulerT("viewerLayout");
+    return (s && s !== "viewerLayout") ? s : "Διάταξη viewers";
+  })() : "Διάταξη viewers");
+  const _layoutOptLabel = function (val) {
+    var key = val === "horizontal" ? "layoutHorizontal" : "layoutVertical";
+    var s = "";
+    try { if (typeof fMulerT === "function") s = fMulerT(key); } catch (eT) {}
+    if (!s || s === key) s = val === "horizontal" ? "Οριζόντια διάταξη" : "Κάθετη διάταξη";
+    return s;
+  };
+  const layoutMarkup = `<div id='viewerLayoutControl' class='iconSelectControl viewerLayoutControl'>` +
+    `<button type='button' id='viewerLayoutBtn' class='settingsBtn visBtn' aria-haspopup='true' aria-expanded='false' aria-controls='viewerLayoutMenu' data-tooltip='` + layoutTxt + `' aria-label='` + layoutTxt + `'>` +
+    `<span id='viewerLayoutIcon' aria-hidden='true'>` + fMulerViewerLayoutIconHTML("vertical") + `</span><span class='iconSelectCaret' aria-hidden='true'></span></button>` +
+    `<div id='viewerLayoutMenu' class='iconSelectMenu hide' role='group' aria-label='` + layoutTxt + `'>` +
+    `<label class='iconSelectOption' data-layout='vertical'><input type='radio' name='viewerLayout' value='vertical' /><span class='iconSelectOptionIcon' aria-hidden='true'>` + fMulerViewerLayoutIconHTML("vertical") + `</span><span class='iconSelectOptionLabel'>` + _layoutOptLabel("vertical") + `</span></label>` +
+    `<label class='iconSelectOption' data-layout='horizontal'><input type='radio' name='viewerLayout' value='horizontal' /><span class='iconSelectOptionIcon' aria-hidden='true'>` + fMulerViewerLayoutIconHTML("horizontal") + `</span><span class='iconSelectOptionLabel'>` + _layoutOptLabel("horizontal") + `</span></label>` +
+    `</div></div>`;
   function insert() {
     try {
       const div = document.getElementById("viewerSettingsBtnDiv");
@@ -685,6 +713,10 @@ function fInitViewerSettingsBtn() {
       if (bar && !document.getElementById("secondViewerBtn")) {
         bar.insertAdjacentHTML("afterbegin", visMarkup);
       }
+      if (bar && !document.getElementById("viewerLayoutControl")) {
+        bar.insertAdjacentHTML("beforeend", layoutMarkup);
+      }
+      try { if (typeof fMulerInitLayoutControl === "function") fMulerInitLayoutControl(); } catch (eLC) {}
       // Static HTML icon placeholders (e.g. save-image buttons) hydrate here
       // from the js/ui-icons.js registry — single source, no <img> files.
       document.querySelectorAll("[data-icon]").forEach(function (el) {
@@ -693,6 +725,7 @@ function fInitViewerSettingsBtn() {
         if (icon && !el.innerHTML) el.innerHTML = icon;
       });
       try { if (typeof fMulerSyncVisButtons === "function") fMulerSyncVisButtons(); } catch (eSv) {}
+      try { if (typeof fMulerSyncViewerOrientation === "function") fMulerSyncViewerOrientation(); } catch (eOri) {}
       try { if (typeof fMolDraftSyncButtons === "function") fMolDraftSyncButtons(); } catch (eDs) { /* boot state best-effort */ }
     } catch (e) {
       // defensive - don't throw in init
@@ -776,6 +809,160 @@ function fToggleViewer2D() {
 }
 
 function fToggleViewer3D() { fToggleSecondViewer(); }
+
+// v60.02: viewer layout orientation (vertical top/bottom vs horizontal left/right).
+function fMulerViewerLayoutPref() {
+  return (typeof mulerViewerLayout !== "undefined" && mulerViewerLayout === "horizontal")
+    ? "horizontal" : "vertical";
+}
+function fMulerViewerLayoutIsHorizontal() {
+  return (typeof mulerViewerLayoutEff !== "undefined" && mulerViewerLayoutEff === "horizontal");
+}
+function fMulerViewerLayoutIconHTML(val) {
+  if (val === "horizontal") {
+    return "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='miter' aria-hidden='true'><rect x='3' y='4' width='7' height='16' fill='none' stroke='currentColor'/><rect x='14' y='4' width='7' height='16' fill='none' stroke='currentColor'/></svg>";
+  }
+  return "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='miter' aria-hidden='true'><rect x='3' y='3' width='18' height='7' fill='none' stroke='currentColor'/><rect x='3' y='14' width='18' height='7' fill='none' stroke='currentColor'/></svg>";
+}
+// Scenario authoring (not Present) keeps the layout dropdown available and
+// allows horizontal layout even when the pinned author bar narrows the column.
+function fMulerScenarioAuthoringActive() {
+  try {
+    return !!(typeof MuLERMoCScenario !== "undefined" && MuLERMoCScenario &&
+      MuLERMoCScenario.authoring === true && !MuLERMoCScenario.present);
+  } catch (e) { return false; }
+}
+function fMulerViewerCanHorizontal() {
+  try {
+    if (fMulerScenarioAuthoringActive()) return true;
+    var vc = document.getElementById("viewerCol");
+    var w = (vc && vc.clientWidth > 0) ? vc.clientWidth : 0;
+    if (!(w > 0)) w = (typeof window !== "undefined" ? (window.innerWidth || 0) : 0);
+    return w >= MULER_VIEWER_H_MIN_COL;
+  } catch (e) { return false; }
+}
+function fMulerSyncViewerOrientation() {
+  try {
+    var vc = document.getElementById("viewerCol");
+    var pref = fMulerViewerLayoutPref();
+    var canH = fMulerViewerCanHorizontal();
+    var eff = (pref === "horizontal" && canH) ? "horizontal" : "vertical";
+    mulerViewerLayoutEff = eff;
+    if (vc && vc.setAttribute) {
+      if (vc.getAttribute("data-viewer-layout") !== eff) vc.setAttribute("data-viewer-layout", eff);
+    }
+    var btn = document.getElementById("viewerLayoutBtn");
+    var menu = document.getElementById("viewerLayoutMenu");
+    if (btn) {
+      var genericTxt = "";
+      try { if (typeof fMulerT === "function") genericTxt = fMulerT("viewerLayout"); } catch (eT) {}
+      if (!genericTxt || genericTxt === "viewerLayout") genericTxt = "Διάταξη viewers";
+      var curKey = pref === "horizontal" ? "layoutHorizontal" : "layoutVertical";
+      var curLabel = "";
+      try { if (typeof fMulerT === "function") curLabel = fMulerT(curKey); } catch (eL0) {}
+      if (!curLabel || curLabel === curKey) curLabel = pref === "horizontal" ? "Οριζόντια διάταξη" : "Κάθετη διάταξη";
+      var tip = genericTxt + ": " + curLabel;
+      try { btn.classList.toggle("hide", !canH); } catch (eC) {}
+      try { btn.disabled = !canH; } catch (eD) {}
+      try { btn.setAttribute("data-tooltip", tip); btn.setAttribute("aria-label", tip); } catch (eL) {}
+      if (!canH && menu && !menu.classList.contains("hide")) { try { fMulerLayoutMenuClose(false); } catch (eCl) {} }
+      var iconEl = document.getElementById("viewerLayoutIcon");
+      if (iconEl) { try { iconEl.innerHTML = fMulerViewerLayoutIconHTML(pref); } catch (eI) {} }
+      if (menu) {
+        try { menu.setAttribute("aria-label", genericTxt); } catch (eMA) {}
+        var radios = menu.querySelectorAll("input[name='viewerLayout']");
+        for (var ri = 0; ri < radios.length; ri++) {
+          try { radios[ri].checked = (radios[ri].value === pref); } catch (eRC) {}
+        }
+        var opts = menu.querySelectorAll(".iconSelectOption");
+        for (var oi = 0; oi < opts.length; oi++) {
+          var ov = opts[oi].getAttribute("data-layout") || "";
+          if (ov !== "horizontal" && ov !== "vertical") continue;
+          var lbl = opts[oi].querySelector(".iconSelectOptionLabel");
+          if (!lbl) continue;
+          var lk = ov === "horizontal" ? "layoutHorizontal" : "layoutVertical";
+          var lt = "";
+          try { if (typeof fMulerT === "function") lt = fMulerT(lk); } catch (eLT) {}
+          if (!lt || lt === lk) lt = ov === "horizontal" ? "Οριζόντια διάταξη" : "Κάθετη διάταξη";
+          try { lbl.textContent = lt; } catch (eLX) {}
+        }
+      }
+    }
+  } catch (e) {}
+  return mulerViewerLayoutEff;
+}
+function fMulerLayoutMenuClose(restoreFocus) {
+  var menu = document.getElementById("viewerLayoutMenu");
+  var btn = document.getElementById("viewerLayoutBtn");
+  if (menu) menu.classList.add("hide");
+  if (btn) {
+    btn.setAttribute("aria-expanded", "false");
+    if (restoreFocus) { try { btn.focus(); } catch (eF) {} }
+  }
+}
+function fMulerLayoutMenuOpen() {
+  var menu = document.getElementById("viewerLayoutMenu");
+  var btn = document.getElementById("viewerLayoutBtn");
+  if (!menu || !btn) return;
+  try { fMulerSyncViewerOrientation(); } catch (eS) {}
+  menu.classList.remove("hide");
+  btn.setAttribute("aria-expanded", "true");
+  var checked = menu.querySelector("input[name='viewerLayout']:checked") || menu.querySelector("input[name='viewerLayout']");
+  if (checked) { try { checked.focus(); } catch (eF) {} }
+}
+function fMulerInitLayoutControl() {
+  var menu = document.getElementById("viewerLayoutMenu");
+  var btn = document.getElementById("viewerLayoutBtn");
+  var control = document.getElementById("viewerLayoutControl");
+  if (!menu || !btn || !control) return;
+  if (menu.getAttribute("data-layout-ready") === "1") return;
+  menu.setAttribute("data-layout-ready", "1");
+  btn.addEventListener("click", function (e) {
+    try { if (e && e.preventDefault) e.preventDefault(); } catch (eP) {}
+    if (menu.classList.contains("hide")) fMulerLayoutMenuOpen(); else fMulerLayoutMenuClose(false);
+  });
+  btn.addEventListener("keydown", function (e) {
+    if (!e) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      try { e.preventDefault(); } catch (eK) {}
+      fMulerLayoutMenuOpen();
+    }
+  });
+  menu.addEventListener("change", function (e) {
+    var t = e && e.target;
+    if (!t || t.name !== "viewerLayout" || !t.checked) return;
+    fMulerSetViewerLayout(t.value === "horizontal" ? "horizontal" : "vertical");
+    fMulerLayoutMenuClose(true);
+  });
+  menu.addEventListener("keydown", function (e) {
+    if (e && e.key === "Escape") {
+      try { e.preventDefault(); } catch (eK2) {}
+      fMulerLayoutMenuClose(true);
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e && e.key === "Escape" && !menu.classList.contains("hide")) {
+      try { e.preventDefault(); } catch (eK3) {}
+      fMulerLayoutMenuClose(true);
+    }
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (menu.classList.contains("hide")) return;
+    if (control && !control.contains(e.target)) fMulerLayoutMenuClose(false);
+  });
+}
+function fMulerSetViewerLayout(layout) {
+  try {
+    mulerViewerLayout = layout === "horizontal" ? "horizontal" : "vertical";
+    fMulerSyncViewerOrientation();
+    fMulerApplyViewerLayout();
+    try { fResizeViewers(); } catch (eR) {}
+    try { if (typeof fMulerSyncSlotState === "function") fMulerSyncSlotState(); } catch (e2) {}
+  } catch (e) {}
+}
+function fToggleViewerLayout() {
+  fMulerSetViewerLayout(fMulerViewerLayoutPref() === "horizontal" ? "vertical" : "horizontal");
+}
 
 // v60 two-slot viewer (each slot hosts 2D or 3D)
 function fMulerSlotVisible(slot) {
@@ -874,6 +1061,7 @@ function fMulerApplyViewerLayout() {
       var t3b = document.getElementById("view3DTools2");
       if (t3b) t3b.classList.toggle("hide", !(both3 && fMulerSlotVisible(1)));
     } catch (eT) {}
+    try { fMulerSyncViewerOrientation(); } catch (eOri) {}
     try { fSyncViewerSplit(); } catch (eSp) {}
     try { if (typeof fSyncMode2DUI === "function") fSyncMode2DUI(); } catch (eM) {}
     try { if (typeof fSyncMode2DUI2 === "function") fSyncMode2DUI2(); } catch (eM2) {}
@@ -1008,6 +1196,7 @@ function fMulerSetSlotKind(slot, kind) {
 function fSyncViewerSplit() {
   var split = document.getElementById("viewerSplit");
   if (!split) return;
+  try { if (typeof fMulerSyncViewerOrientation === "function") fMulerSyncViewerOrientation(); } catch (eOr) {}
   var show0 = fMulerSlotVisible(0), show1 = fMulerSlotVisible(1);
   try {
     var s0 = document.getElementById("viewerSlot0");
@@ -1019,44 +1208,77 @@ function fSyncViewerSplit() {
   } catch (eVis) {}
   var present = false;
   try { present = !!(typeof MuLERMoCScenario !== "undefined" && MuLERMoCScenario && MuLERMoCScenario.present); } catch (eP) {}
-  split.classList.toggle("hide", !(show0 && show1) || present);
-  try { split.setAttribute("aria-valuenow", String(Math.round(viewerSplitRatio * 100))); } catch (eV) {}
+  var both = !!(show0 && show1);
+  split.classList.toggle("hide", !both || present);
+  var horiz = fMulerViewerLayoutIsHorizontal();
+  var ratio = horiz ? viewerSplitRatioH : viewerSplitRatio;
+  try { split.setAttribute("aria-valuenow", String(Math.round(ratio * 100))); } catch (eV) {}
+  try { split.setAttribute("aria-orientation", horiz ? "vertical" : "horizontal"); } catch (eOA) {}
+  try {
+    var _lblKey = horiz ? "viewerSplitWidth" : "viewerSplitHeight";
+    var _lbl = (typeof fMulerT === "function") ? fMulerT(_lblKey) : "";
+    if (!_lbl || _lbl === _lblKey) _lbl = horiz ? "Αλλαγή πλάτους viewers" : "Αλλαγή ύψους viewers";
+    split.setAttribute("aria-label", _lbl);
+  } catch (eLbl) {}
+  try {
+    var stack = document.getElementById("viewerStack");
+    if (stack) {
+      stack.classList.toggle("bothVisible", both);
+      stack.style.setProperty("--mulerViewerSplit", String(ratio));
+    }
+  } catch (eSt) {}
 }
 
 // Separate viewers by dragging the divider (v59.13). Live-session only: the
-// ratio redistributes the existing combined height and is never stored in a
-// step. Default 0.5 keeps the old equal split until the author drags.
+// ratio redistributes the existing combined height/width along the active
+// layout axis and is never stored in a step. Default 0.5 keeps the old equal
+// split until the author drags.
 function fViewerSplitRatioClamp(r) {
   if (!(typeof r === "number") || !isFinite(r)) return 0.5;
   return Math.min(VIEWER_SPLIT_MAX, Math.max(VIEWER_SPLIT_MIN, r));
+}
+
+function fMulerCurrentSplitRatio() {
+  return fMulerViewerLayoutIsHorizontal() ? viewerSplitRatioH : viewerSplitRatio;
+}
+
+function fMulerSetCurrentSplitRatio(r) {
+  var c = fViewerSplitRatioClamp(r);
+  if (fMulerViewerLayoutIsHorizontal()) viewerSplitRatioH = c;
+  else viewerSplitRatio = c;
+  return c;
 }
 
 function fInitViewerSplitDrag() {
   var split = document.getElementById("viewerSplit");
   if (!split || split.__mulerSplitDrag) return;
   split.__mulerSplitDrag = true;
-  var rect2 = null, rect3 = null, ghost = null, dragging = false, lastY = 0;
+  var rect2 = null, rect3 = null, ghost = null, dragging = false, lastPos = 0, horizAxis = false;
 
-  function ratioFromY(y) {
-    if (!rect2 || !rect3) return viewerSplitRatio;
-    var total = rect2.height + rect3.height + 1;
-    if (!(total > 0)) return viewerSplitRatio;
-    return fViewerSplitRatioClamp((y - rect2.top) / total);
+  function ratioFromPos(pos) {
+    if (!rect2 || !rect3) return fMulerCurrentSplitRatio();
+    var total = horizAxis ? (rect2.width + rect3.width + 1) : (rect2.height + rect3.height + 1);
+    if (!(total > 0)) return fMulerCurrentSplitRatio();
+    var start = horizAxis ? rect2.left : rect2.top;
+    return fViewerSplitRatioClamp((pos - start) / total);
   }
-  function moveGhost(y) {
+  function moveGhost(pos) {
     if (!ghost) return;
-    ghost.style.top = Math.round(y) + "px";
+    if (horizAxis) ghost.style.left = Math.round(pos) + "px";
+    else ghost.style.top = Math.round(pos) + "px";
   }
   function cleanup() {
     dragging = false;
     try { document.body.classList.remove("viewerSplitDrag"); } catch (eB) {}
+    try { document.body.classList.remove("viewerSplitDragH"); } catch (eBH) {}
     try { if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost); } catch (eG) {}
     ghost = null;
     rect2 = rect3 = null;
   }
   function applyRatio(r) {
-    viewerSplitRatio = fViewerSplitRatioClamp(r);
-    try { split.setAttribute("aria-valuenow", String(Math.round(viewerSplitRatio * 100))); } catch (eV) {}
+    fMulerSetCurrentSplitRatio(r);
+    try { split.setAttribute("aria-valuenow", String(Math.round(fMulerCurrentSplitRatio() * 100))); } catch (eV) {}
+    try { fSyncViewerSplit(); } catch (eSp) {}
     try { fResizeViewers(); } catch (eR) { /* resize best-effort */ }
   }
 
@@ -1066,31 +1288,43 @@ function fInitViewerSplitDrag() {
     var h2 = document.getElementById("viewerSlot0");
     var h3 = document.getElementById("viewerSlot1");
     if (!h2 || !h3) return;
+    horizAxis = fMulerViewerLayoutIsHorizontal();
     rect2 = h2.getBoundingClientRect();
     rect3 = h3.getBoundingClientRect();
-    if (!(rect2.height > 0) || !(rect3.height > 0)) return;
+    var dim2 = horizAxis ? rect2.width : rect2.height;
+    var dim3 = horizAxis ? rect3.width : rect3.height;
+    if (!(dim2 > 0) || !(dim3 > 0)) return;
     dragging = true;
-    lastY = ev.clientY;
+    lastPos = horizAxis ? ev.clientX : ev.clientY;
     ghost = document.createElement("div");
     ghost.id = "viewerSplitGhost";
-    ghost.style.left = Math.round(rect2.left) + "px";
-    ghost.style.width = Math.round(rect2.width) + "px";
-    moveGhost(lastY);
+    if (horizAxis) {
+      ghost.style.top = Math.round(rect2.top) + "px";
+      ghost.style.height = Math.round(Math.max(rect2.height, rect3.height)) + "px";
+      ghost.style.width = "1px";
+      ghost.style.left = Math.round(lastPos) + "px";
+      try { document.body.classList.add("viewerSplitDragH"); } catch (eBH2) {}
+    } else {
+      ghost.style.left = Math.round(rect2.left) + "px";
+      ghost.style.width = Math.round(rect2.width) + "px";
+      moveGhost(lastPos);
+      try { document.body.classList.add("viewerSplitDrag"); } catch (eB2) {}
+    }
     try { document.body.appendChild(ghost); } catch (eA) { ghost = null; }
-    try { document.body.classList.add("viewerSplitDrag"); } catch (eB) {}
     try { split.setPointerCapture(ev.pointerId); } catch (eC) {}
     if (ev.preventDefault) ev.preventDefault();
   });
   document.addEventListener("pointermove", function (ev) {
     if (!dragging) return;
-    lastY = ev.clientY;
-    moveGhost(lastY);
+    lastPos = horizAxis ? ev.clientX : ev.clientY;
+    moveGhost(lastPos);
     if (ev.preventDefault) ev.preventDefault();
   }, { passive: false });
   document.addEventListener("pointerup", function (ev) {
     if (!dragging) return;
-    var y = (typeof ev.clientY === "number") ? ev.clientY : lastY;
-    var r = ratioFromY(y);
+    var pos = horizAxis ? ev.clientX : ev.clientY;
+    if (typeof pos !== "number" || !isFinite(pos)) pos = lastPos;
+    var r = ratioFromPos(pos);
     cleanup();
     applyRatio(r);
   });
@@ -1104,12 +1338,14 @@ function fInitViewerSplitDrag() {
   });
   split.addEventListener("keydown", function (ev) {
     if (!ev) return;
-    if (ev.key === "ArrowUp") {
+    var horiz = fMulerViewerLayoutIsHorizontal();
+    var cur = fMulerCurrentSplitRatio();
+    if (ev.key === "ArrowUp" || (horiz && ev.key === "ArrowLeft")) {
       ev.preventDefault();
-      applyRatio(viewerSplitRatio - 0.02);
-    } else if (ev.key === "ArrowDown") {
+      applyRatio(cur - 0.02);
+    } else if (ev.key === "ArrowDown" || (horiz && ev.key === "ArrowRight")) {
       ev.preventDefault();
-      applyRatio(viewerSplitRatio + 0.02);
+      applyRatio(cur + 0.02);
     } else if (ev.key === "Home") {
       ev.preventDefault();
       applyRatio(0.5);
@@ -22749,6 +22985,7 @@ function fViewerHeights2D3D(raw) {
       }
     } catch (ePb) { /* play-bar probe unavailable */ }
     var vc = document.getElementById("viewerCol");
+    var _horizLayout = (typeof fMulerViewerLayoutIsHorizontal === "function") && fMulerViewerLayoutIsHorizontal();
     var chrome = 0;
     // v60: show2D/show3D now track slot 0 / slot 1 visibility (h2/h3 stay the
     // two slot heights; in the default 2D+3D layout they match legacy names).
@@ -22779,7 +23016,8 @@ function fViewerHeights2D3D(raw) {
       for (var i = 0; i < kids.length; i++) {
         var k = kids[i];
         if (k === _slot0El || k === _slot1El || k.id === "viewerSlot0" || k.id === "viewerSlot1" ||
-            k.id === "viewerPaneParking" || k.id === "jsmeNomeclatureDIV" || k.id === "jsmeNomeclatureDIV2" ||
+            k.id === "viewerStack" || k.id === "viewerPaneParking" ||
+            k.id === "jsmeNomeclatureDIV" || k.id === "jsmeNomeclatureDIV2" ||
             k.id === "view3DHost" || k.id === "view3DHost2") {
           continue;
         }
@@ -22844,29 +23082,40 @@ function fViewerHeights2D3D(raw) {
     // still trims.
     var each2 = each, each3 = each;
     if (!raw && n === 2) {
-      var splitTotal = 0;
-      if (viewerBothH != null) {
-        // "full" fills the live viewport instead of a stored px total.
-        splitTotal = viewerBothH === "full"
-          ? Math.round(total - chrome)
-          : Math.round(viewerBothH);
-        if (viewerBothH !== "full") {
-          if (splitTotal < VIEWER_BOTH_MIN) splitTotal = VIEWER_BOTH_MIN;
-          if (splitTotal > VIEWER_BOTH_MAX) splitTotal = VIEWER_BOTH_MAX;
+      if (_horizLayout) {
+        // Horizontal layout: side-by-side panes share the single-viewer height;
+        // the combined-height (viewerBothH) setting is vertical-only.
+        var rowH = Math.max(eachFull, VIEWER_MIN_H);
+        if (viewerMaxH != null && viewerMaxH !== "full") {
+          var rowCap = Number(viewerMaxH);
+          if (isFinite(rowCap) && rowCap > 0) rowH = Math.max(VIEWER_MIN_H, Math.min(rowH, rowCap));
         }
+        each2 = each3 = rowH;
       } else {
-        // Legacy Auto: keep the old equal share as the total.
-        splitTotal = each * 2;
-      }
-      if (splitTotal > 0) {
-        if (Math.abs(viewerSplitRatio - 0.5) < 0.0001) {
-          // Preserve the historic equal-split pixel rounding exactly.
-          each2 = each3 = Math.round(splitTotal / 2);
+        var splitTotal = 0;
+        if (viewerBothH != null) {
+          // "full" fills the live viewport instead of a stored px total.
+          splitTotal = viewerBothH === "full"
+            ? Math.round(total - chrome)
+            : Math.round(viewerBothH);
+          if (viewerBothH !== "full") {
+            if (splitTotal < VIEWER_BOTH_MIN) splitTotal = VIEWER_BOTH_MIN;
+            if (splitTotal > VIEWER_BOTH_MAX) splitTotal = VIEWER_BOTH_MAX;
+          }
         } else {
-          var minRatio = splitTotal > 2 * VIEWER_MIN_H ? VIEWER_MIN_H / splitTotal : 0.5;
-          var splitRatio = Math.min(Math.max(viewerSplitRatio, minRatio), 1 - minRatio);
-          each2 = Math.round(splitTotal * splitRatio);
-          each3 = splitTotal - each2;
+          // Legacy Auto: keep the old equal share as the total.
+          splitTotal = each * 2;
+        }
+        if (splitTotal > 0) {
+          if (Math.abs(viewerSplitRatio - 0.5) < 0.0001) {
+            // Preserve the historic equal-split pixel rounding exactly.
+            each2 = each3 = Math.round(splitTotal / 2);
+          } else {
+            var minRatio = splitTotal > 2 * VIEWER_MIN_H ? VIEWER_MIN_H / splitTotal : 0.5;
+            var splitRatio = Math.min(Math.max(viewerSplitRatio, minRatio), 1 - minRatio);
+            each2 = Math.round(splitTotal * splitRatio);
+            each3 = splitTotal - each2;
+          }
         }
       }
     } else if (n === 1 && !raw) {
@@ -22895,15 +23144,26 @@ function fViewerHeights2D3D(raw) {
     // applies to auto split, stored px caps and "Full".
     try {
       var _w2 = 0, _w3 = 0;
-      try { if (vc && vc.clientWidth > 0) _w2 = Math.max(vc.clientWidth - 4, 50); } catch (eW2) {}
-      try {
-        var _s1w = document.getElementById("viewerSlot1");
-        if (_s1w && _s1w.clientWidth > 0) _w3 = _s1w.clientWidth;
-        else { var _c3 = document.getElementById("nomeclature3D"); if (_c3 && _c3.clientWidth > 0) _w3 = _c3.clientWidth; }
-      } catch (eW3) {}
+      if (_horizLayout) {
+        var _s0wEl = document.getElementById("viewerSlot0");
+        var _s1wEl = document.getElementById("viewerSlot1");
+        var _vwRaw = (vc && vc.clientWidth > 0) ? Math.max(vc.clientWidth - 4, 50) : 0;
+        var _innerW = Math.max(_vwRaw - 1, 50);
+        var _rH = (typeof viewerSplitRatioH === "number" && isFinite(viewerSplitRatioH)) ? viewerSplitRatioH : 0.5;
+        var _w0calc = Math.round(_innerW * _rH);
+        _w2 = (_s0wEl && _s0wEl.clientWidth > 0) ? _s0wEl.clientWidth : (_vwRaw > 0 ? _w0calc : 0);
+        _w3 = (_s1wEl && _s1wEl.clientWidth > 0) ? _s1wEl.clientWidth : (_vwRaw > 0 ? Math.max(_innerW - _w0calc, 50) : 0);
+      } else {
+        try { if (vc && vc.clientWidth > 0) _w2 = Math.max(vc.clientWidth - 4, 50); } catch (eW2) {}
+        try {
+          var _s1w = document.getElementById("viewerSlot1");
+          if (_s1w && _s1w.clientWidth > 0) _w3 = _s1w.clientWidth;
+          else { var _c3 = document.getElementById("nomeclature3D"); if (_c3 && _c3.clientWidth > 0) _w3 = _c3.clientWidth; }
+        } catch (eW3) {}
+      }
       if (show2D && _w2 > 0 && out.h2 > _w2) out.h2 = _w2;
       if (show3D && _w3 > 0 && out.h3 > _w3) out.h3 = _w3;
-      var _wF = _w2 > 0 ? _w2 : _w3;
+      var _wF = _horizLayout ? Math.max(_w2 || 0, _w3 || 0) : (_w2 > 0 ? _w2 : _w3);
       if (_wF > 0 && out.full > _wF) out.full = _wF;
     } catch (eW) { /* width clamp best-effort */ }
   } catch (eH) { /* measuring unavailable */ }
@@ -22931,13 +23191,23 @@ function fMulerSlotIndexOf(el) {
 }
 
 function fResizeViewers() {
+  try { if (typeof fMulerSyncViewerOrientation === "function") fMulerSyncViewerOrientation(); } catch (eOri) {}
   var vh = fViewerHeights2D3D();
   var vc = document.getElementById("viewerCol");
   if (!vc) return;
+  var horiz = (typeof fMulerViewerLayoutIsHorizontal === "function") && fMulerViewerLayoutIsHorizontal();
   var vw = 0;
   try { vw = Math.round(vc.clientWidth); } catch (eV) { vw = 0; }
   if (!(vw > 0)) return;
   var aw = Math.max(vw - 4, 50);
+  var slotWidthFor = function (slotIdx, fallback) {
+    if (!horiz) return fallback;
+    try {
+      var se = document.getElementById(slotIdx === 0 ? "viewerSlot0" : "viewerSlot1");
+      if (se && se.clientWidth > 0) return Math.max(Math.round(se.clientWidth), 50);
+    } catch (eSW) {}
+    return fallback;
+  };
   var fallbackH = function (w) { return Math.round((w * 220) / 480); };
   var heightForSlot = function (slot, width, fallbackMul) {
     var h = slot === 0 ? vh.h2 : vh.h3;
@@ -22986,12 +23256,13 @@ function fResizeViewers() {
   var svgH = 0;
   if (svg) {
     var div2 = document.getElementById("jsmeNomeclatureDIV");
-    svgH = heightForSlot(fMulerSlotIndexOf(div2), aw, 200);
-    svg.style.width = aw + "px";
+    var svgW = slotWidthFor(fMulerSlotIndexOf(div2), aw);
+    svgH = heightForSlot(fMulerSlotIndexOf(div2), svgW, 200);
+    svg.style.width = svgW + "px";
     svg.style.height = svgH + "px";
     try {
       if (typeof jsmeNomeclatureApplet !== "undefined" && jsmeNomeclatureApplet && jsmeNomeclatureApplet.setSize) {
-        jsmeNomeclatureApplet.setSize(aw, svgH);
+        jsmeNomeclatureApplet.setSize(svgW, svgH);
       }
     } catch (eS) {}
   }
@@ -22999,10 +23270,12 @@ function fResizeViewers() {
     var _edDiv = document.getElementById("jsmeEditDraft");
     if (_edDiv && _edDiv.offsetParent !== null &&
         typeof jsmeEditDraftApplet !== "undefined" && jsmeEditDraftApplet && jsmeEditDraftApplet.setSize) {
-      if (!(svgH > 0)) svgH = heightForSlot(fMulerSlotIndexOf(document.getElementById("jsmeNomeclatureDIV")), aw, 200);
-      _edDiv.style.width = aw + "px";
+      var _edSlot = fMulerSlotIndexOf(document.getElementById("jsmeNomeclatureDIV"));
+      var _edW = slotWidthFor(_edSlot, aw);
+      if (!(svgH > 0)) svgH = heightForSlot(_edSlot, _edW, 200);
+      _edDiv.style.width = _edW + "px";
       _edDiv.style.height = svgH + "px";
-      jsmeEditDraftApplet.setSize(aw, svgH);
+      jsmeEditDraftApplet.setSize(_edW, svgH);
     }
   } catch (eE) {}
   // 2D secondary: size its applet/SVG box to slot 1 when comparing two 2Ds.
@@ -23010,11 +23283,13 @@ function fResizeViewers() {
     var svg2 = document.getElementById("jsmeNomeclatureSVG2");
     if (svg2 && fMulerBothSlots2D()) {
       var div2b = document.getElementById("jsmeNomeclatureDIV2");
-      var h2b = heightForSlot(fMulerSlotIndexOf(div2b), aw, 200);
-      svg2.style.width = aw + "px";
+      var div2bSlot = fMulerSlotIndexOf(div2b);
+      var svgW2 = slotWidthFor(div2bSlot, aw);
+      var h2b = heightForSlot(div2bSlot, svgW2, 200);
+      svg2.style.width = svgW2 + "px";
       svg2.style.height = h2b + "px";
       if (jsmeNomeclatureApplet2 && typeof jsmeNomeclatureApplet2.setSize === "function") {
-        jsmeNomeclatureApplet2.setSize(aw, h2b);
+        jsmeNomeclatureApplet2.setSize(svgW2, h2b);
       }
       mulerSecondary2DLastScale = null;
     }

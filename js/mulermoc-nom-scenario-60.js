@@ -583,6 +583,9 @@ function fScenarioApplyViewerSlotsStep(step) {
   try {
     var vs = fScenarioNormViewerSlots(step && step.viewerSlots);
     var show = (step && step.show) || {};
+    if (typeof mulerViewerLayout !== "undefined") {
+      mulerViewerLayout = (step && step.viewerLayout === "horizontal") ? "horizontal" : "vertical";
+    }
     if (vs) {
       var k0 = vs[0].kind, k1 = vs[1].kind;
       if (typeof mulerViewerSlots !== "undefined") {
@@ -720,6 +723,8 @@ function fScenarioCapture() {
     selectedMol: mol,
     mode2D: fScenarioG("mode2D", "condensed"),
     viewerSlots: _capSlots,
+    viewerLayout: (typeof fMulerViewerLayoutPref === "function") ? fMulerViewerLayoutPref()
+      : ((typeof mulerViewerLayout !== "undefined" && mulerViewerLayout === "horizontal") ? "horizontal" : "vertical"),
     mainChainMode: fScenarioG("mainChainMode", "algorithmic"),
     chainIdx: menuOnly ? 0 : fScenarioValidChainIdx(fScenarioG("mainChainPoolIdx", 0)),
     etherNamingMode: fScenarioG("etherNamingMode", "iupac"),
@@ -1339,6 +1344,7 @@ function fScenarioDefaults(step, i) {
     menuGroups: ["molecules"],
     view3D: { style: "ballnstick", spin: false, showH: true, atomSymbols: true, moveto: null },
     viewerSlots: null,
+    viewerLayout: "vertical",
     show: {
       menu: false, viewerButtons: false, viewerSettings: false,
       viewers: { "2D": true, "3D": true },
@@ -1357,6 +1363,8 @@ function fScenarioDefaults(step, i) {
   out.show.viewers = Object.assign({}, d.show.viewers, (step.show || {}).viewers || {});
   var _vsRaw = step.viewerSlots;
   out.viewerSlots = fScenarioNormViewerSlots(_vsRaw);
+  out.viewerLayout = (step.viewerLayout === "horizontal" || step.viewerLayout === "vertical")
+    ? step.viewerLayout : "vertical";
   var _svRaw = (step.show || {}).slotVisible;
   out.show.slotVisible = Array.isArray(_svRaw) && _svRaw.length === 2
     ? [!!_svRaw[0], !!_svRaw[1]] : null;
@@ -1827,6 +1835,8 @@ function fScenarioStashAuthorSettings() {
       secondary2DModePref: (typeof mulerSecondary2DModePref !== "undefined" ? mulerSecondary2DModePref : "skeletal"),
       vis3D: (typeof vis3D !== "undefined" ? vis3D : "ballnstick"),
       secondary3DStyle: (typeof mulerSecondary3DStyle !== "undefined" ? mulerSecondary3DStyle : "spacefill"),
+      viewerLayout: (typeof fMulerViewerLayoutPref === "function") ? fMulerViewerLayoutPref()
+        : ((typeof mulerViewerLayout !== "undefined" && mulerViewerLayout === "horizontal") ? "horizontal" : "vertical"),
     },
     nameExpanded: !!window.nameExpanded,
     menuCollapsed: (function () { try { var m = document.getElementById("menuCol"); return !!(m && m.classList && m.classList.contains("collapsed")); } catch (e) { return false; } })(),
@@ -1878,6 +1888,9 @@ function fScenarioRestoreAuthorSettings() {
       }
       if (typeof vis3D !== "undefined") vis3D = _ss.vis3D || "ballnstick";
       if (typeof mulerSecondary3DStyle !== "undefined") mulerSecondary3DStyle = _ss.secondary3DStyle || "spacefill";
+      if (typeof mulerViewerLayout !== "undefined") {
+        mulerViewerLayout = _ss.viewerLayout === "horizontal" ? "horizontal" : "vertical";
+      }
       try { if (typeof fSyncMode2DUI === "function") fSyncMode2DUI(); } catch (eM2UI) {}
       try { if (typeof fSyncMode2DUI2 === "function") fSyncMode2DUI2(); } catch (eM22UI) {}
       try { if (typeof fSyncStyle3DUI === "function") fSyncStyle3DUI(); } catch (eS3UI) {}
@@ -5594,6 +5607,14 @@ function fScenarioChrome(show) {
 // authoring turns off — only the UI hides and pick mode disengages.
 function fScenarioSetAuthoring(on) {
   MuLERMoCScenario.authoring = !!on;
+  try {
+    var _prevLayoutEff = (typeof mulerViewerLayoutEff !== "undefined") ? mulerViewerLayoutEff : "";
+    if (typeof fMulerSyncViewerOrientation === "function") fMulerSyncViewerOrientation();
+    if (typeof mulerViewerLayoutEff !== "undefined" && mulerViewerLayoutEff !== _prevLayoutEff) {
+      if (typeof fMulerApplyViewerLayout === "function") fMulerApplyViewerLayout();
+      else if (typeof fResizeViewers === "function") fResizeViewers();
+    }
+  } catch (eOriAuth) {}
   if (!MuLERMoCScenario.authoring) {
     fScenarioNoteEditorClose();
     MuLERMoCScenario.menuPickMode = false;

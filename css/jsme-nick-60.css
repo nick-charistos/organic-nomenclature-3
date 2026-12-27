@@ -635,6 +635,7 @@ footer span.molwaveLogoSub {
    fScenarioCapture) are the backstops. */
 #pageContainer.drafting #menuCol,
 #pageContainer.drafting #secondViewerBtn,
+#pageContainer.drafting #viewerLayoutBtn,
 #pageContainer.drafting #viewerSettingsBtn,
 /* #pageContainer.drafting #nameAnalysis, */
 #pageContainer.drafting #nameSettingsBtnDiv,
@@ -950,6 +951,28 @@ footer span.molwaveLogoSub {
   touch-action: none;
 }
 
+/* Horizontal (left/right) viewer layout: vertical hairline + column grab lane. */
+#viewerCol[data-viewer-layout="horizontal"] #viewerSplit {
+  width: 1px;
+  height: auto;
+  flex: 0 0 1px;
+  align-self: stretch;
+}
+
+#viewerCol[data-viewer-layout="horizontal"] #viewerSplit::before {
+  left: -7px;
+  right: -7px;
+  top: 0;
+  bottom: 0;
+  cursor: col-resize;
+}
+
+body.viewerSplitDragH,
+body.viewerSplitDragH * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
 .viewerSplit:hover,
 .viewerSplit:focus-visible {
   background: var(--darkBlue);
@@ -973,16 +996,6 @@ body.viewerSplitDrag * {
   z-index: 4000;
   pointer-events: none;
   box-shadow: 0 0 0 1px rgba(27, 39, 93, 0.25);
-}
-
-#viewerCol:has(#viewerSplit:not(.hide)) #jsmeNomeclatureDIV {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-#viewerCol:has(#viewerSplit:not(.hide)) #view3DHost {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
 }
 
 .nativeOption {
@@ -1605,19 +1618,22 @@ body.viewerSplitDrag * {
    would spill past the column's left edge (#viewerCol is overflow:hidden). Its
    bubble is left-aligned instead, shifting it right into the column (skin:
    shared). */
-#secondViewerBtn[data-tooltip]::after {
+#secondViewerBtn[data-tooltip]::after,
+#viewerLayoutBtn[data-tooltip]::after {
   left: 0;
   right: auto;
   transform: none;
 }
 
-#secondViewerBtn[data-tooltip]::before {
+#secondViewerBtn[data-tooltip]::before,
+#viewerLayoutBtn[data-tooltip]::before {
   left: 12px;
   right: auto;
   transform: none;
 }
 
-#secondViewerBtn {
+#secondViewerBtn,
+#viewerLayoutBtn {
   padding: 2px;
 }
 
@@ -1633,6 +1649,47 @@ body.viewerSplitDrag * {
 
 #secondViewerBtn.active .secondViewerPane {
   fill: currentColor;
+}
+
+#viewerLayoutControl {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#viewerLayoutBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: auto;
+  padding: 2px 3px;
+}
+
+#viewerLayoutBtn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+#viewerLayoutIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#viewerLayoutBtn[aria-expanded="true"] {
+  background-color: var(--darkBlue);
+  color: #fff;
+}
+
+#viewerLayoutMenu {
+  top: calc(100% + 4px);
+  bottom: auto;
+  left: 0;
+  right: auto;
+  min-width: 195px;
+  z-index: 420;
 }
 
 .panelTitleSpan {
@@ -4236,6 +4293,33 @@ color: var(--veryLightEarth);
 
 
 /* ?? v60 two-slot viewer (each slot can host a 2D or 3D pane) ????????????? */
+#viewerStack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+#viewerCol[data-viewer-layout="horizontal"] {
+  max-width: 860px;
+}
+#viewerCol[data-viewer-layout="horizontal"] #viewerStack {
+  flex-direction: row;
+  align-items: stretch;
+}
+#viewerCol[data-viewer-layout="horizontal"] #viewerStack.bothVisible #viewerSlot0 {
+  flex: 0 0 calc((100% - 1px) * var(--mulerViewerSplit, 0.5));
+}
+#viewerCol[data-viewer-layout="horizontal"] #viewerStack.bothVisible #viewerSlot1 {
+  flex: 1 1 0;
+}
+#viewerCol[data-viewer-layout="horizontal"] #viewerSlot0,
+#viewerCol[data-viewer-layout="horizontal"] #viewerSlot1 {
+  flex: 1 1 0;
+  min-width: 0;
+}
+#viewerCol[data-viewer-layout="horizontal"] #viewerBothHeightSetting {
+  display: none;
+}
 .viewerSlot {
   position: relative;
   border-radius: inherit;
@@ -4312,6 +4396,27 @@ color: var(--veryLightEarth);
 #viewerCol:has(#viewerSplit:not(.hide)) #viewerSlot1 > .viewerHost {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
+}
+/* Horizontal layout: inner corners are the left/right edges instead of top/bottom. */
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot0 > #jsmeNomeclatureDIV,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot0 > #jsmeNomeclatureDIV2,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot0 > .viewerHost,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot1 > #jsmeNomeclatureDIV,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot1 > #jsmeNomeclatureDIV2,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot1 > .viewerHost {
+  border-radius: inherit;
+}
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot0 > #jsmeNomeclatureDIV,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot0 > #jsmeNomeclatureDIV2,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot0 > .viewerHost {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot1 > #jsmeNomeclatureDIV,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot1 > #jsmeNomeclatureDIV2,
+#viewerCol[data-viewer-layout="horizontal"]:has(#viewerSplit:not(.hide)) #viewerSlot1 > .viewerHost {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }
 /* The 2D/3D type switch is authoring/explore chrome, not presentation chrome. */
 #pageContainer.presenting .viewerKindSwitch {

@@ -1,4 +1,4 @@
-# Schema v3 freeze — implementation plan (v60.01)
+# Schema v3 freeze — implementation plan (v60.02)
 
 Status: **M1 + M2 implemented** (v59.41, 2026-12-22); **v59.42** removes the
 legacy JS export (Export JSON only), moves the validator rules to the shared
@@ -11,8 +11,8 @@ pool preserved, not regenerated); **v59.46** adds the M5 per-file dev loader
 `MulerDataReady`, `menuIndex`) and migrates the 154 built-ins to
 `molecules/builtin/*.json` (M6; `representations.skeletal` optional for
 methane); v59.47 keeps inline-3D custom records on `sdf3D` (`file3D = null`);
-v59.48 forces Arial on 2D SVG labels in Firefox; v60.00/v60.01 fork the source
-to `*-60.*` with no v3 record-shape change (viewer-slot scenario fields only).
+v59.48 forces Arial on 2D SVG labels in Firefox; v60.00–v60.02 fork the source
+to `*-60.*` with no v3 record-shape change (viewer-slot/layout scenario fields only).
 Files:
 `molecules/schema.json`, both samples, the v3 export builder (`fMolRecordV3`
 in `molview-59`) and `tools/muler-harness/validate-molecule.js` (thin CLI). Owner

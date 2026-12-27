@@ -1,6 +1,6 @@
 # Docs index
 
-Current tree is **v60** (`mulermoc-nom-60.html`, `?v=60.01`). This page separates
+Current tree is **v60** (`mulermoc-nom-60.html`, `?v=60.02`). This page separates
 current guidance from historical records.
 
 ## Current / source of truth
@@ -38,7 +38,10 @@ current guidance from historical records.
   steps store additive `viewerSlots`/`show.slotVisible`; the title bar uses a
   single second-viewer on/off button, secondary 3D defaults to spacefill, and
   secondary 2D has mapped hover/picks and mapped numbering. **v60.01** carries
-  those follow-ups + `?v=60.01` asset refs. The generated closed build moved to
+  those follow-ups; **v60.02** adds horizontal (left/right) viewer layout with
+  the `#viewerLayoutControl` icon dropdown (available in scenario authoring,
+  including pinned/narrow), axis-aware split drag, responsive vertical fallback
+  and additive scenario `viewerLayout`, plus `?v=60.02` asset refs. The generated closed build moved to
   **v61** (`tools/muler-harness/build-release.js`, release
   `61-59.50-e3f5da1c`, `mulermoc-nom-61.html` + `js/*-61.js`, manifest
   `molecules/index.json`).

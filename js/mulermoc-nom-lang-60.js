@@ -94,6 +94,11 @@ var MULER_STRINGS = {
   show2D: { gr: "Εμφάνιση 2D", en: "Show 2D" },
   show3D: { gr: "Εμφάνιση 3D", en: "Show 3D" },
   secondViewer: { gr: "Δεύτερος viewer", en: "Second viewer" },
+  viewerLayout: { gr: "Διάταξη viewers", en: "Viewer layout" },
+  layoutHorizontal: { gr: "Οριζόντια διάταξη", en: "Horizontal layout" },
+  layoutVertical: { gr: "Κάθετη διάταξη", en: "Vertical layout" },
+  viewerSplitHeight: { gr: "Αλλαγή ύψους viewers", en: "Resize viewers (height)" },
+  viewerSplitWidth: { gr: "Αλλαγή πλάτους viewers", en: "Resize viewers (width)" },
   editMol: { gr: "Επεξεργασία μορίου", en: "Edit molecule" },
   newMol: { gr: "Νέο μόριο", en: "New molecule" },
   editNeedsMol: { gr: "Επίλεξε μόριο για επεξεργασία.", en: "Select a molecule to edit." },
@@ -642,6 +647,8 @@ function fMulerPaintStaticChrome() {
     var _svb = document.getElementById("secondViewerBtn");
     if (_svb) _svb.setAttribute("aria-label", fMulerT("secondViewer"));
   } catch (eSVB) {}
+  try { if (typeof fMulerSyncViewerOrientation === "function") fMulerSyncViewerOrientation(); } catch (eLO) {}
+  try { if (typeof fSyncViewerSplit === "function") fSyncViewerSplit(); } catch (eLS) {}
   setTip("#editMolBtn", fMulerT("editMol"));
   setTip("#selectAtomsBtn", fMulerT("selectAtoms"));
   setTip("#newMolBtn", fMulerT("newMol"));

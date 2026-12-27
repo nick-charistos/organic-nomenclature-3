@@ -18,8 +18,8 @@
 
 <title>MolWave: Ονοματολογία Οργανικών Ενώσεων</title>
 
-  <link rel="stylesheet" href="css/jsme-nick-60.css?v=60.01" />
-  <link rel="stylesheet" href="css/mulermoc-nom-scenario-60.css?v=60.01" />
+  <link rel="stylesheet" href="css/jsme-nick-60.css?v=60.02" />
+  <link rel="stylesheet" href="css/mulermoc-nom-scenario-60.css?v=60.02" />
 
   <script src="jsme/jsme.nocache.js"></script>
   <script src="js/vendor/jquery/jquery-4.0.0.min.js"></script>
@@ -195,6 +195,8 @@
               </div>
             </div>
 
+            <!-- Viewer stack: vertical by default, row in horizontal viewer layout -->
+            <div id="viewerStack" class="VFlex">
             <!-- Viewer slots (v60): each slot can show 2D or 3D; panes move into slots by fMulerApplyViewerLayout -->
             <div id="viewerSlot0" class="viewerSlot" data-viewer-slot="0">
               <!--JSME 2D -->
@@ -378,6 +380,7 @@
                 </div>
               </div>
             </div>
+            </div>
           </div>
 
           <!-- right column -->
@@ -405,23 +408,23 @@
     </footer>
   </div>
 
-  <script src="js/jsme-nick-nomeclature-moc2-data_60.js?v=60.01"></script>
-<script src="js/mulermoc-nom-record-60.js?v=60.01"></script>
-<script src="js/mulermoc-nom-loader-60.js?v=60.01"></script>
+  <script src="js/jsme-nick-nomeclature-moc2-data_60.js?v=60.02"></script>
+<script src="js/mulermoc-nom-record-60.js?v=60.02"></script>
+<script src="js/mulermoc-nom-loader-60.js?v=60.02"></script>
   <!-- Accepted custom molecules (v54 Stage 2): save one MULERMOC_<name>_data.js
        per molecule from Ρυθμίσεις → Προσαρμοσμένα μόρια. Drop collected
        files next to the data file and register each one, e.g.:
-       <script src="js/MULERMOC_dimethyl_ether_data.js?v=60.01"></script> -->
-  <script src="js/ui-icons.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-tooltip-60.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-core-60.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-molview-60.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-teaching-60.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-note-60.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-scenario-60.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-iupac-60.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-lang-60.js?v=60.01"></script>
-  <script src="js/mulermoc-nom-name-en-60.js?v=60.01"></script>
+       <script src="js/MULERMOC_dimethyl_ether_data.js?v=60.02"></script> -->
+  <script src="js/ui-icons.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-tooltip-60.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-core-60.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-molview-60.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-teaching-60.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-note-60.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-scenario-60.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-iupac-60.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-lang-60.js?v=60.02"></script>
+  <script src="js/mulermoc-nom-name-en-60.js?v=60.02"></script>
   <script>
     window.JSApplet = window.JSApplet || {};
   </script>

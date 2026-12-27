@@ -76,6 +76,7 @@ progress tracking, server storage.
       "audio": {"narrate": false},
       "view3D": {"style": "ballnstick", "spin": false, "showH": true, "atomSymbols": true,
                  "moveto": "moveto 0.0 {...} ...;"},
+      "viewerLayout": "vertical",
       "show": {
         "menu": true,
         "viewerButtons": false,
@@ -204,6 +205,18 @@ Visibility rules:
   v50 side layout skips that subtraction only while a left/right side
   rail is actually applied (the card is a fourth flex item beside the app,
   not above it); narrow-screen/top fallback still subtracts.
+* `viewerLayout` (additive, v60.02; `"vertical"` | `"horizontal"`, default
+  `"vertical"`) sets the viewer stack orientation (top/bottom vs left/right).
+  Captured from the live layout preference, normalized in `fScenarioDefaults`,
+  applied before slots (`fScenarioApplyViewerSlotsStep`), stashed/restored for
+  authoring and preserved across Present/Exit; legacy steps render vertical.
+  Horizontal applies when the viewer column is ≥ 560px or during scenario
+  authoring (the layout dropdown stays available/enabled there, including
+  pinned/narrow authoring; Present/explore hide it and stack vertically below
+  560px, keeping the preference), widens the viewer column to 860px, uses
+  `viewerSplitRatioH` for the left/right split, and hides
+  `show.viewerBothHeight` (horizontal panes share the single-viewer height;
+  `viewerBothH` stays vertical-only).
 * `show.viewerBothHeight` (additive, v48; number px | `"full"` | `null`, default
   `null` = Auto) sets the **combined** 2D+3D height of the viewers when
   **two** are visible — each viewer takes half. Auto keeps the equal split
@@ -648,7 +661,7 @@ Done in v43 (`mulermoc-nom-43.html`, last suffixed copy; carried through v44 int
    assertions (manual click-through pending).
 6. ✅ CHANGELOG v43 entry (`index.html` → 43 in repo3 only).
 
-Status: v60 is live (`index.html` → v60 — two-slot 2D/3D viewer with per-slot type buttons, a single second-viewer on/off toggle and additive step fields `viewerSlots`/`show.slotVisible` for linked dual-2D/dual-3D comparisons, over scenario quiz steps with student mode, stored required component set, deferred menu quizzes with switchable types, the master-checkbox/component-tag editor, and v58.44 idle start with an author-chosen start component + `.scQuizStartPrompt` (v59.04 makes quiz steps settings-only); v59.02–v59.51 add the rule-grouping removal, orchid selection accent, step-open preview, mobile authoring, native viewer controls, the 2D/3D representation icon dropdowns, 3D sticks labels, the draggable 2D/3D split, 3D label/zoom correction, the empty authoring title, the split/draft 3D fixes, the sticky 3D highlight freshness guard and the echo zoom-100 font bake (numbers and pick echoes scale with zoom like the labels); 3D atom/bond picking via JSmol `pickCallback`; 2D atom/bond quizzes; step drawer rebuilt in v58.14–v58.16; unified inline/modal rich note editor with WYSIWYG + HTML source, lazy legacy-text upgrade, staged Apply/Cancel and dirty-close confirm; safe rich HTML notes, rule-table components, compact icon toolbar, 154 molecules, and a Snap-free native `MuSVG` 2D overlay; default preload `scenarios/Το_όνομα_της_κύριας_ανθρακικής_αλυσίδας.scenario.json`; see `CHANGELOG.md [v60]`/`[v59]`). It retains the v51 rich notes, the v50 per-step presentation text position (top/left/right fourth-column sticky rail) + persistent naming shell, and the v49 MSc-student import (see `CHANGELOG.md [v57]`/`[v56]`/`[v51]`/`[v50]`/`[v49]`); `*59*`–`*44*` runnable at root; scenario exports still write `"app": "mulermoc-nom-44"` (informational) and import accepts legacy files incl. `diagramatic` mode2D, coerced. Then quizzes/games on the
+Status: v60 is live (`index.html` → v60 — two-slot 2D/3D viewer with per-slot type buttons, a single second-viewer on/off toggle, a vertical/horizontal layout icon dropdown (available in authoring) and additive step fields `viewerSlots`/`viewerLayout`/`show.slotVisible` for linked dual-2D/dual-3D comparisons, over scenario quiz steps with student mode, stored required component set, deferred menu quizzes with switchable types, the master-checkbox/component-tag editor, and v58.44 idle start with an author-chosen start component + `.scQuizStartPrompt` (v59.04 makes quiz steps settings-only); v59.02–v59.51 add the rule-grouping removal, orchid selection accent, step-open preview, mobile authoring, native viewer controls, the 2D/3D representation icon dropdowns, 3D sticks labels, the draggable 2D/3D split, 3D label/zoom correction, the empty authoring title, the split/draft 3D fixes, the sticky 3D highlight freshness guard and the echo zoom-100 font bake (numbers and pick echoes scale with zoom like the labels); 3D atom/bond picking via JSmol `pickCallback`; 2D atom/bond quizzes; step drawer rebuilt in v58.14–v58.16; unified inline/modal rich note editor with WYSIWYG + HTML source, lazy legacy-text upgrade, staged Apply/Cancel and dirty-close confirm; safe rich HTML notes, rule-table components, compact icon toolbar, 154 molecules, and a Snap-free native `MuSVG` 2D overlay; default preload `scenarios/Το_όνομα_της_κύριας_ανθρακικής_αλυσίδας.scenario.json`; see `CHANGELOG.md [v60]`/`[v59]`). It retains the v51 rich notes, the v50 per-step presentation text position (top/left/right fourth-column sticky rail) + persistent naming shell, and the v49 MSc-student import (see `CHANGELOG.md [v57]`/`[v56]`/`[v51]`/`[v50]`/`[v49]`); `*59*`–`*44*` runnable at root; scenario exports still write `"app": "mulermoc-nom-44"` (informational) and import accepts legacy files incl. `diagramatic` mode2D, coerced. Then quizzes/games on the
 same reuse contract. The stepper's main-chain pool index is captured per step (`chainIdx`, v47 additive) and re-asserted on apply; only the transient EXPLORE walk UI position is not step state.
 
 ## 8. Open questions for development (moveto timing closed 2026-10-04)
