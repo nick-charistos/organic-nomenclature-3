@@ -20416,6 +20416,8 @@ function fMuler3DNumPositions(layer) {
     var xs = fJSmolEvaluateVar(jmolAppletNomeclature, "{*}.sx.all");
     var ys = fJSmolEvaluateVar(jmolAppletNomeclature, "{*}.sy.all");
     if (!Array.isArray(xs) || !Array.isArray(ys) || !xs.length || xs.length !== ys.length) return null;
+    var zs = fJSmolEvaluateVar(jmolAppletNomeclature, "{*}.sz.all");
+    if (!Array.isArray(zs) || zs.length !== xs.length) zs = null;
     var cont = document.getElementById("nomeclature3D");
     if (!cont) return null;
     var canvas = cont.querySelector("canvas");
@@ -20429,13 +20431,17 @@ function fMuler3DNumPositions(layer) {
     var ox = cr.left - lr.left, oy = cr.top - lr.top;
     var pts = [];
     for (var i = 0; i < xs.length; i++) {
-      pts.push({ x: ox + xs[i] / sxk, y: oy + h - ys[i] / syk });
+      pts.push({
+        x: ox + xs[i] / sxk,
+        y: oy + h - ys[i] / syk,
+        z: zs ? zs[i] : null,
+      });
     }
     return pts;
   } catch (e) { return null; }
 }
 
-function fMuler3DNumMarkup(kind, entries, positions) {
+function fMuler3DNumBadgeRecords(kind, entries, positions) {
   var out = [];
   var fontPx = MULER_3D_NUMBER_FONT;
   var atomR = 9, gap = 6;
@@ -20459,10 +20465,14 @@ function fMuler3DNumMarkup(kind, entries, positions) {
     var y2 = Math.round(cy + metrics.r);
     if (y2 >= y1) y2 = y1 - 2;
     var idPrefix = kind === "pick" ? "muler3DSeq" : "muler3DNum";
-    out.push("<line class='muler3DLeader' pointer-events='none' x1='" + cx + "' y1='" + y1 + "' x2='" + cx + "' y2='" + y2 + "' stroke='" + color + "' stroke-width='1.5' stroke-opacity='0.75'/>");
-    out.push(fNumberBadgeMarkup(ent.index, cx, cy, fontPx, color, emphasized, idPrefix, idPrefix));
+    out.push({
+      z: (typeof p.z === "number" && isFinite(p.z)) ? p.z : null,
+      markup:
+        "<line class='muler3DLeader' pointer-events='none' x1='" + cx + "' y1='" + y1 + "' x2='" + cx + "' y2='" + y2 + "' stroke='" + color + "' stroke-width='1.5' stroke-opacity='0.75'/>" +
+        fNumberBadgeMarkup(ent.index, cx, cy, fontPx, color, emphasized, idPrefix, idPrefix),
+    });
   }
-  return out.join("");
+  return out;
 }
 
 function fMuler3DNumPaint() {
@@ -20480,9 +20490,21 @@ function fMuler3DNumPaint() {
     if (!fJSmolLive()) return;
     var positions = fMuler3DNumPositions(layer);
     if (!positions) return;
+    var records = [];
+    try { records = records.concat(fMuler3DNumBadgeRecords("locant", muler3DNumLocants, positions)); } catch (eL) {}
+    try { records = records.concat(fMuler3DNumBadgeRecords("pick", muler3DNumPicks, positions)); } catch (eP) {}
+    // Depth-sort overlapping badges only: the overlay still sits above all
+    // atoms/bonds (no model occlusion). Jmol sz is screen distance, larger =
+    // farther, so paint far -> near; the nearer badge lands last/on top.
+    // Unknown depth paints as farthest and ties keep locant-before-pick order.
+    for (var oi = 0; oi < records.length; oi++) records[oi].order = oi;
+    records.sort(function (a, b) {
+      var az = (a.z !== null) ? a.z : Infinity;
+      var bz = (b.z !== null) ? b.z : Infinity;
+      return (bz - az) || (a.order - b.order);
+    });
     var markup = "";
-    try { markup += fMuler3DNumMarkup("locant", muler3DNumLocants, positions); } catch (eL) {}
-    try { markup += fMuler3DNumMarkup("pick", muler3DNumPicks, positions); } catch (eP) {}
+    for (var ri = 0; ri < records.length; ri++) markup += records[ri].markup;
     while (layer.firstChild) layer.removeChild(layer.firstChild);
     if (!markup) return;
     var parsed = (typeof MuSVG !== "undefined" && MuSVG.parse) ? MuSVG.parse(markup) : null;
