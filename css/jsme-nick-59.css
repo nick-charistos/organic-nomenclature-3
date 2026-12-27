@@ -1909,8 +1909,9 @@ body.mulerClosed #devNotice {
   color: #fff;
   transition: all 0.2s;
   font-weight: 600;
-  border: 1px solid var(--lightBlue);
-  border-bottom: 0;
+  /* border: 1px solid var(--lightBlue);
+  border-bottom: 0; */
+  box-shadow: none;
   font-size: 1rem;
 }
 
