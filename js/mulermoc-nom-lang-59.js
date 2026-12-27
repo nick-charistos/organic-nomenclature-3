@@ -353,7 +353,7 @@ var MULER_STRINGS = {
   menuDisplayLabel: { gr: "Εμφάνιση μενού", en: "Menu display" },
   menuDisplayFormula: { gr: "Τύπος", en: "Formula" },
   menuDisplayName: { gr: "Όνομα", en: "Name" },
-  menuDisplaySkeletal: { gr: "Σκελετική", en: "Skeletal" },
+  menuDisplaySkeletal: { gr: "Δομή", en: "Structure" },
   menuSearchPlaceholder: { gr: "Αναζήτηση ονόματος / τύπου…", en: "Search name / formula…" },
   menuSearchLabel: { gr: "Αναζήτηση μορίων", en: "Search molecules" },
   menuNoResults: { gr: "Κανένα μόριο δεν ταιριάζει.", en: "No molecule matches." },

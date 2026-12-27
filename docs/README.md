@@ -50,6 +50,10 @@ current guidance from historical records.
   `naming` record schema, the test-corpus workflow and the guard upgrade order.
 - [CHEM-LIBRARIES.md](CHEM-LIBRARIES.md) — chemistry/cheminformatics library
   survey.
+- [JSMOL-3D-NUMBERING-OVERLAY.md](JSMOL-3D-NUMBERING-OVERLAY.md) — reference
+  notes (idea capture, not adopted) on Yiannis' Molecular GPS JSmol 3D
+  atom-numbering approach (SVG overlay driven by `{*}.sx.all`/`{*}.sy.all`),
+  for a possible later MuLERMoCs stage.
 - [TEACHER-GUIDE-EN.md](TEACHER-GUIDE-EN.md) — English-mode teacher guide.
 
 Root project instructions live in [`../AGENTS.md`](../AGENTS.md); the product

@@ -725,7 +725,7 @@ function fInitNomeclatureMenu() {
     <fieldset class='menuDisplayMode' aria-label='${(typeof fMulerT === "function") ? fMulerT("menuDisplayLabel") : "Εμφάνιση μενού"}'>
     <label class='nativeOption'><input type='radio' name='menuDisplay' value='formula' data-menu-display='formula'${moleculeMenuDisplay === "formula" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("menuDisplayFormula") : "Τύπος"}</label>
     <label class='nativeOption'><input type='radio' name='menuDisplay' value='name' data-menu-display='name'${moleculeMenuDisplay === "name" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("menuDisplayName") : "Όνομα"}</label>
-    <label class='nativeOption'><input type='radio' name='menuDisplay' value='skeletal' data-menu-display='skeletal'${moleculeMenuDisplay === "skeletal" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("menuDisplaySkeletal") : "Σκελετική"}</label>
+    <label class='nativeOption'><input type='radio' name='menuDisplay' value='skeletal' data-menu-display='skeletal'${moleculeMenuDisplay === "skeletal" ? " checked" : ""}> ${(typeof fMulerT === "function") ? fMulerT("menuDisplaySkeletal") : "Δομή"}</label>
     </fieldset>
     <div class='menuSearchWrap'><input id='menuSearchInput' class='menuSearchInput' type='search' autocomplete='off' spellcheck='false' aria-label='${(typeof fMulerT === "function") ? fMulerT("menuSearchLabel") : "Αναζήτηση μορίων"}' placeholder='${(typeof fMulerT === "function") ? fMulerT("menuSearchPlaceholder") : "Αναζήτηση ονόματος / τύπου…"}' value='${fMenuEsc(moleculeMenuSearch)}'></div>
     <div id='menuNoResults' class='menuNoResults hide'>${(typeof fMulerT === "function") ? fMulerT("menuNoResults") : "Κανένα μόριο δεν ταιριάζει."}</div>
