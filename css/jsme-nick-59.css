@@ -1750,7 +1750,7 @@ body.viewerSplitDrag * {
 .menuNomeclature2Container.menuSkeletal .menuLi.selectedLi:hover {
   background-color: var(--veryLightBlue) !important;
   color: #333;
-  box-shadow: inset 0 0 0 2px var(--darkBlue);
+  box-shadow: inset 0 0 0 1px var(--darkBlue);
 }
 .menuNomeclature2Container.menuSkeletal .menuLi.selectedLi .menuLiCounter {
   color: var(--darkBlue);
@@ -1794,11 +1794,11 @@ body.mulerClosed #devNotice {
 }
 
 .selectedLi {
-  background-color: var(--darkBlue) !important;
-  /* padding-left: 20px; */
-  color: #fff;
+  background-color: var(--veryLightBlue) !important;
+  color: #333;
+  box-shadow: inset 0 0 0 1px var(--darkBlue);
   transition: all 0.2s;
-  font-weight: bold;
+  /* font-weight: bold; */
 }
 
 #nomeclatureMenu .menuLi {
@@ -1859,8 +1859,8 @@ body.mulerClosed #devNotice {
 .menuLi.selectedLi:hover {
   /* cursor: pointer; */
   background-color: var(--lightBlue);
-  color: #fff;
-  transition: all 0.3s;
+  /* color: #fff;
+  transition: all 0.3s; */
 }
 
 .crossMenuLi::before {
@@ -4038,7 +4038,7 @@ color: var(--veryLightEarth);
 }
 
 .selectedLi .menuLiCounter {
-  color: #fff;
+  /* color: #fff; */
 }
 
 .menuLiFormula {

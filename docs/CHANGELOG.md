@@ -43,11 +43,58 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
-`zz-test-core59.html`, `?v=59.50`; `ui-icons.js`, `js/vendor/`, `jsme/` and
+`zz-test-core59.html`, `?v=59.51`; `ui-icons.js`, `js/vendor/`, `jsme/` and
 `mols/` stay shared). Chemistry/naming results are v58's and the scenario data
-shape is inherited from v58, but v59.02–v59.50 add UI, data, quiz-step-authoring
+shape is inherited from v58, but v59.02–v59.51 add UI, data, quiz-step-authoring
 and authoring/engine-scope changes (see below); the v59.00 work is data geometry
 and the MOL pipeline.
+
+- **2D numbering badges (v59.51, owner request).** `fShowNumbering()` in
+  `js/mulermoc-nom-molview-59.js` now renders each 2D locant as a circled badge
+  (`<g class=mulerNumberBadge>` with white `<circle>`, coloured ring and bold
+  centred digit) instead of plain text with a white halo, with `text
+  id=numberN` preserved for probes. Default numbers are white circles with
+  `#193F8F` ring/digit; a selected locant number is a filled `#193F8F` circle
+  with a white digit (no light-blue dimming in the 2D badges or the 3D SVG
+  overlay; 3D echoes are no longer used). Radius/stroke follow the font size and grow for
+  multi-digit numbers;
+  fixed anchors are used in every mode (no collision nudging at the 240-unit
+  font; a badge may partly overlap a bond/H/label by owner decision).
+  Label-based modes anchor the badge on the C glyph itself (`getExtentOfChar`
+  with a bbox fallback), so reversed left-terminal labels like `H3C` put the
+  number over the carbon, not the hydrogens. Purple pick-sequence badges
+  (`mulerSelNum*`) reuse the same circled renderer with orchid ring/digit,
+  below the label; numbering cleanup uses `fMulerRemoveNumberBadges()` so
+  deselection removes the whole badge group (circle + text), not just the
+  text; font is
+  configurable through one constant,
+  `MULER_NUMBER_BASE_FONT` (owner-tuned to 240; was legacy 380) shared by
+  `fShowNumbering` and `fMulerSelectSeqBadges`, with expanded-mode
+  compensation derived from it. Condensed/condensedZigZag use `[20, -340]`,
+  expanded sits slightly lower at `[20, -280]`; skeletal keeps `[-50, -180]`.
+  **3D numbering overlay:** locant and pick-sequence numbers moved from JSmol
+  echoes to a screen-space SVG layer (`#muler3DNumLayer` over `#view3DHost`)
+  projected from `{*}.sx.all` / `{*}.sy.all`; circled badges reuse the 2D
+  renderer (`MULER_3D_NUMBER_FONT = 18` CSS px) with a short leader line above
+  each atom, selected locants filled blue/white, picks orchid, `pointer-events:
+  none`; repaint is event-driven/throttled (drag, wheel, resize, JSmol script
+  hook, spin) with a 1000ms motion window covering JSmol's async `zoomTo`
+  animation. `removeEcho3D()` clears both overlay layers. 3D PNG export
+  (`fSaveJmolPng`) uses JSmol's native high-res `viewer.getImageAsBytes("PNG",
+  w*2, h*2)` capture, composites the live SVG overlay badges/leader lines via
+  Canvas2D (`fMuler3DSaveBadges`), keeps the filename echo, repaints JSmol to
+  restore its projection, and downloads `<name>_3D.png` at 2× the viewer size
+  (e.g. 1236×800 for 618×400), with the legacy `write IMAGE` path as fallback.
+  **Menu row selection (owner CSS tweak):** `.selectedLi` now uses a
+  `--veryLightBlue` background, 1px inset `--darkBlue` border, `#333` text and
+  `--lightBlue` hover for all menu rows (formula/name/skeletal); skeletal
+  selected rows use 1px inset border too; the white selected-counter override
+  is disabled.
+  `?v=59.51`; closed page regenerated.
+  Verified visually in condensed/condensedZigZag/expanded/skeletal (pentane +
+  branched 2-methylpentane) with 0 page errors. `probe-loc-quiz` and
+  `probe-bond-quiz` are red on HEAD too at the same chain→bond/loc auto-arm
+  assertions (pre-existing; not caused by the badge change).
 
 - **C9 alkene form `εννεαένιο` (v59.50, owner decision).** `_joinEuphony()`
   in `js/mulermoc-nom-core-59.js` no longer elides the C9 stem's final alpha
@@ -281,7 +328,7 @@ and the MOL pipeline.
   prompt while picking (`pending3D` cancelled). The v58 CSS comes along:
   `--veryLightOrchid`, orchid `.quizTodo` / `.quizTodo.selected` /
   `.scQuizTag.selected` / `.is-start` and the shared `.scQuizPrompt` +
-  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.50`).
+  `.scQuizStartPrompt` skin. Asset refs moved to `?v=59.01` (now `?v=59.51`).
 - **Rule grouping bullet removed (v59.02).** The `.groupingMode` selector now
   offers Όλα τα μόρια / Χημικές Τάξεις / Ομόλογες Σειρές only. The `rule` mode
   itself is kept intact: `moleculeGroupingMode === "rule"`, the `ruleExamples`

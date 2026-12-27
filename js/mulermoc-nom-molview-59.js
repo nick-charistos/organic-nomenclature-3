@@ -191,6 +191,40 @@ let myNumberingTimeout;
 let numberingFlag = false;
 let numbersSVGElements = [];
 let currNumberEl = 0;
+// Base SVG user-unit font size for 2D numbering/selection badges. Radius,
+// ring stroke and expanded-mode compensation all scale from this single value
+// (380 matched the legacy text size).
+const MULER_NUMBER_BASE_FONT = 240;
+// Screen-space 3D numbering overlay (SVG above the JSmol canvas). Badge font
+// size is CSS px so the overlay stays crisp and screen-sized while the model
+// rotates (unlike JSmol echoes, whose font size is baked into the canvas).
+const MULER_3D_NUMBER_FONT = 18;
+var muler3DNumLocants = [];
+var muler3DNumPicks = [];
+var MULER_3D_NUM_MOTION_MS = 1000;
+var muler3DNumRaf = 0;
+var muler3DNumMotionUntil = 0;
+var muler3DNumDragging = false;
+var muler3DNumBound = false;
+function fMulerNumberFontScale() {
+  let numFS = MULER_NUMBER_BASE_FONT, numSW = 60, numK = 1;
+  try {
+    let _nf = 1, _nm = "condensed";
+    try { _nf = (typeof fMol2DModeScaleFactor === "function") ? fMol2DModeScaleFactor() : 1; } catch (eNF) { _nf = 1; }
+    try { _nm = (typeof mode2D !== "undefined") ? mode2D : "condensed"; } catch (eNM) { _nm = "condensed"; }
+    if (_nm === "expanded" && _nf !== 1) {
+      numFS = MULER_NUMBER_BASE_FONT / _nf;
+      if (!(numFS > 0) || !isFinite(numFS)) numFS = MULER_NUMBER_BASE_FONT;
+      const _lo = Math.round(MULER_NUMBER_BASE_FONT * 296 / 380);
+      const _hi = Math.round(MULER_NUMBER_BASE_FONT * 844 / 380);
+      if (numFS < _lo) numFS = _lo;
+      if (numFS > _hi) numFS = _hi;
+      numSW = numFS * 60 / MULER_NUMBER_BASE_FONT;
+      numK = numFS / MULER_NUMBER_BASE_FONT;
+    }
+  } catch (eNK) { numFS = MULER_NUMBER_BASE_FONT; numSW = 60; numK = 1; }
+  return { numFS: numFS, numSW: numSW, numK: numK };
+}
 let namingRules; // owned-shared: assigned once by teaching fInitTheory, read by fShowRule
 let ruleFlag = false;
 let ruleTableHighlight = null;
@@ -5345,14 +5379,22 @@ function fSuffixCompanionMode() {
   return null;
 }
 
+// Remove the rendered 2D numbering badges (circle + text), leaving purple
+// selection-order badges (mulerSelNum*) untouched.
+function fMulerRemoveNumberBadges() {
+  try {
+    var els = document.querySelectorAll(
+      '#jsmeNomeclatureSVG g.mulerNumberBadge:not(.mulerSelNum), #jsmeNomeclatureSVG text[id^="number"]',
+    );
+    for (var i = 0; i < els.length; i++) { try { els[i].remove(); } catch (eR) {} }
+  } catch (e) {}
+}
+
 // v59.31: remove the rendered chain numbering (2D text overlays + 3D echoes)
 // when a companion is not allowed (e.g. a solved component whose locant is
 // still closed), so stale numbers never survive a selection change.
 function fMulerQuizClearNumberingDisplay() {
-  try {
-    var els = document.querySelectorAll('#jsmeNomeclatureSVG text[id^="number"]');
-    for (var i = 0; i < els.length; i++) { try { els[i].remove(); } catch (eR) {} }
-  } catch (e) {}
+  fMulerRemoveNumberBadges();
   try { if (typeof removeEcho3D === "function") removeEcho3D(); } catch (e3) {}
   try { numberingFlag = false; } catch (eN) {}
   // v59.32: the task-driven number aid (locant/bond/branch quiz) is not the
@@ -6511,45 +6553,28 @@ function fMulerSelectRepaint() {
   } catch (e) {}
 }
 
-// Selection-sequence numbers in 3D (v57): pick-order orchid echoes on the
-// picked atoms, mirroring the 2D mulerSelNum badges exactly (same gating:
-// armed main-chain purpose only; same order: position in atoms3D, which
-// tracks atoms2D pick order). Rebuilt from state on every repaint, so
-// toggle/re-pick/exact-clear renumber automatically — like the badges.
-// Single script: `set echo off` first clears stale tails (safe: no chain
-// echoes can be live while armed), then one orchid + one black shadow echo
-// per picked atom. Present/unpaired/disabled states paint nothing.
+// Selection-sequence numbers in 3D (v57): pick-order orchid badges via the
+// same SVG screen overlay as the 2D mulerSelNum circles (same gating: armed
+// main-chain purpose only; same order: position in atoms3D, which tracks
+// atoms2D pick order). Rebuilt from state on every repaint, so toggle/re-pick/
+// exact-clear renumber automatically. Clearing the pick entries never touches
+// the separate locant-numbering overlay, so an exact reward is safe.
 function fMulerSelectSeq3D() {
   try {
-    if (!(typeof fMulerSelectActive === "function" && fMulerSelectActive())) return;
-    if (typeof fMulerSelectPresentBlocked === "function" && fMulerSelectPresentBlocked()) return;
-    // Main-chain purpose only (mirrors the 2D badges). This gate also
-    // protects the exact reward: the target is cleared before the reward
-    // paints chain echoes, so a no-op here can never wipe them.
-    try { if (typeof fMulerSelectPurpose === "function" && fMulerSelectPurpose() !== "mainChain") return; } catch (eP) { return; }
+    if (!(typeof fMulerSelectActive === "function" && fMulerSelectActive())) { fMuler3DNumClearPicks(); return; }
+    if (typeof fMulerSelectPresentBlocked === "function" && fMulerSelectPresentBlocked()) { fMuler3DNumClearPicks(); return; }
+    try { if (typeof fMulerSelectPurpose === "function" && fMulerSelectPurpose() !== "mainChain") { fMuler3DNumClearPicks(); return; } } catch (eP) { fMuler3DNumClearPicks(); return; }
     if (typeof fJSmolLive === "function" && !fJSmolLive()) return;
     if (typeof jmolAppletNomeclature === "undefined" || !jmolAppletNomeclature) return;
     var sel = (typeof fMulerSelectState === "function") ? fMulerSelectState() : null;
-    if (!sel) return;
+    if (!sel) { fMuler3DNumClearPicks(); return; }
     var atoms = (Array.isArray(sel.atoms3D)) ? sel.atoms3D : [];
-    // Always rebuild (never early-return on empty): deselecting the last
-    // pick must erase its echo instead of leaving a stale number behind.
-    // Safe: no chain echoes can be live while armed (classic path blocked,
-    // settings toggles guarded, no arm-time numbering).
-    var selTone = "XB62BA6";
-    try {
-      if (typeof MULER_SELECT_HOVER === "string" && /^#[0-9a-fA-F]{6}$/.test(MULER_SELECT_HOVER)) selTone = "X" + MULER_SELECT_HOVER.slice(1).toUpperCase();
-    } catch (eC) {}
-    var d = 0.01, script = "set echo off;";
+    var entries = [];
     for (var i = 0; i < atoms.length; i++) {
-      var a = atoms[i], n = i + 1, id = "mulerSelSeq3D" + n;
-      if (!(a > 0)) continue;
-      script += " set echo " + id + " {atomno = " + a + "}; set echo offset {-1.1 1.1 3}; font echo 66 sansSerif bold; color echo [" + selTone + "]; echo " + n + ";";
-      script += " set echo " + id + "s1 {atomno = " + a + "}; set echo offset {" + (-1.1 + d) + " " + (1.1 - d) + " 3}; font echo 66 sansSerif bold; color echo black; echo " + n + ";";
+      var a = Number(atoms[i]);
+      if (a > 0) entries.push({ atom: a, index: i });
     }
-    // Echo fonts bake the live zoom (v59.21): define at zoom 100 and restore,
-    // so pick numbers scale with zoom like labels (see fMulerEchoZoomWrap).
-    if (typeof fJSmolScript === "function") fJSmolScript(jmolAppletNomeclature, fMulerEchoZoomWrap(script));
+    fMuler3DNumSetPicks(entries);
   } catch (e) {}
 }
 
@@ -12467,6 +12492,39 @@ function fCollectHighlightCirclesNearText(textEls) {
   return collectedCircles;
 }
 
+// Horizontal centre of the C glyph inside a rendered condensed/expanded label
+// (e.g. reversed left-terminal "H3C" puts C at the right, not at the text-box
+// start). Returns null when the browser/text cannot measure it.
+function fGetLabelCarbonCenterX(textEl) {
+  try {
+    if (!textEl || !textEl.node) return null;
+    const node = textEl.node;
+    const txt = String(node.textContent || "");
+    const ci = txt.indexOf("C");
+    if (ci < 0) return null;
+    if (typeof node.getExtentOfChar === "function") {
+      const ext = node.getExtentOfChar(ci);
+      if (ext && ext.width > 0) return ext.x + ext.width / 2;
+    }
+    if (typeof node.getBBox === "function") {
+      const b = node.getBBox();
+      if (b && b.width > 0 && txt.length) {
+        return b.x + b.width * ((ci + 0.5) / txt.length);
+      }
+    }
+  } catch (eCenter) {}
+  return null;
+}
+
+// Badge anchor x: centre the badge on the C glyph, compensating for
+// fPlaceNumberBadge's half-digit-width shift. Falls back to the caller's
+// historical anchor when the glyph cannot be measured.
+function fLabelCarbonNumberAnchorX(textEl, fallbackX, fontPx, digits) {
+  const centerX = fGetLabelCarbonCenterX(textEl);
+  if (centerX === null) return fallbackX;
+  return Math.round(centerX - fontPx * 0.278 * digits);
+}
+
 function fGetCompactLabelNumberX(textEl, labelKey, defaultOffsetX) {
   if (!textEl || !textEl.node || !labelKey || !textEl.node.getBBox) {
     return parseInt(textEl.attr("x")) + defaultOffsetX;
@@ -13590,9 +13648,10 @@ var MULER_SELECT_SEQ_DY = 300;  // selection badge baseline below label bottom, 
 
 // Selection-sequence badges (v56 1C order dimension): one per picked atom,
 // numbered by selection order, below the label (locants live above). White
-// text + orchid halo, tagged mulerSelNum* and skipped by highlight scraping
-// like the numbering badges. Painted per render from live state — toggle,
-// re-pick, exact-clear and mode switches renumber automatically.
+// circle + orchid ring/digit (same badge geometry as numbering), tagged
+// mulerSelNum* and skipped by highlight scraping like the numbering badges.
+// Painted per render from live state — toggle, re-pick, exact-clear and mode
+// switches renumber automatically.
 // Main-chain only: FG and free selections paint the highlight with no numbers.
 function fMulerSelectSeqBadges() {
   try {
@@ -13618,20 +13677,8 @@ function fMulerSelectSeqBadges() {
     var verts = (geom && geom.verts) || [], va = (geom && geom.vassign) || [];
     // Expanded compensation mirrors fShowNumbering (the equalizer shrinks
     // the model while overlay glyphs stay fixed-size).
-    var numFS = 380, numSW = 60, numK = 1;
-    try {
-      var _nf = 1, _nm = "condensed";
-      try { _nf = (typeof fMol2DModeScaleFactor === "function") ? fMol2DModeScaleFactor() : 1; } catch (eNF) { _nf = 1; }
-      try { _nm = (typeof mode2D !== "undefined") ? mode2D : "condensed"; } catch (eNM) { _nm = "condensed"; }
-      if (_nm === "expanded" && _nf !== 1) {
-        numFS = 380 / _nf;
-        if (!(numFS > 0) || !isFinite(numFS)) numFS = 380;
-        if (numFS < 296) numFS = 296;
-        if (numFS > 844) numFS = 844;
-        numSW = numFS * 60 / 380;
-        numK = numFS / 380;
-      }
-    } catch (eNK) { numFS = 380; numSW = 60; numK = 1; }
+    var _numFont = fMulerNumberFontScale();
+    var numFS = _numFont.numFS, numSW = _numFont.numSW, numK = _numFont.numK;
     var gWrap = null;
     try { gWrap = molSvg.select("g"); } catch (eGW) { gWrap = null; }
     if (!gWrap || !gWrap.node) return;
@@ -13661,7 +13708,18 @@ function fMulerSelectSeqBadges() {
       } catch (eB) { continue; }
       try {
         var _selNum = (typeof MULER_SELECT_HOVER === "string" && MULER_SELECT_HOVER) ? MULER_SELECT_HOVER : "#b62ba6";
-        var s = "<text id='mulerSelNum" + i + "' x='" + Math.round(bx) + "' y='" + Math.round(by) + "' font-size='" + Math.round(numFS) + "px' font-weight='bold' font-family='Arial, sans-serif' text-anchor='middle' fill='" + _selNum + "' stroke='#ffffff' stroke-width='" + Math.round(numSW) + "px' stroke-linejoin='round' paint-order='stroke' class='mulerSelNum'>" + (i + 1) + "</text>";
+        var _selFont = Math.round(numFS);
+        var _selDigits = String(i + 1).length;
+        var s = fPlaceNumberBadge(
+          i,
+          Math.round(bx - _selFont * 0.278 * _selDigits),
+          Math.round(by),
+          _selFont,
+          _selNum,
+          false,
+          "mulerSelNum",
+          "mulerSelNum",
+        );
         var nel = null;
         try { nel = (typeof MuSVG !== "undefined" && MuSVG.parse) ? MuSVG.parse(s) : null; } catch (eP) { nel = null; }
         if (nel) gWrap.append(nel);
@@ -13887,12 +13945,20 @@ function fMulerNotePending3D() {
 
 function fJSmolScript(applet, cmd) {
   if (!fJSmolLive()) { fMulerNotePending3D(); return null; }
-  try { return Jmol.script(applet, cmd); } catch (e) { fMulerNotePending3D(); return null; }
+  try {
+    var r = Jmol.script(applet, cmd);
+    try { if (typeof fMuler3DNumSchedule === "function") fMuler3DNumSchedule(false); } catch (eSch) {}
+    return r;
+  } catch (e) { fMulerNotePending3D(); return null; }
 }
 
 function fJSmolScriptWait(applet, cmd) {
   if (!fJSmolLive()) { fMulerNotePending3D(); return null; }
-  try { return Jmol.scriptWait(applet, cmd); } catch (e) { fMulerNotePending3D(); return null; }
+  try {
+    var r = Jmol.scriptWait(applet, cmd);
+    try { if (typeof fMuler3DNumSchedule === "function") fMuler3DNumSchedule(false); } catch (eSch) {}
+    return r;
+  } catch (e) { fMulerNotePending3D(); return null; }
 }
 
 function fJSmolScriptEcho(applet, cmd) {
@@ -13908,6 +13974,16 @@ function fJSmolGetPropertyAsArray(applet, prop, query) {
 function fJSmolGetPropertyAsString(applet, prop) {
   if (!fJSmolLive()) { fMulerNotePending3D(); return null; }
   try { return Jmol.getPropertyAsString(applet, prop); } catch (e) { fMulerNotePending3D(); return null; }
+}
+
+function fJSmolEvaluateVar(applet, expr) {
+  if (!fJSmolLive()) { fMulerNotePending3D(); return null; }
+  try {
+    if (typeof Jmol !== "undefined" && Jmol && typeof Jmol.evaluateVar === "function") {
+      return Jmol.evaluateVar(applet, expr);
+    }
+  } catch (e) { fMulerNotePending3D(); }
+  return null;
 }
 
 function fJSmolResizeApplet(applet, dims) {
@@ -14067,6 +14143,7 @@ function fMulerAfter3DLoad() {
     try {
       if (typeof window.fScenarioOn3DParsed === "function") window.fScenarioOn3DParsed(selectedMol);
     } catch (eC) {}
+    try { if (typeof fMuler3DNumSchedule === "function") fMuler3DNumSchedule(false); } catch (eNum) {}
   } catch (e) {}
 }
 
@@ -14435,6 +14512,65 @@ window.fSave2DPng = function () {
 
 // ── fSaveJmolPng ──────────────────────────────────────────────────────────
 
+// Draw the live 3D numbering overlay onto the exported canvas snapshot.
+function fMuler3DSaveBadges(ctx, layer, scale, ox, oy) {
+  try {
+    if (!layer) return;
+    var pendingLine = null;
+    var kids = layer.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (!el || !el.tagName) continue;
+      var tag = String(el.tagName).toLowerCase();
+      if (tag === "line") { pendingLine = el; continue; }
+      if (tag !== "g") { pendingLine = null; continue; }
+      var circle = el.querySelector("circle");
+      var text = el.querySelector("text");
+      if (!circle || !text) { pendingLine = null; continue; }
+      if (pendingLine) {
+        try {
+          var x1 = (parseFloat(pendingLine.getAttribute("x1")) - ox) * scale;
+          var y1 = (parseFloat(pendingLine.getAttribute("y1")) - oy) * scale;
+          var x2 = (parseFloat(pendingLine.getAttribute("x2")) - ox) * scale;
+          var y2 = (parseFloat(pendingLine.getAttribute("y2")) - oy) * scale;
+          ctx.save();
+          ctx.globalAlpha = parseFloat(pendingLine.getAttribute("stroke-opacity") || "1");
+          ctx.strokeStyle = pendingLine.getAttribute("stroke") || "#193F8F";
+          ctx.lineWidth = (parseFloat(pendingLine.getAttribute("stroke-width") || "1.5")) * scale;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.restore();
+        } catch (eLine) {}
+        pendingLine = null;
+      }
+      try {
+        var cx = (parseFloat(circle.getAttribute("cx")) - ox) * scale;
+        var cy = (parseFloat(circle.getAttribute("cy")) - oy) * scale;
+        var r = parseFloat(circle.getAttribute("r")) * scale;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = circle.getAttribute("fill") || "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = parseFloat(circle.getAttribute("stroke-width") || "2") * scale;
+        ctx.strokeStyle = circle.getAttribute("stroke") || "#193F8F";
+        ctx.stroke();
+        var tx = (parseFloat(text.getAttribute("x")) - ox) * scale;
+        var ty = (parseFloat(text.getAttribute("y")) - oy) * scale;
+        var fs = parseFloat(text.getAttribute("font-size") || "18");
+        ctx.font = "bold " + (fs * scale) + "px Arial, Helvetica, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = text.getAttribute("fill") || "#193F8F";
+        ctx.fillText(String(text.textContent || ""), tx, ty);
+        ctx.restore();
+      } catch (eBadge) {}
+    }
+  } catch (e) {}
+}
+
 window.fSaveJmolPng = function () {
   let baseName = (currentMolName || selectedMol || "molecule").replace(
     /\s+/g,
@@ -14442,18 +14578,101 @@ window.fSaveJmolPng = function () {
   );
   let safeLabel = (currentMolName || "").replace(/'/g, "");
 
-  fJSmolScript(
-    jmolAppletNomeclature,
-    "set echo  bottom center; color echo black; font echo 24 ; echo " +
-      safeLabel +
-      "|| ;" +
-      "write IMAGE 1200 1200 PNG '" +
-      baseName +
-      "_3D.png';",
-  );
+  var app = (typeof jmolAppletNomeclature !== "undefined") ? jmolAppletNomeclature : null;
+  var viewer = app && app._applet && app._applet.viewer ? app._applet.viewer : null;
+  var layer = document.getElementById("muler3DNumLayer");
+  var canvas = document.getElementById("jmolAppletNomeclature_canvas2d");
+  try { if (typeof fMuler3DNumPaint === "function") fMuler3DNumPaint(); } catch (ePaint) {}
+  layer = document.getElementById("muler3DNumLayer");
+  var scale = 2, ox = 0, oy = 0, cw = 0, ch = 0;
+  try {
+    if (canvas) {
+      var cr = canvas.getBoundingClientRect();
+      cw = Math.round(cr.width || canvas.width);
+      ch = Math.round(cr.height || canvas.height);
+      if (layer) {
+        var lr = layer.getBoundingClientRect();
+        ox = cr.left - lr.left;
+        oy = cr.top - lr.top;
+      }
+    }
+  } catch (eRect) {}
+
+  var echoCmd = "set echo  bottom center; color echo black; font echo 24 ; echo " + safeLabel + "|| ;";
+  try { fJSmolScript(jmolAppletNomeclature, echoCmd); } catch (eEcho) {}
+
+  var bytes = null, err = [];
+  if (viewer && typeof viewer.getImageAsBytes === "function" && cw > 0 && ch > 0) {
+    try {
+      bytes = viewer.getImageAsBytes("PNG", cw * scale, ch * scale, -1, err);
+    } catch (eImg) { bytes = null; }
+  }
+  // JSmol leaves the viewport projection scaled after image export until repaint.
+  try { fJSmolScript(jmolAppletNomeclature, "repaint;"); } catch (eRepaint) {}
+  try { if (typeof fMuler3DNumSchedule === "function") fMuler3DNumSchedule(false); } catch (eSched) {}
   setTimeout(function () {
     fJSmolScript(jmolAppletNomeclature, "set echo off;");
   }, 500);
+
+  if (!bytes || !bytes.length) {
+    // Fallback to the legacy JSmol IMAGE writer when the native capture fails.
+    try {
+      fJSmolScript(
+        jmolAppletNomeclature,
+        "write IMAGE " + (cw ? cw * scale : 1200) + " " + (ch ? ch * scale : 1200) + " PNG '" + baseName + "_3D.png';",
+      );
+    } catch (eFallback) {}
+    return;
+  }
+
+  try {
+    var blob = new Blob([bytes], { type: "image/png" });
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var out = document.createElement("canvas");
+        out.width = cw * scale;
+        out.height = ch * scale;
+        var ctx = out.getContext("2d");
+        if (!ctx) return;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(img, 0, 0, out.width, out.height);
+        try { fMuler3DSaveBadges(ctx, layer, scale, ox, oy); } catch (eB) {}
+        var saveBlob = function (png) {
+          try {
+            if (!png) return;
+            var a = document.createElement("a");
+            a.download = baseName + "_3D.png";
+            a.href = URL.createObjectURL(png);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () {
+              try { URL.revokeObjectURL(a.href); } catch (eR) {}
+            }, 1000);
+          } catch (eS) {}
+        };
+        if (out.toBlob) out.toBlob(saveBlob, "image/png");
+        else {
+          // data-URL fallback
+          var a2 = document.createElement("a");
+          a2.download = baseName + "_3D.png";
+          a2.href = out.toDataURL("image/png");
+          document.body.appendChild(a2);
+          a2.click();
+          a2.remove();
+        }
+      } finally {
+        try { URL.revokeObjectURL(url); } catch (eUrl) {}
+      }
+    };
+    img.onerror = function () {
+      try { URL.revokeObjectURL(url); } catch (eUrl2) {}
+    };
+    img.src = url;
+  } catch (eComposite) {}
 };
 
 var NAME_COMP_MIN_SCALE = 0.7;
@@ -16457,7 +16676,7 @@ function fShowAnalysisNumbering(time, overrideAtoms, overrideAtoms3D) {
   if (typeof window !== "undefined" && window.__mulerExplainQuiet) return;
   if (fSequentialKetoneNumberingTarget() && !Array.isArray(overrideAtoms)) {
     currNumberEl = 0;
-    document.querySelectorAll('#jsmeNomeclatureSVG text[id^="number"]').forEach(el => el.remove());
+    fMulerRemoveNumberBadges();
     removeEcho3D();
     // Numbering policy: instant (time 0/missing), animated only for time > 0
     // (main-chain carbon-count component). The old-number cleanup above stays.
@@ -19885,6 +20104,46 @@ function fLocantEmphasisIndices() {
 
 // ── fShowNumbering ────────────────────────────────────────────────────────
 
+// Circled 2D locant badge (Yiannis-style): white plate, coloured ring, bold
+// centred digit. Coordinates keep the historical left-baseline anchor: the
+// ring is centred on the old glyph box, so existing per-mode offsets and the
+// staggered reveal are unchanged. Radius grows with digit count.
+function fNumberBadgeMetrics(fontPx, digits) {
+  return {
+    r: Math.round(fontPx * Math.max(0.56, 0.28 * digits + 0.22)),
+    sw: Math.round(fontPx * 0.09),
+  };
+}
+
+function fNumberBadgeMarkup(index, cx, cy, fontPx, color, emphasized, idPrefix, extraClass) {
+  const value = String(index + 1);
+  const metrics = fNumberBadgeMetrics(fontPx, value.length);
+  const ty = Math.round(cy + fontPx * 0.36);
+  const filled = emphasized === true;
+  const textId = (idPrefix || "number") + index;
+  const cls = "mulerNumberBadge" + (extraClass ? " " + extraClass : "");
+  const textCls = extraClass ? " class='" + extraClass + "'" : "";
+  return (
+    `<g class='${cls}' pointer-events='none'>` +
+    `<circle cx='${cx}' cy='${cy}' r='${metrics.r}' fill='${filled ? color : "#ffffff"}' stroke='${color}' stroke-width='${metrics.sw}'/>` +
+    `<text id='${textId}'${textCls} x='${cx}' y='${ty}' text-anchor='middle' font-size='${fontPx}px' font-weight='bold' font-family='Arial, sans-serif' fill='${filled ? "#ffffff" : color}'>${value}</text>` +
+    `</g>`
+  );
+}
+
+// Place a circled locant at its historical anchor. With the small 240-unit
+// font the badges no longer need collision nudging in any mode: fixed anchors
+// keep numbering predictable even if a badge partly covers a bond or label.
+// Emphasized (selected locant) badges invert to a filled dark-blue disc with a
+// white numeral; all other numbers stay white circles with dark-blue ink.
+function fPlaceNumberBadge(index, x, y, fontPx, color, emphasized, idPrefix, extraClass) {
+  const value = String(index + 1);
+  const digits = value.length;
+  const cx = Math.round(x + fontPx * 0.278 * digits);
+  const cy = Math.round(y - fontPx * 0.38);
+  return fNumberBadgeMarkup(index, cx, cy, fontPx, color, emphasized, idPrefix, extraClass);
+}
+
 function fShowNumbering(time, overrideAtoms, overrideAtoms3D) {
   let numberOffset, currAtomTextElement, x, y, r, numberString;
   if (!numberingFlag) {
@@ -19897,25 +20156,14 @@ function fShowNumbering(time, overrideAtoms, overrideAtoms3D) {
   numberingEmphasis = fLocantEmphasisIndices();
   clearInterval(myNumberingTimeout);
   numbersSVGElements = [];
+  try { fMuler3DNumResetLocants(); } catch (eR3D) {}
   // Expanded-only numbering compensation (mirrors the label compensation in
   // fApplyMol2DFont): the equalizer scales the expanded view down while overlay
   // glyphs stay fixed-size, so numbers would shrink against the labels.
-  // Counter-scale font + stroke + anchors in expanded only; other modes
-  // compute exactly 380/60/offsets (today's values) — no behavior change there.
-  let numFS = 380, numSW = 60, numK = 1;
-  try {
-    var _nf = 1, _nm = "condensed";
-    try { _nf = fMol2DModeScaleFactor(); } catch (eNF) { _nf = 1; }
-    try { _nm = (typeof mode2D !== "undefined") ? mode2D : "condensed"; } catch (eNM) { _nm = "condensed"; }
-    if (_nm === "expanded" && _nf !== 1) {
-      numFS = 380 / _nf;
-      if (!(numFS > 0) || !isFinite(numFS)) numFS = 380;
-      if (numFS < 296) numFS = 296;
-      if (numFS > 844) numFS = 844;
-      numSW = numFS * 60 / 380;
-      numK = numFS / 380;
-    }
-  } catch (eNK) { numFS = 380; numSW = 60; numK = 1; }
+  // Counter-scale font + stroke + anchors in expanded only; other modes use
+  // the base MULER_NUMBER_BASE_FONT and offsets unchanged.
+  let _numFont = fMulerNumberFontScale();
+  let numFS = _numFont.numFS, numSW = _numFont.numSW, numK = _numFont.numK;
 
   molSvg = MuSVG("#jsmeNomeclatureSVG svg");
   switch (mode2D) {
@@ -19933,23 +20181,24 @@ function fShowNumbering(time, overrideAtoms, overrideAtoms3D) {
         },
       );
       const condensedAtomTextMap = fGetRenderedAtomTextMap();
-      numberOffset = [Math.round(20 * numK), Math.round(-280 * numK)];
+      numberOffset = [Math.round(20 * numK), Math.round(-340 * numK)];
       for (let i = 0; i < highAtoms.length; i++) {
         currAtomTextElement = condensedAtomTextMap[highAtoms[i] - 1];
         if (!currAtomTextElement) {
           continue;
         }
         const compactLabelKey = compactNumberingLabelMap[highAtoms[i] - 1];
-        x = compactLabelKey
+        const _fallbackX = compactLabelKey
           ? fGetCompactLabelNumberX(
               currAtomTextElement,
               compactLabelKey,
               numberOffset[0],
             )
           : parseInt(currAtomTextElement.attr("x")) + numberOffset[0];
+        x = fLabelCarbonNumberAnchorX(currAtomTextElement, _fallbackX, Number(numFS), String(i + 1).length);
         y = parseInt(currAtomTextElement.attr("y")) + +numberOffset[1];
         r = 220;
-        numberString = `  <text id='number${i}' x='${x}' y='${y}' font-size='${numFS}px' font-weight='bold' font-family='Arial, sans-serif' fill='${(numberingEmphasis === null || numberingEmphasis.indexOf(i) >= 0) ? "#193F8F" : "#9ac1ed"}' stroke='white' stroke-width='${numSW}px' paint-order='stroke'>${i + 1}</text> `;
+        numberString = fPlaceNumberBadge(i, Number(x), Number(y), Number(numFS), "#193F8F", numberingEmphasis !== null && numberingEmphasis.indexOf(i) >= 0);
         numbersSVGElements[i] = numberString;
       }
       break;
@@ -19967,16 +20216,21 @@ function fShowNumbering(time, overrideAtoms, overrideAtoms3D) {
         },
       );
       const condensedZigZagAtomTextMap = fGetRenderedAtomTextMap();
-      numberOffset = [Math.round(20 * numK), Math.round(-280 * numK)];
+      numberOffset = [Math.round(20 * numK), Math.round(-340 * numK)];
       for (let i = 0; i < highAtoms.length; i++) {
         currAtomTextElement = condensedZigZagAtomTextMap[highAtoms[i] - 1];
         if (!currAtomTextElement) {
           continue;
         }
-        x = parseInt(currAtomTextElement.attr("x")) + numberOffset[0];
+        x = fLabelCarbonNumberAnchorX(
+          currAtomTextElement,
+          parseInt(currAtomTextElement.attr("x")) + numberOffset[0],
+          Number(numFS),
+          String(i + 1).length,
+        );
         y = parseInt(currAtomTextElement.attr("y")) + +numberOffset[1];
         r = 220;
-        numberString = `  <text id='number${i}' x='${x}' y='${y}' font-size='${numFS}px' font-weight='bold' font-family='Arial, sans-serif' fill='${(numberingEmphasis === null || numberingEmphasis.indexOf(i) >= 0) ? "#193F8F" : "#9ac1ed"}' stroke='white' stroke-width='${numSW}px' paint-order='stroke'>${i + 1}</text> `;
+        numberString = fPlaceNumberBadge(i, Number(x), Number(y), Number(numFS), "#193F8F", numberingEmphasis !== null && numberingEmphasis.indexOf(i) >= 0);
         numbersSVGElements[i] = numberString;
       }
       break;
@@ -19994,16 +20248,22 @@ function fShowNumbering(time, overrideAtoms, overrideAtoms3D) {
         },
       );
       const expandedAtomTextMap = fGetRenderedAtomTextMap(false, true);
-      numberOffset = [Math.round(-120 * numK), Math.round(-280 * numK)];
+      // Slightly lower than condensed (owner tweak; H/C-H overlap acceptable).
+      numberOffset = [Math.round(20 * numK), Math.round(-280 * numK)];
       for (let i = 0; i < highAtoms.length; i++) {
         currAtomTextElement = expandedAtomTextMap[highAtoms[i] - 1];
         if (!currAtomTextElement) {
           continue;
         }
-        x = parseInt(currAtomTextElement.attr("x")) + numberOffset[0];
+        x = fLabelCarbonNumberAnchorX(
+          currAtomTextElement,
+          parseInt(currAtomTextElement.attr("x")) + numberOffset[0],
+          Number(numFS),
+          String(i + 1).length,
+        );
         y = parseInt(currAtomTextElement.attr("y")) + +numberOffset[1];
         r = 220;
-        numberString = `  <text id='number${i}' x='${x}' y='${y}' font-size='${numFS}px' font-weight='bold' font-family='Arial, sans-serif' fill='${(numberingEmphasis === null || numberingEmphasis.indexOf(i) >= 0) ? "#193F8F" : "#9ac1ed"}' stroke='white' stroke-width='${numSW}px' paint-order='stroke'>${i + 1}</text> `;
+        numberString = fPlaceNumberBadge(i, Number(x), Number(y), Number(numFS), "#193F8F", numberingEmphasis !== null && numberingEmphasis.indexOf(i) >= 0);
         numbersSVGElements[i] = numberString;
       }
       break;
@@ -20054,7 +20314,7 @@ function fShowNumbering(time, overrideAtoms, overrideAtoms3D) {
         }
 
         r = 220;
-        numberString = `  <text id='number${i}' x='${x}' y='${y}' font-size='${numFS}px' font-weight='bold' font-family='Arial, sans-serif' fill='${(numberingEmphasis === null || numberingEmphasis.indexOf(i) >= 0) ? "#193F8F" : "#9ac1ed"}' stroke='white' stroke-width='${numSW}px' paint-order='stroke'>${i + 1}</text> `;
+        numberString = fPlaceNumberBadge(i, Number(x), Number(y), Number(numFS), "#193F8F", numberingEmphasis !== null && numberingEmphasis.indexOf(i) >= 0);
         numbersSVGElements[i] = numberString;
       }
       break;
@@ -20088,9 +20348,218 @@ function fShowNumber() {
   }
 }
 
+// ── 3D SVG numbering overlay ──────────────────────────────────────────────
+// JSmol renders the 3D model; locant/pick numbers live in a screen-space SVG
+// layer over the canvas, projected from JSmol's {*}.sx.all / {*}.sy.all. This
+// replaces the echo-based numbering (no echo font baking, crisp circled
+// badges matching 2D, ~fixed screen size). Repainted only when numbering is
+// active and the camera/view changes.
+
+function fMuler3DNumHasEntries() {
+  try {
+    for (var i = 0; i < muler3DNumLocants.length; i++) if (muler3DNumLocants[i]) return true;
+    for (var j = 0; j < muler3DNumPicks.length; j++) if (muler3DNumPicks[j]) return true;
+  } catch (e) {}
+  return false;
+}
+
+function fMuler3DNumBindOnce() {
+  if (muler3DNumBound) return;
+  try {
+    var host = document.getElementById("view3DHost");
+    if (!host || !host.addEventListener) return;
+    muler3DNumBound = true;
+    var kick = function () { fMuler3DNumSchedule(false); };
+    host.addEventListener("pointerdown", function (e) {
+      try { if (e.button === 0 || e.pointerType === "touch") { muler3DNumDragging = true; kick(); } } catch (e2) {}
+    }, true);
+    window.addEventListener("pointermove", function () { if (muler3DNumDragging) kick(); }, true);
+    window.addEventListener("pointerup", function () { if (muler3DNumDragging) { muler3DNumDragging = false; kick(); } }, true);
+    window.addEventListener("pointercancel", function () { if (muler3DNumDragging) { muler3DNumDragging = false; kick(); } }, true);
+    host.addEventListener("wheel", kick, { capture: true, passive: true });
+    host.addEventListener("touchmove", kick, { capture: true, passive: true });
+    window.addEventListener("resize", kick);
+    if (typeof ResizeObserver === "function") { new ResizeObserver(kick).observe(host); }
+  } catch (e) { muler3DNumBound = false; }
+}
+
+function fMuler3DNumEnsureLayer() {
+  try {
+    var host = document.getElementById("view3DHost");
+    if (!host) return null;
+    fMuler3DNumBindOnce();
+    var layer = document.getElementById("muler3DNumLayer");
+    if (!layer) {
+      layer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      layer.setAttribute("id", "muler3DNumLayer");
+      layer.setAttribute("aria-hidden", "true");
+      layer.setAttribute("focusable", "false");
+      layer.style.position = "absolute";
+      layer.style.left = "0";
+      layer.style.top = "0";
+      layer.style.width = "100%";
+      layer.style.height = "100%";
+      layer.style.zIndex = "5";
+      layer.style.pointerEvents = "none";
+      layer.style.overflow = "hidden";
+      host.appendChild(layer);
+    }
+    return layer;
+  } catch (e) { return null; }
+}
+
+// Project all JSmol atoms to overlay CSS pixels (x right, y down). JSmol's sy
+// is bottom-up; the canvas backing buffer may differ from its CSS box.
+function fMuler3DNumPositions(layer) {
+  try {
+    if (!fJSmolLive()) return null;
+    var xs = fJSmolEvaluateVar(jmolAppletNomeclature, "{*}.sx.all");
+    var ys = fJSmolEvaluateVar(jmolAppletNomeclature, "{*}.sy.all");
+    if (!Array.isArray(xs) || !Array.isArray(ys) || !xs.length || xs.length !== ys.length) return null;
+    var cont = document.getElementById("nomeclature3D");
+    if (!cont) return null;
+    var canvas = cont.querySelector("canvas");
+    var cr = canvas ? canvas.getBoundingClientRect() : cont.getBoundingClientRect();
+    var lr = layer.getBoundingClientRect();
+    var w = cr.width, h = cr.height;
+    if (!(w > 0 && h > 0)) return null;
+    var cw = (canvas && canvas.width) ? canvas.width : w;
+    var ch = (canvas && canvas.height) ? canvas.height : h;
+    var sxk = cw / w || 1, syk = ch / h || 1;
+    var ox = cr.left - lr.left, oy = cr.top - lr.top;
+    var pts = [];
+    for (var i = 0; i < xs.length; i++) {
+      pts.push({ x: ox + xs[i] / sxk, y: oy + h - ys[i] / syk });
+    }
+    return pts;
+  } catch (e) { return null; }
+}
+
+function fMuler3DNumMarkup(kind, entries, positions) {
+  var out = [];
+  var fontPx = MULER_3D_NUMBER_FONT;
+  var atomR = 9, gap = 6;
+  var pickColor = (typeof MULER_SELECT_HOVER === "string" && MULER_SELECT_HOVER) ? MULER_SELECT_HOVER : "#b62ba6";
+  for (var i = 0; i < entries.length; i++) {
+    var ent = entries[i];
+    if (!ent) continue;
+    var pi = ent.atom - 1;
+    var p = positions[pi];
+    if (!p || !isFinite(p.x) || !isFinite(p.y)) continue;
+    var value = ent.index + 1;
+    var metrics = fNumberBadgeMetrics(fontPx, String(value).length);
+    var color = kind === "pick" ? pickColor : "#193F8F";
+    var emphasized = false;
+    if (kind !== "pick") {
+      try { emphasized = Array.isArray(numberingEmphasis) && numberingEmphasis.indexOf(ent.index) >= 0; } catch (eE) {}
+    }
+    var cx = Math.round(p.x);
+    var cy = Math.round(p.y - atomR - gap - metrics.r);
+    var y1 = Math.round(p.y - atomR);
+    var y2 = Math.round(cy + metrics.r);
+    if (y2 >= y1) y2 = y1 - 2;
+    var idPrefix = kind === "pick" ? "muler3DSeq" : "muler3DNum";
+    out.push("<line class='muler3DLeader' pointer-events='none' x1='" + cx + "' y1='" + y1 + "' x2='" + cx + "' y2='" + y2 + "' stroke='" + color + "' stroke-width='1.5' stroke-opacity='0.75'/>");
+    out.push(fNumberBadgeMarkup(ent.index, cx, cy, fontPx, color, emphasized, idPrefix, idPrefix));
+  }
+  return out.join("");
+}
+
+function fMuler3DNumPaint() {
+  try {
+    var layer = document.getElementById("muler3DNumLayer");
+    if (!layer) {
+      if (!fMuler3DNumHasEntries()) return;
+      layer = fMuler3DNumEnsureLayer();
+    }
+    if (!layer) return;
+    if (!fMuler3DNumHasEntries()) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      return;
+    }
+    if (!fJSmolLive()) return;
+    var positions = fMuler3DNumPositions(layer);
+    if (!positions) return;
+    var markup = "";
+    try { markup += fMuler3DNumMarkup("locant", muler3DNumLocants, positions); } catch (eL) {}
+    try { markup += fMuler3DNumMarkup("pick", muler3DNumPicks, positions); } catch (eP) {}
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    if (!markup) return;
+    var parsed = (typeof MuSVG !== "undefined" && MuSVG.parse) ? MuSVG.parse(markup) : null;
+    if (!parsed || !parsed.node) return;
+    layer.appendChild(parsed.node);
+    // Keep repainting while a zoom/rotate animation settles or spin is active.
+    var _spinning = false;
+    try { _spinning = (typeof rotateFlag !== "undefined" && !!rotateFlag); } catch (eSpin) {}
+    var _now = (typeof performance !== "undefined" && typeof performance.now === "function") ? performance.now() : Date.now();
+    if (fMuler3DNumHasEntries() && (_spinning || _now < muler3DNumMotionUntil)) fMuler3DNumRafKick();
+  } catch (e) {}
+}
+
+function fMuler3DNumRafKick() {
+  try {
+    if (muler3DNumRaf) return;
+    if (typeof requestAnimationFrame !== "function") { fMuler3DNumPaint(); return; }
+    muler3DNumRaf = requestAnimationFrame(function () {
+      muler3DNumRaf = 0;
+      fMuler3DNumPaint();
+    });
+  } catch (e) {}
+}
+
+function fMuler3DNumSchedule(force) {
+  try {
+    if (!force && !fMuler3DNumHasEntries()) return;
+    if (!force) {
+      var _now = (typeof performance !== "undefined" && typeof performance.now === "function") ? performance.now() : Date.now();
+      muler3DNumMotionUntil = Math.max(muler3DNumMotionUntil, _now + MULER_3D_NUM_MOTION_MS);
+    }
+    if (muler3DNumRaf) return;
+    fMuler3DNumRafKick();
+  } catch (e) {}
+}
+
+function fMuler3DNumResetLocants() {
+  muler3DNumLocants = [];
+  fMuler3DNumSchedule(true);
+}
+function fMuler3DNumSetLocant(n, atom) {
+  var a = Number(atom);
+  if (!(a > 0)) return;
+  if (!Array.isArray(muler3DNumLocants)) muler3DNumLocants = [];
+  muler3DNumLocants[n] = { atom: a, index: n };
+  fMuler3DNumSchedule(true);
+}
+function fMuler3DNumSetLocants(chain) {
+  var arr = [];
+  if (Array.isArray(chain)) {
+    for (var i = 0; i < chain.length; i++) {
+      var a = Number(chain[i]);
+      if (a > 0) arr[i] = { atom: a, index: i };
+    }
+  }
+  muler3DNumLocants = arr;
+  fMuler3DNumSchedule(true);
+}
+function fMuler3DNumSetPicks(entries) {
+  muler3DNumPicks = Array.isArray(entries) ? entries.slice() : [];
+  fMuler3DNumSchedule(true);
+}
+function fMuler3DNumClearPicks() {
+  if (!Array.isArray(muler3DNumPicks) || !muler3DNumPicks.length) return;
+  muler3DNumPicks = [];
+  fMuler3DNumSchedule(true);
+}
+function fMuler3DNumClearAll() {
+  muler3DNumLocants = [];
+  muler3DNumPicks = [];
+  fMuler3DNumSchedule(true);
+}
+
 // ── fShowNumbering3D ──────────────────────────────────────────────────────
 
 function fShowNumbering3D() {
+  if (!fMuler3DAnalysisFresh()) return;
   const chain3D = Array.isArray(numberingAtomOverride3D)
     ? numberingAtomOverride3D
     : mainChainMode !== "algorithmic"
@@ -20098,25 +20567,20 @@ function fShowNumbering3D() {
       : null;
   if (chain3D) {
     // Local copy: a step override must not leak into the global chain
-    const _chain3D = chain3D.slice();
-    for (let i = 0; i < _chain3D.length; i++) {
-      fShowNumber3D(i, _chain3D);
-    }
+    fMuler3DNumSetLocants(chain3D.slice());
     return;
   } else if (mainChainMode !== "algorithmic") {
     mainChainAtoms3D = nameExamples[selectedMol].mainChain3D;
   }
   // algorithmic mode: mainChainAtoms3D already set by fCalcMainChain3D()
-
-  for (let i = 0; i < mainChainAtoms3D.length; i++) {
-    fShowNumber3D(i);
-  }
+  fMuler3DNumSetLocants(Array.isArray(mainChainAtoms3D) ? mainChainAtoms3D : []);
 }
 
 // ── removeEcho3D ──────────────────────────────────────────────────────────
 
 function removeEcho3D() {
-  fJSmolScript(jmolAppletNomeclature, " set echo  off;");
+  fMuler3DNumClearAll();
+  try { fJSmolScript(jmolAppletNomeclature, " set echo  off;"); } catch (e) {}
 }
 
 // ── fShowNumber3D ─────────────────────────────────────────────────────────
@@ -20132,51 +20596,8 @@ function fShowNumber3D(n, chain) {
       : mainChainMode === "algorithmic"
         ? _chain[n]
         : nameExamples[selectedMol].mainChain3D[n];
-
-  if (typeof myAtom === "undefined" || myAtom === null) {
-    return;
-  }
-
-  let id = "theGroupEcho" + (n + 1);
-  let atom = "{atomno = " + myAtom + "}";
-  let num = n + 1;
-  let d = 0.01; // stroke thickness in Å (tune this)
-
-  // Locant emphasis: the selected number(s) stay blue, the rest dim to gray
-  // (shadow echoes stay black for legibility). Same index space as the 2D
-  // labels (position in the displayed chain); null = all blue.
-  let _dim = false;
-  try { _dim = Array.isArray(numberingEmphasis) && numberingEmphasis.indexOf(n) < 0; } catch (eD) { _dim = false; }
-  let _echoCol = _dim ? "x9ac1ed" : "x193f8f";
-
-  // Shadow echoes in 4 directions (black stroke). Defined through
-  // fMulerEchoZoomWrap (v59.21): echo fonts bake the live zoom into their
-  // base size, so define at zoom 100 and restore the camera in the same
-  // script — the numbers then scale with zoom like the atom labels.
-  let s = "";
-  s +=
-    " set echo " +
-    id +
-    " " +
-    atom +
-    "; set echo offset {-1.1 1.1 3}; font echo 66 sansSerif bold; color echo[" + _echoCol + "]; echo " +
-    num +
-    ";";
-
-  s +=
-    " set echo " +
-    id +
-    "s1 " +
-    atom +
-    "; set echo offset {" +
-    (-1.1 + d) +
-    " " +
-    (1.1 - d) +
-    " 3}; font echo 66 sansSerif bold; color echo black; echo " +
-    num +
-    ";";
-
-  fJSmolScript(jmolAppletNomeclature, fMulerEchoZoomWrap(s));
+  if (typeof myAtom === "undefined" || myAtom === null) return;
+  fMuler3DNumSetLocant(n, myAtom);
 }
 
 // Echo font scaling reference (v59.21) ─────────────────────────────────────

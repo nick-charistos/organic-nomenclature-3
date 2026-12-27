@@ -8,7 +8,7 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.50** (2026-12-26).
+`mulermoc-nom-59.html`. Current live version: **v59.51** (2026-12-27).
 Older versions v42–v58 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
@@ -96,7 +96,10 @@ reports.
   Search filters in place, hides empty groups and opens matching groups while
   typing; clearing collapses groups. Keep row ids/classes (`.menuLi`,
   `#<key>`) and the grouping radios unchanged — probes and the scenario pick
-  UI depend on them.
+  UI depend on them. Menu row selection (v59.51 owner CSS tweak): all
+  `.selectedLi` rows (formula/name/skeletal) use `--veryLightBlue` background,
+  1px inset `--darkBlue` border, `#333` text and `--lightBlue` hover (the old
+  dark-blue fill/white text/white counter is gone).
 
 ## Versioning and forks
 
@@ -304,6 +307,27 @@ Update docs in the same commit as the change:
   Times. `css/jsme-nick-59.css` forces
   `#jsmeNomeclatureSVG text, #jsmeNomeclatureSVG text tspan { font-family: Arial, Helvetica, sans-serif !important; }`
   — keep that override.
+- 2D locant badges (v59.51): `fShowNumbering()` renders circled badges
+  (`g.mulerNumberBadge` = circle + ring + `text id="numberN"`), keeping the
+  text id for probes; font size is `MULER_NUMBER_BASE_FONT` in
+  `molview-59`, with radius/stroke scaling from it via
+  `fNumberBadgeMetrics()`/`fMulerNumberFontScale()`. Default badges are white
+  circles with `#193F8F` ring/digit; selected-locant emphasis badges are filled
+  `#193F8F` circles with white digits (the pale `#9ac1ed` dim state is gone in
+  both 2D and the 3D SVG overlay). 3D numbering/picks use `#muler3DNumLayer`
+  (see 3D numbering overlay below). No collision
+  nudging in any mode (owner, 240-unit font): condensed/condensedZigZag use
+  `[20, -340]`, expanded is slightly lower at `[20, -280]`, skeletal keeps
+  `[-50, -180]`; purple pick-sequence badges (`mulerSelNum*`, orchid ring/
+  digit, below label) reuse the same circled renderer; numbering removal must
+  use `fMulerRemoveNumberBadges()` (removes the whole group, keeps
+  `mulerSelNum*`); 3D PNG export composites the overlay onto JSmol's native
+  high-res `getImageAsBytes` capture (`fMuler3DSaveBadges`, 2× viewer size,
+  then `repaint` restores projection); label-based modes center on the C glyph
+  (`fGetLabelCarbonCenterX` / `fLabelCarbonNumberAnchorX`) so `H3C`-style
+  reversed terminal labels put the number over C, not H. A small badge may
+  partly cover a bond/H/label by design — do not revert badges to plain halo
+  text or re-add the collision search.
 - CSS comments must be `/* ... */`. `//` is invalid and silently drops the
   following rule (this already happened to `body.scPinned #creditsUs`).
 - Keep the scenario probe contract stable: `data-sc-row` / `data-sc-role`
@@ -440,8 +464,10 @@ Update docs in the same commit as the change:
   `fPaintBranchHighlightAtoms`). Selecting a name component shows the
   numbering and a green companion outline on its locant box: free authoring
   always, selection/quiz only when the component and its locant are
-  solved/open. The numbering uses the locant emphasis colours (dark
-  `#193F8F` on the companion locant, light `#9ac1ed` elsewhere, 3D echo too;
+  solved/open. 2D numbering badges use filled `#193F8F` circles + white digits
+  on the companion locant and white circles + `#193F8F` ring/digits elsewhere;
+  the 3D SVG overlay follows the same emphasis rules (selected locant filled,
+  others white/blue);
   v59.32 records the companion in `window.__mulerLocantCompanionMode`).
   Companion mapping (v59.32; bond types v59.34–35):
   `compSecondSub1/2` → `compNumber1/2`,
@@ -498,14 +524,32 @@ Update docs in the same commit as the change:
 - Add step (v58.42): the new last row is expanded and revealed in the
   `.scenarioDrawer` scrollport only when needed; tall rows align their head,
   mostly-visible rows do not jump. Keep this behaviour when touching `.scSave`.
+- 3D numbering overlay (v59.51): JSmol renders the 3D model; locant/pick
+  numbers live in the `#muler3DNumLayer` SVG over `#view3DHost`, projected
+  from `Jmol.evaluateVar(applet,"{*}.sx.all")` / `{*}.sy.all` (`y = height − sy`,
+  buffer scale + canvas rect accounted for). It replaces echo numbering.
+  Repaint is event-driven via `fMuler3DNumSchedule()` (rAF; bound to host
+  pointer drag, wheel/touch, ResizeObserver, the `fJSmolScript`/Wait hook,
+  `fMulerAfter3DLoad`, and continuous while `rotateFlag` spin is on). Every
+  non-forced kick extends `muler3DNumMotionUntil = now + 1000ms`
+  (`MULER_3D_NUM_MOTION_MS`) so JSmol's async `zoomTo IN/OUT` animation (~0.8s)
+  is tracked every frame; the loop stops automatically once the window ends
+  (plus a forced single paint for data/clear updates). Badges
+  reuse `fNumberBadgeMarkup()` at `MULER_3D_NUMBER_FONT = 18` CSS px with a
+  short SVG leader line above each atom; ids/classes `muler3DNum*` (locants)
+  and `muler3DSeq*` (picks, orchid); `pointer-events="none"` so JSmol picking
+  is never blocked. `removeEcho3D()` clears both overlay arrays. Do not
+  re-add echo numbering or copy Yiannis' heavy collision search/canvas-pixel
+  optical fitting; positioning labels ~10px above atoms is intentional.
 - 3D text scaling (v59.21): `spt/init-3-59.spt` sets `fontscaling TRUE`, and
   JSmol bakes the **live zoom** into a font's base size at definition —
   `font labels`/`font echo` sizes are not neutral unless defined at `zoom
-  100`. Labels rebuild inside `showAtomSymbols3D` at zoom 100; echoes go
-  through `fMulerEchoZoomWrap()` (reads live zoom, defines at 100, restores
-  in the same script). Never define echoes with `fontscaling OFF`: they then
-  stay a fixed pixel size forever and stop tracking zoom (the v59.20
-  regression). `set fontscaling ON` after the fact does not re-scale them.
+  100`. Labels rebuild inside `showAtomSymbols3D` at zoom 100; any JSmol echo
+  (if re-added) should go through `fMulerEchoZoomWrap()` (reads live zoom,
+  defines at 100, restores in the same script). Never define echoes with
+  `fontscaling OFF`: they then stay a fixed pixel size forever and stop
+  tracking zoom (the v59.20 regression). `set fontscaling ON` after the fact
+  does not re-scale them.
 - Viewer-height rows (v58.43): two states only — the `Full` button (built in
   JS, in the old checkbox slot before the slider) or a specific px height
   (slider). The slider is disabled while Full is active and enabled for a
