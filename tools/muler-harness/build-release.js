@@ -2,12 +2,12 @@
 // Reads molecules/builtin/*.json (v3), validates with the shared MulerRecord
 // rules, runs the naming engine + JSME/MuSVG in headless Chrome and writes the
 // closed static release files:
-//   js/molecules-60.js      records in live shape (no derived block; file3D
+//   js/molecules-61.js      records in live shape (no derived block; file3D
 //                           paths kept; inline SDF only when no file path)
-//   js/menu-index-60.js     one precomputed menu entry per molecule
-//   js/menu-thumbs-60.js    precomputed skeletal SVG thumbnails (lazy chunk)
+//   js/menu-index-61.js     one precomputed menu entry per molecule
+//   js/menu-thumbs-61.js    precomputed skeletal SVG thumbnails (lazy chunk)
 //   molecules/index.json    manifest for static dev (M5 fallback)
-//   mulermoc-nom-60.html    closed entry page (no dev loader / no fetch)
+//   mulermoc-nom-61.html    closed entry page (no dev loader / no fetch)
 //
 // Usage: node tools/muler-harness/build-release.js [--out-dir <repo root>]
 // Needs the harness server on MULER_BASE (default http://localhost:8901) and a
@@ -19,15 +19,15 @@ const zlib = require("zlib");
 const crypto = require("crypto");
 const { chromium } = require("playwright-core");
 const ROOT = path.resolve(__dirname, "..", "..");
-const RecordMod = require(path.join(ROOT, "js", "mulermoc-nom-record-59.js"));
+const RecordMod = require(path.join(ROOT, "js", "mulermoc-nom-record-60.js"));
 const CHROME = process.env.MULER_CHROME || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const BASE = process.env.MULER_BASE || "http://localhost:8901";
 const BUILTIN = path.join(ROOT, "molecules", "builtin");
-const SRC_HTML = path.join(ROOT, "mulermoc-nom-59.html");
-const OUT_HTML = path.join(ROOT, "mulermoc-nom-60.html");
+const SRC_HTML = path.join(ROOT, "mulermoc-nom-60.html");
+const OUT_HTML = path.join(ROOT, "mulermoc-nom-61.html");
 
 function readCoreVersion() {
-  const t = fs.readFileSync(path.join(ROOT, "js", "mulermoc-nom-core-59.js"), "utf8");
+  const t = fs.readFileSync(path.join(ROOT, "js", "mulermoc-nom-core-60.js"), "utf8");
   const m = /MULER_CORE_VERSION\s*=\s*"([^"]+)"/.exec(t);
   if (!m) throw new Error("MULER_CORE_VERSION not found");
   return m[1];
@@ -230,21 +230,21 @@ function jsStr(s) { return JSON.stringify(s); }
 
 function buildClosedHtml(srcHtml, dataVersion, appVersion) {
   let html = srcHtml;
-  const dataRe = /<script src="js\/jsme-nick-nomeclature-moc2-data_59\.js\?v=[^"]*"><\/script>/;
+  const dataRe = /<script src="js\/jsme-nick-nomeclature-moc2-data_60\.js\?v=[^"]*"><\/script>/;
   if (!dataRe.test(html)) throw new Error("data script tag not found in " + SRC_HTML);
   html = html.replace(dataRe,
-    '<script src="js/molecules-60.js?v=' + dataVersion + '"></script>\n' +
-    '<script src="js/menu-index-60.js?v=' + dataVersion + '"></script>');
+    '<script src="js/molecules-61.js?v=' + dataVersion + '"></script>\n' +
+    '<script src="js/menu-index-61.js?v=' + dataVersion + '"></script>');
   // drop the dev-only record validation + fetch loader
-  html = html.replace(/[ \t]*<script src="js\/mulermoc-nom-record-59\.js\?v=[^"]*"><\/script>\r?\n?/, "");
-  html = html.replace(/[ \t]*<script src="js\/mulermoc-nom-loader-59\.js\?v=[^"]*"><\/script>\r?\n?/, "");
+  html = html.replace(/[ \t]*<script src="js\/mulermoc-nom-record-60\.js\?v=[^"]*"><\/script>\r?\n?/, "");
+  html = html.replace(/[ \t]*<script src="js\/mulermoc-nom-loader-60\.js\?v=[^"]*"><\/script>\r?\n?/, "");
   // lazy thumbnail chunk (menu display modes land in M9)
   const lazyThumbs = [
     "<script>",
     "  // M7 closed build: thumbnails are a lazy chunk (not part of boot).",
     "  window.addEventListener('load', function () {",
     "    var s = document.createElement('script');",
-    "    s.src = 'js/menu-thumbs-60.js?v=" + dataVersion + "';",
+    "    s.src = 'js/menu-thumbs-61.js?v=" + dataVersion + "';",
     "    s.async = true;",
     "    document.body.appendChild(s);",
     "  });",
@@ -269,9 +269,9 @@ function sizeLine(label, text, fileRel) {
   // stamped by an older naming core (roadmap M7: stale bundle/index guard).
   if (process.argv.includes("--check")) {
     const targets = [
-      ["js/molecules-60.js", "records bundle"],
-      ["js/menu-index-60.js", "menu index"],
-      ["js/menu-thumbs-60.js", "menu thumbs"],
+      ["js/molecules-61.js", "records bundle"],
+      ["js/menu-index-61.js", "menu index"],
+      ["js/menu-thumbs-61.js", "menu thumbs"],
     ];
     const stale = [];
     for (const [rel, label] of targets) {
@@ -284,9 +284,9 @@ function sizeLine(label, text, fileRel) {
       if (!eng) stale.push(rel + " has no release stamp");
       else if (eng !== coreVersion) stale.push(rel + " stamped " + eng + " (core is " + coreVersion + ")");
     }
-    const htmlPath = path.join(ROOT, "mulermoc-nom-60.html");
-    if (!fs.existsSync(htmlPath)) stale.push("mulermoc-nom-60.html missing");
-    else if (coreVersion && !fs.readFileSync(htmlPath, "utf8").includes("js/molecules-60.js")) stale.push("mulermoc-nom-60.html does not reference the generated bundle");
+    const htmlPath = path.join(ROOT, "mulermoc-nom-61.html");
+    if (!fs.existsSync(htmlPath)) stale.push("mulermoc-nom-61.html missing");
+    else if (coreVersion && !fs.readFileSync(htmlPath, "utf8").includes("js/molecules-61.js")) stale.push("mulermoc-nom-61.html does not reference the generated bundle");
     if (stale.length) { console.error("RELEASE CHECK FAILED (core " + coreVersion + "):\n  " + stale.join("\n  ")); process.exit(1); }
     console.log("release check OK (core " + coreVersion + ")");
     return;
@@ -305,7 +305,7 @@ function sizeLine(label, text, fileRel) {
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   const pageErrors = [];
   page.on("pageerror", (e) => pageErrors.push(String((e && e.message) || e)));
-  await page.goto(BASE + "/mulermoc-nom-59.html?lang=gr&t=build-release", { waitUntil: "load", timeout: 60000 });
+  await page.goto(BASE + "/mulermoc-nom-60.html?lang=gr&t=build-release", { waitUntil: "load", timeout: 60000 });
   await page.waitForFunction(() => {
     try { return typeof fLoadMol2D === "function" && !!window.MulerDataReady && !!window.MulerDevLoader && window.MulerDevLoader.mode === "files"; }
     catch (e) { return false; }
@@ -342,7 +342,7 @@ function sizeLine(label, text, fileRel) {
   // ---- outputs ------------------------------------------------------------
   const keys = results.map((r) => r.it.key);
   const hashInput = JSON.stringify(results.map((r) => [r.it.key, r.it.rec.formula, r.it.rec.derived && r.it.rec.derived.engine, r.res.live && r.res.live.smiles, r.res.names])) + "|" + coreVersion;
-  const dataVersion = "60-" + coreVersion.replace(/^v/, "") + "-" + crypto.createHash("sha1").update(hashInput).digest("hex").slice(0, 8);
+  const dataVersion = "61-" + coreVersion.replace(/^v/, "") + "-" + crypto.createHash("sha1").update(hashInput).digest("hex").slice(0, 8);
   const generatedAt = new Date().toISOString();
   const stamp = { format: "mulermoc-release", schemaVersion: 3, dataVersion: dataVersion, engine: coreVersion, generatedAt: generatedAt, count: results.length };
 
@@ -370,7 +370,7 @@ function sizeLine(label, text, fileRel) {
   for (const r of results) if (r.res.thumb) thumbs[r.it.key] = r.res.thumb;
   const thumbsJs = "// Generated by tools/muler-harness/build-release.js (M7). Lazy chunk. Do not edit by hand.\n" +
     "window.MULER_RELEASE_THUMBS = " + JSON.stringify(stamp) + ";\n" +
-    "window.MenuThumbs60 = " + JSON.stringify(thumbs) + ";\n";
+    "window.MenuThumbs61 = " + JSON.stringify(thumbs) + ";\n";
 
   const index = {
     format: "mulermoc-molecule-index",
@@ -385,17 +385,17 @@ function sizeLine(label, text, fileRel) {
 
   const html = buildClosedHtml(fs.readFileSync(SRC_HTML, "utf8"), dataVersion, appVersion);
 
-  fs.writeFileSync(path.join(ROOT, "js", "molecules-60.js"), mol, "utf8");
-  fs.writeFileSync(path.join(ROOT, "js", "menu-index-60.js"), menuJs, "utf8");
-  fs.writeFileSync(path.join(ROOT, "js", "menu-thumbs-60.js"), thumbsJs, "utf8");
+  fs.writeFileSync(path.join(ROOT, "js", "molecules-61.js"), mol, "utf8");
+  fs.writeFileSync(path.join(ROOT, "js", "menu-index-61.js"), menuJs, "utf8");
+  fs.writeFileSync(path.join(ROOT, "js", "menu-thumbs-61.js"), thumbsJs, "utf8");
   fs.writeFileSync(path.join(ROOT, "molecules", "index.json"), indexJson, "utf8");
   fs.writeFileSync(OUT_HTML, html, "utf8");
 
   console.log("Release " + dataVersion + " (" + results.length + " molecules, engine " + coreVersion + ")");
-  console.log(sizeLine("records bundle", mol, "js/molecules-60.js"));
-  console.log(sizeLine("menu index", menuJs, "js/menu-index-60.js"));
-  console.log(sizeLine("menu thumbs", thumbsJs, "js/menu-thumbs-60.js"));
+  console.log(sizeLine("records bundle", mol, "js/molecules-61.js"));
+  console.log(sizeLine("menu index", menuJs, "js/menu-index-61.js"));
+  console.log(sizeLine("menu thumbs", thumbsJs, "js/menu-thumbs-61.js"));
   console.log(sizeLine("static manifest", indexJson, "molecules/index.json"));
-  console.log(sizeLine("closed page", html, "mulermoc-nom-60.html"));
+  console.log(sizeLine("closed page", html, "mulermoc-nom-61.html"));
   console.log("thumbnails: " + Object.keys(thumbs).length + "/" + results.length + " (formula-only: " + (results.length - Object.keys(thumbs).length) + ")");
 })().catch((e) => { console.error("BUILD ERROR: " + String((e && e.stack) || e)); process.exit(1); });

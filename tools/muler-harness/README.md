@@ -1,7 +1,7 @@
 # muler-harness (headless verification)
 
 Playwright + installed Chrome probes for the MuLERMoC live working tree
-(currently v59.48 — the suite targets `mulermoc-nom-59.html`; v58 and older
+(currently v60.01 — the suite targets `mulermoc-nom-60.html`; v59 and older
 pages stay in the repo but are frozen, so the probes follow the live build).
 Run from the repo root. Requires node + Playwright (`npm i playwright-core`
 once, anywhere on NODE_PATH or in this dir) and a Chrome binary.
@@ -131,15 +131,15 @@ rerun only the probe for that layer. See `AGENTS.md` → Verification.
   (same-engine diff = failure, older derived engine = warning report), naming
   decline contract. Exit 1 on any failure; warnings never fail. Run on
   `molecules/samples/` and on exported v3 JSON. Since v59.42 the rule set lives
-  in `js/mulermoc-nom-record-59.js` (`window.MulerRecord`), shared with the dev
+  in `js/mulermoc-nom-record-60.js` (`window.MulerRecord`), shared with the dev
   JSON sandbox in the app.
 - `build-release.js [--check]` — M7 release generator (closed static build):
   needs the harness server on `MULER_BASE`; validates `molecules/builtin/` with
   `MulerRecord`, runs the engine in headless Chrome for menu names/
   classification, renders stored skeletal MOLs with JSME/MuSVG into SVG thumbs
-  and writes `js/molecules-60.js` (live-shape records, no `derived`, lazy 3D
-  via `file3D`), `js/menu-index-60.js`, `js/menu-thumbs-60.js`,
-  `molecules/index.json` and the closed page `mulermoc-nom-60.html` (generated
+  and writes `js/molecules-61.js` (live-shape records, no `derived`, lazy 3D
+  via `file3D`), `js/menu-index-61.js`, `js/menu-thumbs-61.js`,
+  `molecules/index.json` and the closed page `mulermoc-nom-61.html` (generated
   from `mulermoc-nom-59.html`; no dev loader/record script). Prints raw + gzip
   sizes and the thumbnail count (formula-only when no skeletal MOL). Every
   generated script carries `MULER_RELEASE`/`MULER_RELEASE_THUMBS` with

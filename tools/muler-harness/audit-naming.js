@@ -20,11 +20,11 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright-core");
-const recTools = require(path.resolve(__dirname, "..", "..", "js", "mulermoc-nom-record-59.js"));
+const recTools = require(path.resolve(__dirname, "..", "..", "js", "mulermoc-nom-record-60.js"));
 
 const CHROME = process.env.MULER_CHROME || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const BASE = process.env.MULER_BASE || "http://localhost:8901";
-const CORE_FILE = path.resolve(__dirname, "..", "..", "js", "mulermoc-nom-core-59.js");
+const CORE_FILE = path.resolve(__dirname, "..", "..", "js", "mulermoc-nom-core-60.js");
 function readCoreVersion() {
   try {
     const t = fs.readFileSync(CORE_FILE, "utf8");
@@ -393,7 +393,7 @@ async function main() {
   const pageErrors = [];
   p.on("pageerror", (e) => pageErrors.push(String(e.message).slice(0, 200)));
   try {
-    await p.goto(BASE + "/mulermoc-nom-59.html?lang=gr&mol=ethane", { waitUntil: "load", timeout: 60000 });
+    await p.goto(BASE + "/mulermoc-nom-60.html?lang=gr&mol=ethane", { waitUntil: "load", timeout: 60000 });
     await p.waitForFunction(() => {
       try { return typeof fLoadMol2D === "function" && typeof nameExamples === "object" && !!document.querySelector("#jsmeNomeclatureSVG svg") && typeof jsmeNomeclatureApplet !== "undefined" && !!jsmeNomeclatureApplet; }
       catch (e) { return false; }

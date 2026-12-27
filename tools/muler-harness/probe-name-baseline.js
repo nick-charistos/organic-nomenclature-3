@@ -153,7 +153,7 @@ function suspicious(key, r) {
   const p = await b.newPage({ viewport: { width: 1500, height: 900 } });
   const errs = [];
   p.on("pageerror", (e) => errs.push(String(e.message).slice(0, 200)));
-  await p.goto(BASE + "/mulermoc-nom-59.html?lang=gr&mol=ethane", { waitUntil: "load", timeout: 60000 });
+  await p.goto(BASE + "/mulermoc-nom-60.html?lang=gr&mol=ethane", { waitUntil: "load", timeout: 60000 });
   await p.waitForFunction(() => {
     try { return typeof fLoadMol2D === "function" && typeof nameExamples === "object" && !!document.querySelector("#jsmeNomeclatureSVG svg"); }
     catch (e) { return false; }

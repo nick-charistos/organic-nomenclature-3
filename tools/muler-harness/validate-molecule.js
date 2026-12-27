@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // validate-molecule.js — pure-Node structural validator for schema-v3 molecule
-// records (v59.41; v59.42 delegates the rules to js/mulermoc-nom-record-59.js,
+// records (v59.41; v59.42 delegates the rules to js/mulermoc-nom-record-60.js,
 // shared with the dev JSON sandbox). No npm dependency.
 //
 //   node tools/muler-harness/validate-molecule.js <file-or-folder> [...]
@@ -10,9 +10,9 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const recTools = require(path.resolve(__dirname, "..", "..", "js", "mulermoc-nom-record-59.js"));
+const recTools = require(path.resolve(__dirname, "..", "..", "js", "mulermoc-nom-record-60.js"));
 
-const CORE_FILE = path.resolve(__dirname, "..", "..", "js", "mulermoc-nom-core-59.js");
+const CORE_FILE = path.resolve(__dirname, "..", "..", "js", "mulermoc-nom-core-60.js");
 function readCoreVersion() {
   try {
     const t = fs.readFileSync(CORE_FILE, "utf8");

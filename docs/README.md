@@ -1,6 +1,6 @@
 # Docs index
 
-Current tree is **v59** (`mulermoc-nom-59.html`, `?v=59.51`). This page separates
+Current tree is **v60** (`mulermoc-nom-60.html`, `?v=60.01`). This page separates
 current guidance from historical records.
 
 ## Current / source of truth
@@ -21,19 +21,27 @@ current guidance from historical records.
   block); v59.41 shipped `molecules/schema.json`, the v3 export
   (`fMolRecordV3`) and the Node validator; the old v2 export is retired, and
   v59.42 removed the legacy JS export and added the dev JSON sandbox
-  (shared `js/mulermoc-nom-record-59.js` rules); v59.46 adds the dev per-file
+  (shared `js/mulermoc-nom-record-60.js` rules); v59.46 adds the dev per-file
   loader (`/api/molecules` / `molecules/index.json`, `MulerDataReady`,
   `menuIndex`, bundled fallback); v59.46 also migrated the 154 built-ins to
   `molecules/builtin/*.json`, v59.47 fixes inline-3D custom JSON loading and
-  v59.48 forces Arial on 2D SVG labels in Firefox. **M7** (v60 pre-release) adds
-  `tools/muler-harness/build-release.js` and the generated closed static build
-  (`mulermoc-nom-60.html` + `js/*-60.js`, `molecules/index.json`); v59.49 adds
-  the menu display modes (formula/name/skeletal), in-place search and
-  closed-build dev-UI hiding (M9); v59.50 changes the Greek C9 alkene to
-  `εννεαένιο` (`MULER_CORE_VERSION` v59.50, release `60-59.50-e3f5da1c`);
-  v59.51 adds circled 2D locant/pick badges (`MULER_NUMBER_BASE_FONT`), the
-  3D SVG numbering overlay (locants + picks) with high-res PNG export
-  compositing, and the light-blue 1px-border menu row selection style.
+  v59.48 forces Arial on 2D SVG labels in Firefox. **v59.49** adds the menu
+  display modes (formula/name/skeletal), in-place search and closed-build
+  dev-UI hiding (M9); v59.50 changes the Greek C9 alkene to `εννεαένιο`
+  (`MULER_CORE_VERSION` v59.50); v59.51 adds circled 2D locant/pick badges
+  (`MULER_NUMBER_BASE_FONT`), the 3D SVG numbering overlay (locants + picks)
+  with high-res PNG export compositing, and the light-blue 1px-border menu row
+  selection style. **v60** forks the live source to `*-60.*` and adds the
+  two-slot viewer: each slot can be 2D or 3D, enabling linked dual-2D
+  (condensed/skeletal/expanded) and dual-3D (ball-and-stick/space-fill/sticks)
+  comparisons with shared highlights/numbers and per-slot saves; scenario
+  steps store additive `viewerSlots`/`show.slotVisible`; the title bar uses a
+  single second-viewer on/off button, secondary 3D defaults to spacefill, and
+  secondary 2D has mapped hover/picks and mapped numbering. **v60.01** carries
+  those follow-ups + `?v=60.01` asset refs. The generated closed build moved to
+  **v61** (`tools/muler-harness/build-release.js`, release
+  `61-59.50-e3f5da1c`, `mulermoc-nom-61.html` + `js/*-61.js`, manifest
+  `molecules/index.json`).
 - [SCHEMA-V3-PLAN.md](SCHEMA-V3-PLAN.md) — the v3 record contract (decisions
   locked in v59.26; M1+M2 implemented in v59.41): schema files, v3 export,
   validator checks, samples and open questions (no v2 normalizer).

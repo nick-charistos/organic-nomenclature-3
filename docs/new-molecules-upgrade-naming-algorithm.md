@@ -1,6 +1,6 @@
 # New molecules → upgrading the naming algorithm
 
-> **Current tree:** v59.51 (`mulermoc-nom-59.html`, `?v=59.51`). This plan covers
+> **Current tree:** v60.01 (`mulermoc-nom-60.html`, `?v=60.01`). This plan covers
 > the authoring→engine feedback loop introduced in v59.23 and the order in which
 > the remaining naming-scope gaps should be closed.
 
@@ -8,7 +8,7 @@
 
 The naming engine is correctly **fail-closed**: `fDeclineNaming()` throws
 `[NOM-DECLINE]` instead of guessing a name for a structure it cannot express
-(`js/mulermoc-nom-core-59.js`). That is the right contract for teaching, but it
+(`js/mulermoc-nom-core-60.js`). That is the right contract for teaching, but it
 used to make the same structures impossible to *store*, so the engine could
 never be extended against real test cases: you could not keep the molecule that
 exposed the gap.
@@ -103,8 +103,8 @@ engine learns the case, so it **is** stored.
   "rule": "school-pre2013",
   "engine": "v59.31",
   "reason": "C-C triple bond off main chain",
-  "callSite": "mulermoc-nom-core-59.js:3841",
-  "frame": "at fGuessName (…/mulermoc-nom-core-59.js?v=59.23:3841:15)",
+  "callSite": "mulermoc-nom-core-60.js:3841",
+  "frame": "at fGuessName (…/mulermoc-nom-core-60.js?v=59.23:3841:15)",
   "at": "2026-11-26T08:29:34.202Z",
   "features": [ … ],
   "snapshot": { … }
@@ -143,8 +143,8 @@ guard line numbers. `frame` keeps the full stack line (with the asset version).
 
 | Piece | Location |
 |---|---|
-| Decline trace (`fNamingCallSite`, `fNamingFeatureAudit`, `fNamingDeclineSnapshot`, `fDeclineNaming`) | `js/mulermoc-nom-core-59.js` (~2333) |
-| Engine version stamp (`MULER_CORE_VERSION`, `fMulerCoreVersion`) | `js/mulermoc-nom-core-59.js` (top) |
+| Decline trace (`fNamingCallSite`, `fNamingFeatureAudit`, `fNamingDeclineSnapshot`, `fDeclineNaming`) | `js/mulermoc-nom-core-60.js` (~2333) |
+| Engine version stamp (`MULER_CORE_VERSION`, `fMulerCoreVersion`) | `js/mulermoc-nom-core-60.js` (top) |
 | Decline → `{ok, unsupported, decline}` | `fMolDraftSandboxAnalyse` (`molview-59` ~8150) |
 | Provisional label + preview block + shared diagnostic lines | `fMolDraftUnsupportedName`, `fMolDraftUnsupportedHTML`, `fMolDraftUnsupportedLines` |
 | Submit/Accept handling + unsupported 3D bypass | `fMolDraftSubmit` / `fMolDraftAccept` |

@@ -1,17 +1,19 @@
-# Schema v3 freeze — implementation plan (v59.51)
+# Schema v3 freeze — implementation plan (v60.01)
 
 Status: **M1 + M2 implemented** (v59.41, 2026-12-22); **v59.42** removes the
 legacy JS export (Export JSON only), moves the validator rules to the shared
-`js/mulermoc-nom-record-59.js` (`window.MulerRecord`, used by both the Node
+`js/mulermoc-nom-record-60.js` (`window.MulerRecord`, used by both the Node
 CLI and the dev JSON sandbox) and ships the M3 sandbox import; **M4 naming
 audit** is live as `tools/muler-harness/audit-naming.js` (`--bless` writes
 `derived` and re-stamps `reference.chains` + `reference.history`; threeD chain
 pool preserved, not regenerated); **v59.46** adds the M5 per-file dev loader
-(`js/mulermoc-nom-loader-59.js`, `/api/molecules` / `molecules/index.json`,
+(`js/mulermoc-nom-loader-60.js`, `/api/molecules` / `molecules/index.json`,
 `MulerDataReady`, `menuIndex`) and migrates the 154 built-ins to
 `molecules/builtin/*.json` (M6; `representations.skeletal` optional for
 methane); v59.47 keeps inline-3D custom records on `sdf3D` (`file3D = null`);
-v59.48 forces Arial on 2D SVG labels in Firefox. Files:
+v59.48 forces Arial on 2D SVG labels in Firefox; v60.00/v60.01 fork the source
+to `*-60.*` with no v3 record-shape change (viewer-slot scenario fields only).
+Files:
 `molecules/schema.json`, both samples, the v3 export builder (`fMolRecordV3`
 in `molview-59`) and `tools/muler-harness/validate-molecule.js` (thin CLI). Owner
 decision (2026-12-22): **no v2 → v3 normalizer** — there are no stored v2 JSON
@@ -246,7 +248,7 @@ Files:
   still load).
 - `js/mulermoc-nom-molview-59.js` — `fMolRecordHillFromMolText()` computes the
   derived Hill formula from a V2000 molfile (explicit atoms + implicit H).
-- `js/mulermoc-nom-record-59.js` — shared pure-JS structural rules
+- `js/mulermoc-nom-record-60.js` — shared pure-JS structural rules
   (`window.MulerRecord` + `module.exports`; v59.42).
 - `tools/muler-harness/validate-molecule.js` — pure-Node CLI over the shared
   module for one file or a folder (no npm dependency; later shared by the dev
@@ -345,5 +347,5 @@ JSON/docs alone.
 4. ~~Equivalent chains beyond the primary~~ — **closed**: yes, the ranked pool
    is `derived.chains`; `reference` keeps the hand-verified primary.
 5. 3D split threshold for the release payload (per-molecule lazy vs one chunk).
-6. Menu thumbnail chunking: one `menu-thumbs-60.js` vs per-group chunks (size
+6. Menu thumbnail chunking: one `menu-thumbs-61.js` vs per-group chunks (size
    dominates the menu payload, not the names).

@@ -8,8 +8,8 @@ changelog.
 
 Greek-first static web app for teaching organic nomenclature (JSME + JSmol +
 vanilla JavaScript; no build step). The live entry point is `index.html` →
-`mulermoc-nom-59.html`. Current live version: **v59.51** (2026-12-27).
-Older versions v42–v58 remain runnable at the repo root but are **frozen**.
+`mulermoc-nom-60.html`. Current live version: **v60.01** (2026-12-27).
+Older versions v42-v59 remain runnable at the repo root but are **frozen**.
 
 ## Working mode (owner preference, 2026-11-22)
 
@@ -32,7 +32,7 @@ reports.
 
 - `README.md` — product/feature baseline.
 - `docs/README.md` — current-doc index (`docs/archive/` is historical only).
-- `docs/CHANGELOG.md` (`[v59]`) — versioned change record.
+- `docs/CHANGELOG.md` (`[v60]`) — versioned change record (v59 and older are history).
 - `docs/SESSION-NOTES.md` — cross-machine resume pointer and dated entries.
 - `docs/didactic-scenario-plan.md` — LEARN/scenario layer.
 - `docs/new-molecules-upgrade-naming-algorithm.md` — engine test molecules
@@ -40,34 +40,34 @@ reports.
 - `docs/REVIEW-V58.md`, `docs/REVIEW-SCENARIO-QUIZ-58.md` — accepted decisions.
 - `tools/muler-harness/README.md` — probes, server, environment overrides.
 
-## Live tree (v59)
+## Live tree (v60)
 
-- Page: `mulermoc-nom-59.html`
-- Scripts: `js/mulermoc-nom-{tooltip,core,record,loader,molview,teaching,note,scenario,iupac,lang,name-en}-59.js`
-- Styles: `css/jsme-nick-59.css` (app/naming), `css/mulermoc-nom-scenario-59.css` (scenario UI)
-- Data: `js/jsme-nick-nomeclature-moc2-data_59.js` (154 molecules)
+- Page: `mulermoc-nom-60.html`
+- Scripts: `js/mulermoc-nom-{tooltip,core,record,loader,molview,teaching,note,scenario,iupac,lang,name-en}-60.js`
+- Styles: `css/jsme-nick-60.css` (app/naming), `css/mulermoc-nom-scenario-60.css` (scenario UI)
+- Data: `js/jsme-nick-nomeclature-moc2-data_60.js` (154 molecules)
 - JSON contract: `molecules/schema.json` + `molecules/samples/` + `molecules/builtin/` (154 migrated built-ins); tools: `tools/muler-harness/{validate-molecule,audit-naming,migrate-builtins}.js`; name regression: `probe-name-baseline.js` + `name-baseline.json`
-- Init: `spt/init-3-59.spt`; harness page: `zz-test-core59.html`
+- Init: `spt/init-3-60.spt`; harness page: `zz-test-core60.html`
 - Shared (not forked): `js/ui-icons.js`, `js/vendor/`, `jsme/`; JSmol is CDN-loaded
 - Verification: `tools/muler-harness/`
 
 ## Closed static build (M7; v60 pre-release)
 
-- Page: `mulermoc-nom-60.html` (generated from the v59 page; **do not hand-edit**
+- Page: `mulermoc-nom-61.html` (generated from the v60 page; **do not hand-edit**
   — regenerate). Loads only the generated data and index (no loader/record
   script, no molecule JSON fetch; the default scenario preload is still fetched).
 - Generated files (all stamped `MULER_RELEASE`/`MULER_RELEASE_THUMBS` with
-  `dataVersion: "60-<core>-<hash>"`): `js/molecules-60.js` (live-shape records,
+  `dataVersion: "61-<core>-<hash>"`): `js/molecules-61.js` (live-shape records,
   no `derived`, 3D lazy via `file3D`; `window.MOL2D` + `window.nameExamples`),
-  `js/menu-index-60.js` (`window.menuIndex`: names/classification/search/
-  thumbRef), `js/menu-thumbs-60.js` (`window.MenuThumbs60`, lazy chunk loaded
+  `js/menu-index-61.js` (`window.menuIndex`: names/classification/search/
+  thumbRef), `js/menu-thumbs-61.js` (`window.MenuThumbs61`, lazy chunk loaded
   after `load`), `molecules/index.json` (manifest; also enables the M5 dev
   loader on a static host).
 - Generator: `node tools/muler-harness/build-release.js` (headless Chrome +
   server on 8901; validates `molecules/builtin/` with `MulerRecord`, engine
   names via the real app, thumbs via JSME/MuSVG, prints raw+gzip sizes).
   `--check` fails when outputs are missing or stamped by an older core. Re-run
-  after every corpus/naming change (M8) and before the v60 freeze.
+  after every corpus/naming change (M8) and before the v61 freeze.
 - Target: standalone static GitHub Pages build in this repo (relative URLs so
   it works under `/organic-nomenclature-3/`); Drupal embedding is the later
   host and the artifacts stay delivery-neutral. Draft/unevaluated molecules
@@ -85,7 +85,7 @@ reports.
   (default) | name | skeletal and `moleculeMenuSearch` live in teaching-59
   (`fInitNomeclatureMenu` + `fMenuApplySearch`). Rows carry `data-search` from
   `menuIndex.search` (fallback from names/formula); name rows read
-  `menuIndex.names`; skeletal rows embed `MenuThumbs60` SVGs (lazy-loaded via
+  `menuIndex.names`; skeletal rows embed `MenuThumbs61` SVGs (lazy-loaded via
   `fMenuEnsureThumbs`, formula fallback when a molecule has no skeletal form).
   Menu name display capitalizes the first letter unless it starts with a locant
   digit (`fMenuCapName`). Thumbnails are generated at a constant 0.5
@@ -103,8 +103,8 @@ reports.
 
 ## Versioning and forks
 
-- Bump `?v=59.NN` on every CSS/JS `<link>`/`<script>` reference in
-  `mulermoc-nom-59.html` when changing those assets. Docs-only changes do not
+- Bump `?v=60.NN` on every CSS/JS `<link>`/`<script>` reference in
+  `mulermoc-nom-60.html` when changing those assets. Docs-only changes do not
   need a version bump.
 - Do **not** edit v58 or older files, and do not create a new version fork
   unless the user asks.
@@ -186,9 +186,9 @@ cd tools\muler-harness
 $env:MULER_BASE = "http://localhost:8901"
 node probe-scenario-quiz.js
 
-# Back at the repo root: check all v59 scripts.
+# Back at the repo root: check all v60 scripts.
 cd ..\..
-Get-ChildItem js\*-59.js | ForEach-Object { node --check $_.FullName }
+Get-ChildItem js\*-60.js | ForEach-Object { node --check $_.FullName }
 ```
 
 Chrome defaults to the path at the top of each probe; override with
@@ -279,7 +279,7 @@ Update docs in the same commit as the change:
   restores the live selection; Promote adds a validated record to
   `nameExamplesCustom` (marked new so Export JSON writes it). Do not add fields
   to `derived` without updating schema, record module and validator.
-- Dev per-file data loader (v59.46, M5): `js/mulermoc-nom-loader-59.js` exposes
+- Dev per-file data loader (v59.46, M5; forked to `js/mulermoc-nom-loader-60.js` in v60): `js/mulermoc-nom-loader-60.js` exposes
   `window.MulerDataReady` / `MulerDevLoader`; tries `/api/molecules` (harness
   server lists `molecules/builtin/**/*.json`, never `incoming/`), then
   `molecules/index.json`, else bundled v59 data. Validates each v3 record with
@@ -568,6 +568,36 @@ Update docs in the same commit as the change:
   `tools/muler-harness/package*.json`, compare outputs).
 - If a CSS rule “does not apply”, verify it in the CSSOM before changing it —
   an invalid neighbor rule may have swallowed it.
+
+- Two-slot viewer (v60): `#viewerSlot0` / `#viewerSlot1` each host a 2D or
+  3D pane; default stays 2D (slot 0) + 3D (slot 1). Each slot has a
+  `.viewerKindSwitch` 2D/3D button; `fMulerApplyViewerLayout()` mounts the
+  panes and parks unused ones in `#viewerPaneParking`. Primary 2D keeps
+  `#jsmeNomeclatureSVG`/`jsmeNomeclatureApplet`; secondary 2D uses
+  `#jsmeNomeclatureSVG2`/`jsmeNomeclatureApplet2` with its own analysis
+  context and heavy-atom/H graph mapping (selected SKELETAL atom order may
+  differ in O/FG atoms). Primary 3D keeps `jmolAppletNomeclature`/`#view3DHost`/
+  `#muler3DNumLayer`; secondary 3D is `jmolAppletNomeclature2`/`#view3DHost2`/
+  `#muler3DNumLayer2`. Dual-3D camera sync is JS-side (`fMuler3DCopyCamera` from
+  `moveto`), **not** Jmol's native `sync` command — native sync swallowed
+  regular `Jmol.script` loads on the primary applet. Paint/color scripts use
+  `fMuler3DApplyPaintScript()` with per-applet style veils; 2D saves are
+  `fMulerSave2DPngTarget(sel, suffix)`, 3D saves are
+  `fMulerSave3DPngTarget(opts)` (secondary filenames end `_2`). Scenario steps
+  carry additive optional `viewerSlots` + `show.slotVisible`; legacy steps map
+  `show.viewers` onto the default 2D + 3D slots.
+  - Title bar has one `#secondViewerBtn` second-viewer on/off toggle (slot 1
+    visibility; square two-row icon, top row filled always, bottom row filled
+    when active); slot kinds live on each slot's `.viewerKindSwitch`. Legacy
+    `fToggleViewer2D/3D` names remain as wrappers.
+  - Secondary 2D: bond map uses secondary-space lookup + heavy-only signature
+    (expanded ↔ condensed/skeletal graph maps), secondary hover uses the same
+    context-swap path (`fMulerSecondary2DHoverTick`), and numbering maps the
+    primary chain into secondary atom indices (`fMulerNumberingChainForMode`/
+    `fMulerMapChainAtomsToSecondary`; primary `fShowNumbering` syncs secondary
+    via `fMulerSyncSecondary2DNumbering`; both panes cleared by
+    `fMulerRemoveNumberBadges`). Secondary 3D defaults to `spacefill` (primary
+    stays `ballnstick`), including scenario normalize/capture/apply fallbacks.
 
 ## Commits and handoff
 

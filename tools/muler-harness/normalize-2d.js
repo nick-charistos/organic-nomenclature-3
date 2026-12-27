@@ -18,7 +18,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..", "..");
-const CORE_FILE = path.join(ROOT, "js", "mulermoc-nom-core-59.js");
+const CORE_FILE = path.join(ROOT, "js", "mulermoc-nom-core-60.js");
 const SRC_DATA = path.join(ROOT, "js", "jsme-nick-nomeclature-moc2-data_58.js");
 const OUT_DATA = path.join(ROOT, "js", "jsme-nick-nomeclature-moc2-data_59.js");
 const ALKANES_FILE = path.join(__dirname, "data", "namelecule-alkanes-v1.json");

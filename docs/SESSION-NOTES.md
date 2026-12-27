@@ -1,38 +1,31 @@
-# Session notes — 2026-12-26 (resume point for next session, other machine)
+# Session notes — 2026-12-27 (resume point for next session, other machine)
 
-> **Resume pointer (cross-machine):** 2026-12-27 — **v59.51 committed**
-> (circled 2D locant/pick badges, `MULER_NUMBER_BASE_FONT=240`, fixed anchors;
-> 3D SVG numbering overlay + 1s zoom motion window + high-res PNG export with
-> composited overlay; light-blue 1px-border menu selection CSS; M7 `5ab017a`;
-> M9 menu v59.49; C9 alkene v59.50). New in
-> v59.50: core `v59.50` keeps the C9 stem alpha before the alkene `εν` part
-> (`1-εννεαένιο`); alkane `εννεάνιο`, alkyne `εννεΐνιο`, diene
-> `εννεαδιένιο` unchanged. Release regenerated as `60-59.50-e3f5da1c`
-> (engine v59.50). **M9 menu (v59.49):** closed-build menu — display modes
-> (formula default / name / skeletal thumbnails), in-place search (GR
-> accent-insensitive, transliterated Latin, formula), groups auto-open on
-> search, dev UI hidden when `MULER_RELEASE` is present (`body.mulerClosed`);
-> `?v=59.50`; closed page regenerated. **M7 (committed `5ab017a`):**
-> `tools/muler-harness/build-release.js` generates the closed static build for
-> the current 154-molecule corpus — `js/molecules-60.js`, `js/menu-index-60.js`,
-> `js/menu-thumbs-60.js`, `molecules/index.json`, `mulermoc-nom-60.html` (closed
-> entry: no dev loader/record script, no molecule JSON fetch; GitHub Pages
-> static target, Drupal later). The two draft customs moved from `builtin/` to
-> `molecules/incoming/` (not live; name baseline back to 154 / 0 diffs).
-> **Next:** **M8 is deferred (owner, 2026-12-26)** pending coordination with
-> students — do not start corpus batches; **cyclic/aromatic molecule support**
-> is a later owner discussion. Open options: M9 remainder (owner school-
-> hardware timing; virtualization only if the corpus grows) or a v60 freeze
-> with the current 154-molecule corpus as the owner directs. Regenerate with
-> `node tools\muler-harness\build-release.js` after every corpus/naming change.
+> **Resume pointer (cross-machine):** 2026-12-27 — **v60.01 in the working
+> tree (uncommitted)** — two-slot 2D/3D viewer: linked dual-2D (per-slot mode,
+> second JSME/SVG, mapped highlights/numbers, hover/picks, mapped numbering)
+> and linked dual-3D (second JSmol, independent styles, mirrored
+> camera/highlights/picks/overlays, per-pane saves; secondary defaults to
+> `spacefill`); per-slot 2D/3D type buttons + single `#secondViewerBtn`
+> second-viewer on/off toggle (square two-row icon, top row always filled,
+> bottom row filled when active); additive scenario `viewerSlots`/
+> `slotVisible`; source forked to `*-60.*` + `?v=60.01`; generated closed
+> build moved to **v61** (`mulermoc-nom-61.html` + `js/*-61.js`,
+> dataVersion `61-59.50-e3f5da1c`, engine v59.50). v59.51 stays frozen
+> (circled 2D/3D badges, 3D SVG overlay + high-res PNG export, menu CSS).
+> **M9 menu (v59.49)** and M7 generator are inherited; **M8 is deferred
+> (owner, 2026-12-26)** pending student coordination — do not start corpus
+> batches; **cyclic/aromatic support** is a later owner discussion.
+> Regenerate with `node tools\muler-harness\build-release.js` after every
+> corpus/naming change.
 > **Commands:** `node tools\muler-harness\server.js 8901`;
-> `http://localhost:8901/mulermoc-nom-60.html?lang=gr` (closed build) or
-> `mulermoc-nom-59.html?lang=gr` (dev, files mode via `/api/molecules`).
-> **M7 checks:** validator 154/154; `build-release.js --check` OK;
-> `probe-name-baseline` 154 / 0 diffs (1 pre-existing enCommon warning);
-> `probe-final` green; closed page headless — 154 records/MOL2D/menuIndex/menu
-> rows, loader/record absent, 153 thumbs (methane formula-only), `?mol=butane`
-> → βουτάνιο with 3D atoms 14, no page errors.
+> `http://localhost:8901/mulermoc-nom-61.html?lang=gr` (closed build) or
+> `mulermoc-nom-60.html?lang=gr` (dev, files mode via `/api/molecules`).
+> **v60.01 checks:** dual-2D/3D layout switches, mode/style switches, linked
+> highlights/overlays, saves, scenario apply/update, closed v61 boot;
+> secondary 2D bond-map/hover/pick checks, secondary numbering sync (incl.
+> compacted labels/ester override), secondary 3D spacefill defaults, single
+> second-viewer toggle; `node --check`, `build-release.js --check`,
+> `probe-final` green, `probe-scenario-quiz` green.
 > **Committed earlier:** v59.48 `d57924a` (loader, 154 built-ins, Arial, inline
 > 3D), v59.42 `b22dfeb` (JSON-only export + sandbox), v59.41 `4356bab` (schema
 > v3 + samples + validator), baseline `6d72268`, v59.40 `3f023d6` (Present 3D
@@ -1287,3 +1280,18 @@ All `scenario-55.js` + `lang-55.js`; naming engine untouched. `node --check` cle
 * Owner CSS tweak (same batch): menu `.selectedLi` changed from dark-blue fill/white text to `--veryLightBlue` background + 1px inset `--darkBlue` border + `#333` text + `--lightBlue` hover for all menu rows; skeletal selected box-shadow 2px → 1px; selected counter white override disabled/comment deleted. Changelog/AGENTS updated to match. Verification: full batch `node --check` all `js/*-59.js` + generated `*-60.js`, `build-release.js --check` OK, `probe-final` green, `git diff --check` clean, headless 3D overlay/zoom/PNG export checks green. Checked pentane and 2-methylpentane in condensed/condensedZigZag/expanded/skeletal.
 * Configurable font: single `MULER_NUMBER_BASE_FONT = 240` (owner-tuned; was legacy 380) near numbering state; `fMulerNumberFontScale()` derives expanded compensation, `fNumberBadgeMetrics()` centralizes radius/stroke, and padding scales from the base font. `fMulerSelectSeqBadges()` uses the same scale helper. `?v=59.51` on the v59 page; closed release regenerated (`60-59.50-e3f5da1c`; engine v59.50 unchanged).
 * Verified: headless checks (pentane/2-methylpentane all 4 reps, 2-digit badge metrics, emphasis colours, 0 page errors); `probe-loc-quiz`/`probe-bond-quiz` are red on HEAD too at the same auto-arm assertions (pre-existing; not caused by this change). Committed.
+
+## 2026-12-27 - v60.00: two-slot 2D/3D viewer (dual-2D and dual-3D)
+* Forked the v59.51 source line to `*-60.*` (`mulermoc-nom-60.html`, `js/*-60.js`, `css/*-60.css`, data `_60.js`, `spt/init-3-60.spt`, `zz-test-core60.html`, `?v=60.00`); v59 remains frozen. Closed static build moved to **v61**: `build-release.js` now reads the v60 page and writes `mulermoc-nom-61.html`, `js/molecules-61.js`, `js/menu-index-61.js`, `js/menu-thumbs-61.js` (`window.MenuThumbs61`), `molecules/index.json`, dataVersion `61-59.50-e3f5da1c` (engine v59.50); old generated `*-60.js` release files removed. `index.html` now redirects to `mulermoc-nom-60.html`; harness/probe paths updated to v60.
+* Layout/UI: `#viewerSlot0`/`#viewerSlot1` wrappers (default 2D top + 3D bottom), generic pane mounting via `fMulerApplyViewerLayout()` (unused panes parked in `#viewerPaneParking`), per-slot `.viewerKindSwitch` 2D/3D buttons, secondary 2D mode dropdown (`mode2D2`) + CHn toggle, secondary 3D style dropdown (`style3D2`) + H/symbol/rotate/zoom/save controls; toolbars/visibility/height/split logic generalized to slots. Type switch hidden in Present; English labels/tooltips updated.
+* Dual-2D: hidden second JSME applet (`jsmeNomeclatureApplet2`, `#jsmeNomeclatureSVG2`, `#jsmeNomeclatureDIV2`), independent mode stored in `mulerSecondary2DMode`/`mulerSecondary2DModePref` (prefers skeletal, falls back per molecule, restores preference), own analysis context via temp global swap (`fMuler2DAnalyseApplet`), heavy-atom/H graph mapping + bond map (`fMuler2DBuildAtomMap`) because skeletal atom order can differ (e.g. butanoic acid O atoms), mapped component/selection state and JSME background colors, shared post-processing/overlays numbering with unique secondary badge ids (`number2_*`, `mulerSelNum2_*`). Secondary 2D save `fMulerSave2DPngSecondary()` -> `<name>_2D_2.png`. Secondary 2D clicks are mapped back to canonical indices via `fMulerSecondary2DClick`/`fMulerMapSecondaryPickToPrimary` (context swap + geometry pick; resets/restores `__mulerRemovedBondIdx`).
+* Dual-3D: second JSmol applet `jmolAppletNomeclature2` mounted in `#view3DHost2` (`#nomeclature3D2`, `muler3DNumLayer2`); independent style `mulerSecondary3DStyle`; shared H/symbol/spin toggles; scripts routed through `fMuler3DApplyPaintScript()`/`fMuler3DScriptAll()` with per-applet sticks veils; pick script sent to both applets; overlay targets loop both applets with own projection/z/depth sort; secondary save `fMulerSave3DPngSecondary()` -> `<name>_3D_2.png`. Native Jmol `sync` was rejected after testing showed it swallowed regular `Jmol.script` loads on the primary applet; replaced with JS camera mirroring (`fMuler3DCopyCamera`/`fMuler3DSyncCameraFrom`, rAF during drag + delayed wheel/pointerup kicks). `fMulerLoadSecondary3D(usePrimaryCamera)` loads the same file style/tail (new molecule uses example framing, layout activation copies live primary camera).
+* Scenario: additive optional `viewerSlots` (`[{kind:"2d",mode} | {kind:"3d",style}, ...]`) and `show.slotVisible` captured/applied; `fScenarioDefaults` normalizes them, `fScenarioApplyViewerSlotsStep` restores before load, `fScenarioChrome`/`fScenarioRestoreChrome` follow slot visibility, `fScenarioViewerOn(kind)` returns any visible slot of that kind, stash/restore preserves author slot state. Legacy steps map `show.viewers` to default 2D+3D slots.
+* Verified: dual-2D/dual-3D layout switches + mixed 3D+2D, secondary mode/style changes, molecule switches, mapped cap component highlights in both 2D views, dual 3D overlay badges (2–5 in both layers), multi-chain overlays, mouse drag camera sync both directions, saves (secondary 2D 1200×969, 3D 1236×900), scenario apply dual-2D/3D steps, closed v61 boot (`dataVersion 61-59.50-e3f5da1c`, 154 records, `mulerClosed`); `node --check` all v60 JS, `build-release.js --check` OK, `probe-final` green, `probe-scenario-quiz` green (failures[]; one transient JSmol `updateJS` pageerror observed once on a full probe run, not reproduced in a second instrumented run). Not committed yet.
+
+## 2026-12-27 - v60.01: follow-up fixes (secondary 2D, numbering, 3D defaults, viewer toggle)
+* **Secondary 2D bond map/hover/click:** fixed `fMuler2DBuildAtomMap()` to index secondary bonds in secondary atom-number space before mapping primary bonds via `a2b` (all mapped bond highlights now match, e.g. pentane main chain/single-bond components), and dropped the explicit-H count from the heavy-atom signature so expanded ↔ condensed/skeletal pairs build a graph map instead of falling back to identity. Added `fMulerSecondary2DHoverTick()` using the same context-swap/hit-test path as secondary clicks; host-aware `fMulerHoverClear(host)`/`fMulerHoverPaint(pick, geom, hostEl)`; hover ring covers labels, compacted labels, skeletal vertices and bonds; geometry cached per secondary render (`__selGeom`/`__selRenderSeq`). Secondary session tracks `__mulerRemovedBondIdx`.
+* **Secondary 2D numbering:** `fMulerNumberingChainForMode()` + `fMulerMapChainAtomsToSecondary()` map the primary numbering chain into secondary atom indices for all modes (including condensed compacted-label map cached on the secondary context and active `numberingAtomOverride`); `fMulerRenderSecondary2D()` passes the mapped override to its `fShowNumbering()` call; primary `fShowNumbering()` calls `fMulerSyncSecondary2DNumbering()` immediately when not already rendering secondary (covers direct `fShowAnalysisNumbering` calls); `fMulerRemoveNumberBadges()` clears both panes. Fixes skeletal secondary numbering showing only 1–2 on terminal carbons (`dihydroxybutanedioic_acid_2_3` now 1–4 with 2,3 emphasized; ester acid override 1–2 in both panes).
+* **Secondary 3D default:** `mulerSecondary3DStyle` initial/default/reset/fallback = `spacefill` in `mulermoc-nom-molview-60.js` (`fMuler3DAppStyle`, `fMulerSetSecondary3DStyle`), `mulermoc-nom-scenario-60.js` (`fScenarioNormViewerSlots` slot 1, capture, apply non-dual-3D/legacy resets, stash/restore, UI sync) and `mulermoc-nom-teaching-60.js` (`fStyle3DSetUI2`/`fSyncStyle3DUI2`); primary 3D remains `ballnstick`; explicit stored styles preserved.
+* **Title-bar viewer toggle:** removed `#view2DBtn`/`#view3DBtn` and added `#secondViewerBtn` (`fToggleSecondViewer()`, active = slot 1 visible, keeps slot 0 visible; legacy `fToggleViewer2D/3D` wrappers kept). Square SVG two-row icon (`stroke-linejoin=miter`, no `rx`): top row filled always, bottom row `.secondViewerPane` filled only when active. Draft edit/preview/restore migrated from button `.active` checks to `fMulerSlotVisible(1)` + `fToggleSecondViewer`; scenario `fScenarioViewerOn` fallback uses pane visibility; scenario drawer viewer-control tooltips updated; lang key `secondViewer` (`Δεύτερος viewer`/`Second viewer`) + `#secondViewerBtn` tooltip/aria-label sync; CSS drafting/tooltip selectors moved to `#secondViewerBtn` with pane fill rules.
+* **Release/docs:** bumped all v60 asset refs to `?v=60.01`; regenerated closed v61 (`mulermoc-nom-61.html`, dataVersion `61-59.50-e3f5da1c`, engine v59.50) and ran `build-release.js --check`; updated `AGENTS.md`, `README.md`, `docs/README.md`, `docs/CHANGELOG.md`, `docs/SESSION-NOTES.md`, roadmap/plan banners, harness README. Verified `node --check` all `js/*-60.js`, `probe-final` green, `probe-scenario-quiz` green on rerun (one earlier run had a transient M2b chain-state failure, not reproduced on immediate rerun), closed v61 boot, headless secondary 2D/numbering/defaults/toggle checks. Not committed yet.

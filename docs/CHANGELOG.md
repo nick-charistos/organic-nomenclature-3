@@ -4,27 +4,92 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
 
 ---
 
-## [v60] (closed static release; in progress — M7/M9 done, M8 deferred for student coordination; cyclic/aromatic later)
+## [v60] (two-slot 2D/3D viewer; LIVE, `index.html` → v60)
 
-- **M7 release generator + closed static build (2026-12-26).** Added
+- **Follow-up fixes (v60.01).** Asset query strings bumped to `?v=60.01` and
+  the closed v61 page regenerated from the updated v60 page (dataVersion
+  unchanged `61-59.50-e3f5da1c`, engine v59.50).
+  - **Secondary 2D bond mapping/hover/click:** `fMuler2DBuildAtomMap()` now
+    indexes secondary bonds in secondary atom-number space before mapping
+    primary bonds through `a2b` (fixes missing/mismatched secondary bond
+    highlights, e.g. pentane main chain/single bonds), and the heavy-atom
+    signature excludes explicit-H counts so expanded ↔ condensed/skeletal
+    mappings build a real graph map instead of falling back to identity.
+    Secondary 2D hover ring added (`fMulerSecondary2DHoverTick`, host-aware
+    `fMulerHoverClear`/`fMulerHoverPaint`; labels, compacted labels, skeletal
+    vertices, bonds); secondary clicks remain mapped to canonical picks.
+  - **Secondary 2D numbering:** chain atoms are resolved in the primary
+    representation and mapped into secondary atom indices
+    (`fMulerNumberingChainForMode`/`fMulerMapChainAtomsToSecondary`) for all
+    2D modes (including condensed compacted-label maps and active
+    `numberingAtomOverride`); primary `fShowNumbering()` syncs the secondary
+    pane immediately via `fMulerSyncSecondary2DNumbering()`, and
+    `fMulerRemoveNumberBadges()` clears both panes. Fixes skeletal secondary
+    numbering showing only 1–2 on terminal carbons (e.g.
+    `dihydroxybutanedioic_acid_2_3` now shows 1–4 with 2,3 emphasized).
+  - **Secondary 3D default:** `mulerSecondary3DStyle` defaults/resets to
+    `spacefill` (initial state, scenario normalize/capture/apply/restore
+    fallbacks, UI fallbacks); primary 3D stays `ballnstick`.
+  - **Title-bar viewer toggle:** replaced the slot-labeled `[2D] [3D]`
+    buttons (`#view2DBtn`/`#view3DBtn`) with one `#secondViewerBtn` toggling
+    the second viewer on/off (square two-row icon: top row filled; bottom row
+    fills when active; tooltip/aria-label `Δεύτερος viewer` / `Second viewer`).
+    Draft edit/preview/restore, scenario visibility/restore helpers, language
+    strings and drafting/tooltip CSS migrated; legacy
+    `fToggleViewer2D`/`fToggleViewer3D` wrappers retained for callers.
+
+- **Two-slot viewer / dual-2D + dual-3D (v60.00).** Forked v59.51 to `*-60.*`
+  (`mulermoc-nom-60.html`, `js/*-60.js`, `css/*-60.css`, data `_60.js`,
+  `spt/init-3-60.spt`, `zz-test-core60.html`, `?v=60.00`); v59 stays frozen.
+  Added `#viewerSlot0` / `#viewerSlot1` wrappers with a per-slot 2D/3D type
+  switch and parked secondary panes (`#viewerPaneParking`).
+  - **Dual-2D:** second JSME applet (`jsmeNomeclatureApplet2`,
+    `#jsmeNomeclatureSVG2`) with its own mode (`condensed`/`expanded`/
+    `skeletal`/`condensedZigZag`), analysis context, heavy-atom/H graph
+    mapping and linked highlights/numbering/selection; secondary 2D save and
+    CHn toggle.
+  - **Dual-3D:** second JSmol applet (`jmolAppletNomeclature2`, `#view3DHost2`)
+    with independent per-pane style (`ballnstick`/`spacefill`/`sticks`),
+    shared H/atom-symbol/spin controls, linked highlights/picks/numbering
+    overlays (`#muler3DNumLayer2`), JS-side camera mirroring (`moveto`;
+    Jmol's native `sync` disabled scripts on the primary applet), and
+    per-pane high-res PNG export (`<name>_3D_2.png`).
+  - **Scenario:** additive optional `viewerSlots` + `show.slotVisible` on
+    captured/applied steps; legacy steps map `show.viewers` to the default
+    2D + 3D slots. Authoring/Present chrome, height/split controls and
+    per-pane tool bars follow the slot layout.
+  - **Build/versioning:** closed static build moved from v60 to **v61**
+    (`mulermoc-nom-61.html`, `js/molecules-61.js`, `menu-index-61.js`,
+    `menu-thumbs-61.js`, `window.MenuThumbs61`, data version
+    `61-59.50-e3f5da1c`, engine v59.50); generator/harness paths updated;
+    index redirects to v60. Verified headless: dual-2D/3D layouts,
+    mode/style switches, linked highlights/overlays, saves, scenario
+    apply/update, closed v61 boot; `node --check`, `build-release.js --check`,
+    `probe-final` and `probe-scenario-quiz` green.
+
+## [v61] (closed static release; M7/M9 done, M8 deferred for student coordination; cyclic/aromatic later)
+
+- **M7 release generator + closed static build (2026-12-26; moved to v61 in
+  v60.00).** Added
   `tools/muler-harness/build-release.js`: reads and validates
   `molecules/builtin/*.json` (154) with `MulerRecord`, runs the naming engine
   in headless Chrome for menu names/classification, renders the skeletal
   thumbnails with JSME/MuSVG and writes the closed static release:
-  - `js/molecules-60.js` — 154 live-shape records, no `derived` block, chains
+  - `js/molecules-61.js` — 154 live-shape records, no `derived` block, chains
     hydrated, 3D lazily from `file3D` paths (1068 KB raw / 66 KB gz);
-  - `js/menu-index-60.js` — one precomputed entry per molecule: GR school/
+  - `js/menu-index-61.js` — one precomputed entry per molecule: GR school/
     systematic, EN school/systematic/PIN (when known), classification, carbon
     count, formula, Hill, aliases, normalized `search` with Greek→Latin
     transliteration, `thumbRef` (127 KB / 14 KB gz);
-  - `js/menu-thumbs-60.js` — 153 skeletal SVG thumbnails (methane formula-only),
-    lazy chunk loaded after `load` (207 KB / 19 KB gz);
+  - `js/menu-thumbs-61.js` — 153 skeletal SVG thumbnails (methane formula-only),
+    lazy chunk loaded after `load` (195 KB / 18 KB gz);
   - `molecules/index.json` — manifest for static dev / M5 fallback (7 KB / 1 KB);
-  - `mulermoc-nom-60.html` — closed entry generated from the v59 page: the
+  - `mulermoc-nom-61.html` — closed entry generated from the v60 page: the
     bundled data file, `record` and `loader` script tags are replaced by the
-    generated bundle + menu index; generated URLs carry the data version
-    (`?v=60-59.42-66f3f4b6`). Relative paths so it works on GitHub Pages under
-    a repo subpath.
+    generated bundle + menu index; generated bundle/index URLs carry the data
+    version (`?v=61-59.50-e3f5da1c` current) and shared source assets carry the
+    v60 asset version (`?v=60.01` current). Relative paths so it works on
+    GitHub Pages under a repo subpath.
   `MULER_RELEASE` stamp `{format, schemaVersion:3, dataVersion, engine,
   generatedAt, count}` is in all three generated scripts; `--check` fails if
   outputs are missing or stamped by an older core. Closed page verification:
@@ -36,10 +101,10 @@ All notable changes to the Οργανική Ονοματολογία MuLERMoC.
   Roadmap M7 ticked + closed-release wording now targets GitHub Pages first
   with Drupal later. `node --check` build-release + generated scripts,
   `probe-name-baseline` 154/0 diffs, `probe-final` green. Current generated
-  release after the v59.50 core bump: data version `60-59.50-e3f5da1c`
-  (engine `v59.50`).
+  release after the v59.50 core bump and v60 fork: data version
+  `61-59.50-e3f5da1c` (engine `v59.50`).
 
-## [v59] (2D data upgrade + UI polish; LIVE, `index.html` → v59)
+## [v59] (2D data upgrade + UI polish; source line frozen after v60 fork)
 
 Forked from v58.50, rebased on v58.51 (`mulermoc-nom-59.html` + `js/*-59.js` + `css/*-59.css` +
 `jsme-nick-nomeclature-moc2-data_59.js` + `spt/init-3-59.spt` +
